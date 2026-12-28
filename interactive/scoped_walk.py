@@ -8,6 +8,8 @@ from share174 import consolidate174
 from share21 import consolidate21
 from share2327 import consolidate2327,require_current_record
 from share29 import consolidate29,require_prefix_record
+from share311 import consolidate311
+from share104 import consolidate104,require_direct
 def load(path):
  s=importlib.util.spec_from_file_location('hybrid_frozen',path/'audit113.py')
  m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
@@ -32,6 +34,12 @@ def evaluate(m,graph,card,lean,registry):
 
  if any(q['_route'] in ('r29_2','r29_4') for q in out['pending_questions']):
   out['pending_questions']=consolidate29(card,out['pending_questions'],old.external_modules()['029'])
+
+ a311=next((mod for label,_,mod in t if label=='last'),None)
+ if a311 is not None:out['pending_questions']=consolidate311(card,out['pending_questions'],m,r,a311)
+
+ if any(q['_route']=='104' and q['key']=='actual_vomiting' for q in out['pending_questions']):
+  out['pending_questions']=consolidate104(card,out['pending_questions'],m,r,old.external_modules()['104'])
  return out
 def printout(out,issued):
  for r in out['results']:
@@ -60,8 +68,9 @@ def admit(m,card,issued,cmd):
  if q.get('phase')=='CURRENT' and q.get('assessment') is not None:
   if x.get('assessment')!=q['assessment']:raise ValueError('证件不属于本题指定的评估')
   if q['assessment']==f['assessment'] and x.get('at')!=f['at']:raise ValueError('证件不是该次评估时点')
- if q.get('shared_gate',{}).get('adapter')=='Song23-27-current':require_current_record(q,x)
+ if q.get('shared_gate',{}).get('adapter') in ('Song23-27-current','Song311-313-current'):require_current_record(q,x)
  if q.get('shared_gate',{}).get('adapter')=='Song29-prefix':require_prefix_record(q,x,f)
+ if q.get('shared_gate',{}).get('adapter')=='Song104-379-exact-current':require_direct(q,x)
  return dict(card,records=[*card['records'],x])
 if __name__=='__main__':
  p=argparse.ArgumentParser()

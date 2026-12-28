@@ -1,59 +1,102 @@
 {
-  "native_frames": 46,
-  "live": [
-    {
-      "session": "prior15.22",
-      "live_frames": 14,
-      "terminal": {
-        "r29_2": "Y",
-        "r29_4": "U"
+  "scope311": {
+    "native_frames": 16,
+    "live_session": "late-history.12",
+    "live_frames": 5,
+    "shared_question_keys": {
+      "independent_shaoyin_context": 2,
+      "throat_pain_now": 2
+    },
+    "terminals": {
+      "12": {
+        "bulk-xu113-103-song-313-scope-v1": "Y",
+        "XU113-105-historical-adapter-v1": "Y"
+      },
+      "13": {
+        "bulk-xu113-103-song-313-scope-v1": "N",
+        "XU113-105-historical-adapter-v1": "N"
+      },
+      "14": {
+        "bulk-xu113-103-song-313-scope-v1": "U",
+        "XU113-105-historical-adapter-v1": "U"
+      },
+      "15": {
+        "bulk-xu113-103-song-313-scope-v1": "U",
+        "XU113-105-historical-adapter-v1": "U"
       }
     },
-    {
-      "session": "prior15.24",
-      "live_frames": 16,
-      "terminal": {
-        "r29_2": "Y",
-        "r29_4": "Y"
+    "neg_controls": [
+      "foreign_owner",
+      "wrong_onset_selector",
+      "wrong_assessment",
+      "wrong_time",
+      "wrong_ref",
+      "wrong_value",
+      "beyond_cutoff"
+    ],
+    "formal": false,
+    "coverage_delta": 0
+  },
+  "scope104": {
+    "native_frames": 12,
+    "live_session": "prior15.34",
+    "live_frames": 12,
+    "terminal": {
+      "104": "Y",
+      "bulk-xu029-song379-r379_1": "U"
+    },
+    "exact_projection_controls": 9,
+    "rejected_records": 7,
+    "foreign_route_control": true,
+    "formal": false,
+    "coverage_delta": 0
+  },
+  "matrix": {
+    "sessions": 448,
+    "frames": 2845,
+    "distinct_catalogue": 113,
+    "frozen": 113,
+    "not_live_verified": 98,
+    "by_stage": {
+      "live": 13,
+      "fixture_admissible": 98,
+      "cold": 2
+    },
+    "first_rejection_by_session": {
+      "admission": 44
+    }
+  },
+  "cold": {
+    "frozen_zip_sha256": "3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f",
+    "lean": "4.24.0",
+    "cases": [
+      {
+        "demo": "sweat",
+        "live_frames": 5,
+        "first_requests": 2,
+        "state": "Y",
+        "candidate": "桂枝加葛根汤",
+        "reason": null
+      },
+      {
+        "demo": "order",
+        "live_frames": 4,
+        "first_requests": 1,
+        "state": "N",
+        "candidate": null,
+        "reason": "reversed_attested_order"
+      },
+      {
+        "demo": "stage",
+        "live_frames": 4,
+        "first_requests": 1,
+        "state": "Y",
+        "candidate": "麻黄附子甘草汤",
+        "reason": null
       }
-    }
-  ],
-  "shared_question_keys": {
-    "pre_shanghan_context": 3,
-    "pre_pulse_floating": 3,
-    "pre_spontaneous_sweat": 3,
-    "pre_urination_frequent": 3,
-    "pre_heart_vexation": 3,
-    "pre_slight_cold_aversion": 3,
-    "pre_leg_spasm": 3,
-    "guizhi_actually_ingested": 3,
-    "guizhi_surface_intent": 3,
-    "post_guizhi_jue": 3,
-    "post_guizhi_throat_dry": 3,
-    "post_guizhi_restlessness": 3,
-    "post_guizhi_reversal_vomit": 3
+    ],
+    "formal": false,
+    "coverage_delta": 0
   },
-  "native_terminals": {
-    "22": {
-      "r29_2": "Y",
-      "r29_4": "U"
-    },
-    "24": {
-      "r29_2": "Y",
-      "r29_4": "Y"
-    },
-    "28": {
-      "r29_2": "Y",
-      "r29_4": "N"
-    }
-  },
-  "neg_controls": [
-    "foreign_route_same_key",
-    "multiple_prefix_chains",
-    "other_assessment",
-    "wrong_ref",
-    "beyond_cutoff"
-  ],
-  "formal": false,
-  "coverage_delta": 0
+  "cold_launcher_sha256": "d11f2bffc3b62da91a818460382ace168b0ed3351532a5ff5e38b60b017b1296"
 }

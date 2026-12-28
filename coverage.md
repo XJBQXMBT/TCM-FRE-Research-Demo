@@ -38,7 +38,7 @@
 | XU113-031 | 柴胡桂枝汤 | expanded98 | 静态有路，未实跑 | 1/1 | nine-history.23 |
 | XU113-032 | 柴胡加龙骨牡蛎汤 | expanded98 | 静态有路，未实跑 | 1/1 | stage-fix.1 |
 | XU113-033 | 柴胡桂枝干姜汤 | expanded98 | 静态有路，未实跑 | 1/1 | late-phase147.1 |
-| XU113-034 | 柴胡加芒硝汤 | old15 | 已知具名路径的答案被入口拦下 | 0/1 | prior15.34 |
+| XU113-034 | 柴胡加芒硝汤 | old15 | 现场具名 | 1/1 | prior15.34 |
 | XU113-035 | 栀子豉汤 | expanded98 | 现场具名 | 7/7 | three-permissions.4 |
 | XU113-036 | 栀子甘草豉汤 | expanded98 | 现场具名 | 1/1 | three-permissions.4 |
 | XU113-037 | 栀子生姜豉汤 | expanded98 | 静态有路，未实跑 | 1/1 | three-permissions.7 |
@@ -107,9 +107,9 @@
 | XU113-100 | 吴茱萸汤 | expanded98 | 静态有路，未实跑 | 1/1 | wave1.61 |
 | XU113-101 | 黄连阿胶汤 | expanded98 | 静态有路，未实跑 | 1/1 | late-history.8 |
 | XU113-102 | 桃花汤 | expanded98 | 静态有路，未实跑 | 1/1 | wave1.65 |
-| XU113-103 | 半夏散及汤 | expanded98 | 静态有路，未实跑 | 1/2 | wave1.69 |
+| XU113-103 | 半夏散及汤 | expanded98 | 现场具名 | 2/2 | late-history.12 |
 | XU113-104 | 猪肤汤 | expanded98 | 静态有路，未实跑 | 1/1 | wave1.73 |
-| XU113-105 | 甘草汤 | expanded98 | 已知具名路径的答案被入口拦下 | 0/1 | late-history.12 |
+| XU113-105 | 甘草汤 | expanded98 | 现场具名 | 1/1 | late-history.12 |
 | XU113-106 | 桔梗汤 | old15 | 静态有路，未实跑 | 1/1 | prior15.3 |
 | XU113-107 | 苦酒汤 | expanded98 | 静态有路，未实跑 | 1/1 | wave1.77 |
 | XU113-108 | 乌梅丸 | expanded98 | 静态有路，未实跑 | 1/1 | late-history.16 |
