@@ -1,0 +1,138 @@
+{
+  "mode": "synthetic-only",
+  "formal": false,
+  "coverage_delta": 0,
+  "lean": "4.24.0",
+  "environment": "Windows fresh temporary directory",
+  "archive_sha256": "191ce8d7b2baa1f39dc279b1ccb1f214816f06a95f25dee375c4740b14f23119",
+  "scenario_count": 7,
+  "compared": "kernel, route, status, candidate, next vs archived result",
+  "scenarios": {
+    "empty": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "ask",
+          "candidate": null,
+          "next": "taiyang_wind_context"
+        },
+        {
+          "id": "歌001.1",
+          "status": "ask",
+          "candidate": null,
+          "next": "项强"
+        }
+      ]
+    },
+    "song": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        },
+        {
+          "id": "歌001.1",
+          "status": "ask",
+          "candidate": null,
+          "next": "项强"
+        }
+      ]
+    },
+    "fangge": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "ask",
+          "candidate": null,
+          "next": "taiyang_wind_context"
+        },
+        {
+          "id": "歌001.1",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        }
+      ]
+    },
+    "both": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        },
+        {
+          "id": "歌001.1",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        }
+      ]
+    },
+    "conflict": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "conflict",
+          "candidate": null,
+          "next": "nasal_noise"
+        },
+        {
+          "id": "歌001.1",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        }
+      ]
+    },
+    "contrary": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "closed",
+          "candidate": null,
+          "next": null
+        },
+        {
+          "id": "歌001.1",
+          "status": "closed",
+          "candidate": null,
+          "next": null
+        }
+      ]
+    },
+    "wrong-scope": {
+      "status": "ok",
+      "kernel": "MathCore01.ScopedRule/applyRule",
+      "routes": [
+        {
+          "id": "song012_fixed_reviewed_facts",
+          "status": "ask",
+          "candidate": null,
+          "next": "nasal_noise"
+        },
+        {
+          "id": "歌001.1",
+          "status": "matched",
+          "candidate": "桂枝汤",
+          "next": null
+        }
+      ]
+    }
+  }
+}

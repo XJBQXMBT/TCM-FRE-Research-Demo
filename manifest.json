@@ -1,10 +1,10 @@
 {
-  "scope": "v1 synthetic engineering demo, not clinical validation",
+  "scope": "v1 synthetic engineering demo and independent review; not clinical validation",
   "files": [
     {
       "path": "README.md",
-      "bytes": 1676,
-      "sha256": "1dfa7fdc09a497b7340fa4aad3724eee4c3ce95da058d0f7d1035b724bd542c0"
+      "bytes": 1767,
+      "sha256": "0fc158da0662bdebaa8fdcda5f8f2f3ba1edce96a2ac29ef6f9666dae4c273b4"
     },
     {
       "path": "black-white-tree.zip",
@@ -85,6 +85,21 @@
       "path": "release-v1.md",
       "bytes": 1468,
       "sha256": "6768ea21de97425d47d75ef1d35de04502efa8429a164647011f2d03003942ac"
+    },
+    {
+      "path": "review/README.md",
+      "bytes": 1957,
+      "sha256": "edc36022d1089e4206234b186a5e103d9f1e758ea2c3a8d2fd39b58cf13a85bc"
+    },
+    {
+      "path": "review/dual-source-kernel-pilot.zip",
+      "bytes": 59026,
+      "sha256": "191ce8d7b2baa1f39dc279b1ccb1f214816f06a95f25dee375c4740b14f23119"
+    },
+    {
+      "path": "review/pilot-receipt.json",
+      "bytes": 3276,
+      "sha256": "de17b46545d90a8d869ea12a0e7a2cc36fc45ebaa8bb6c5077f5dad2965a8489"
     },
     {
       "path": "scope-receipt.json",
