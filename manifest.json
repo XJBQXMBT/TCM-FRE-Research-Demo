@@ -1,0 +1,80 @@
+{
+  "scope": "synthetic demo, screened snapshot; not clinical validation",
+  "files": [
+    {
+      "path": "black-white-tree.zip",
+      "bytes": 325217,
+      "sha256": "510e5d17f4fea0d9f74620d06de919a09258ce48af8d1c3415b5e5a1d3f62bd7"
+    },
+    {
+      "path": "cold-launcher.zip",
+      "bytes": 7115,
+      "sha256": "3736d857c47f26fac6c8b74e3c29eb744b799f19a36e98c9f42e69742674af31"
+    },
+    {
+      "path": "coverage.md",
+      "bytes": 10838,
+      "sha256": "e15448c82689681418ab9a2b723b78b1aaa30de989271b2e46a6ed696ca90028"
+    },
+    {
+      "path": "frozen-xu113.zip",
+      "bytes": 478999,
+      "sha256": "3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f"
+    },
+    {
+      "path": "interactive/README.md",
+      "bytes": 426,
+      "sha256": "71c5e46ae966407cd97cf6565f71823dbe1c376118aabf38654bbc94f263d7f9"
+    },
+    {
+      "path": "interactive/reasons.py",
+      "bytes": 2804,
+      "sha256": "79b97c77fb8ca91b3af44acbd0897c54a7accfcc19411a5b1827d7109c253b7a"
+    },
+    {
+      "path": "interactive/scoped_walk.py",
+      "bytes": 4864,
+      "sha256": "d05255af7072d1a03630c9618308b685aa2384c06ff426a9d70bf1d82245e08c"
+    },
+    {
+      "path": "interactive/share174.py",
+      "bytes": 2161,
+      "sha256": "d729249af6af5b73488c7828cf52a3f37cfdb2a839e491b989b92488c6ef355e"
+    },
+    {
+      "path": "interactive/share21.py",
+      "bytes": 3112,
+      "sha256": "ed1521b88b18918c674a4f5afc86194ddba8b38818f7d81f633002595076457a"
+    },
+    {
+      "path": "interactive/share2327.py",
+      "bytes": 3743,
+      "sha256": "689fb54106129df755c1f4eaa314e7cca15fd7a151a22c0b70540aedc5d214d5"
+    },
+    {
+      "path": "interactive/share29.py",
+      "bytes": 3673,
+      "sha256": "4d02de5c9c008627e779dd41b8d6fda4e9c07a065d6b671e56f6b9fc1532ec11"
+    },
+    {
+      "path": "interactive/share76.py",
+      "bytes": 1868,
+      "sha256": "ca6e0f55d7830622619dfe59bd90187b27f9db419a12b4fe09a6e41d11d289a8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1464,
+      "sha256": "d25457dbe34000893ee649c2a54484c08f73bc3a01b15ebbf0248b2d385daf09"
+    },
+    {
+      "path": "release-gate.md",
+      "bytes": 1274,
+      "sha256": "1429f8f0c0e21af39cbec5614f36701a26d482790a0a75b5743cd566146495a0"
+    },
+    {
+      "path": "scope-receipt.json",
+      "bytes": 1154,
+      "sha256": "428b5fa1c00d7c7299176ccd86ff99cb77265f67a7a324548c8d3d7f52d3a711"
+    }
+  ]
+}

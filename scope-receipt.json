@@ -1,0 +1,59 @@
+{
+  "native_frames": 46,
+  "live": [
+    {
+      "session": "prior15.22",
+      "live_frames": 14,
+      "terminal": {
+        "r29_2": "Y",
+        "r29_4": "U"
+      }
+    },
+    {
+      "session": "prior15.24",
+      "live_frames": 16,
+      "terminal": {
+        "r29_2": "Y",
+        "r29_4": "Y"
+      }
+    }
+  ],
+  "shared_question_keys": {
+    "pre_shanghan_context": 3,
+    "pre_pulse_floating": 3,
+    "pre_spontaneous_sweat": 3,
+    "pre_urination_frequent": 3,
+    "pre_heart_vexation": 3,
+    "pre_slight_cold_aversion": 3,
+    "pre_leg_spasm": 3,
+    "guizhi_actually_ingested": 3,
+    "guizhi_surface_intent": 3,
+    "post_guizhi_jue": 3,
+    "post_guizhi_throat_dry": 3,
+    "post_guizhi_restlessness": 3,
+    "post_guizhi_reversal_vomit": 3
+  },
+  "native_terminals": {
+    "22": {
+      "r29_2": "Y",
+      "r29_4": "U"
+    },
+    "24": {
+      "r29_2": "Y",
+      "r29_4": "Y"
+    },
+    "28": {
+      "r29_2": "Y",
+      "r29_4": "N"
+    }
+  },
+  "neg_controls": [
+    "foreign_route_same_key",
+    "multiple_prefix_chains",
+    "other_assessment",
+    "wrong_ref",
+    "beyond_cutoff"
+  ],
+  "formal": false,
+  "coverage_delta": 0
+}
