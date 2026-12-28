@@ -1,0 +1,24 @@
+{
+  "frozen_zip_sha256": "3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f",
+  "lean": "4.24.0",
+  "replay": "one live native frame at synthetic prefix; same production admit function; no CLI exit-code assertion",
+  "checks": {
+    "A_ref": {
+      "rejected": true,
+      "reason": "只接受所选复查时点的实际呕吐证据；欲呕、早前记录或事件转述不可代填"
+    },
+    "A_value": {
+      "rejected": true,
+      "reason": "只接受所选复查时点的实际呕吐证据；欲呕、早前记录或事件转述不可代填"
+    },
+    "B_cutoff": {
+      "rejected": true,
+      "reason": "证据不在本次复查的可见截点内"
+    },
+    "C_no_submission": {
+      "104": "U",
+      "bulk-xu029-song379-r379_1": "U"
+    },
+    "positive_admission": true
+  }
+}

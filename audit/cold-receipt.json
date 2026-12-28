@@ -1,0 +1,32 @@
+{
+  "frozen_zip_sha256": "3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f",
+  "lean": "4.24.0",
+  "cases": [
+    {
+      "demo": "sweat",
+      "live_frames": 5,
+      "first_requests": 2,
+      "state": "Y",
+      "candidate": "桂枝加葛根汤",
+      "reason": null
+    },
+    {
+      "demo": "order",
+      "live_frames": 4,
+      "first_requests": 1,
+      "state": "N",
+      "candidate": null,
+      "reason": "reversed_attested_order"
+    },
+    {
+      "demo": "stage",
+      "live_frames": 4,
+      "first_requests": 1,
+      "state": "Y",
+      "candidate": "麻黄附子甘草汤",
+      "reason": null
+    }
+  ],
+  "formal": false,
+  "coverage_delta": 0
+}

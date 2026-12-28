@@ -1,10 +1,70 @@
 {
-  "scope": "v1 synthetic engineering demo and independent review; not clinical validation",
+  "scope": "v1 synthetic demo, review and trust boundary; not clinical validation",
   "files": [
     {
+      "path": ".gitattributes",
+      "bytes": 25,
+      "sha256": "d841a1be2e80457e6d5115393a8a59709e2f7b790ad5f25fc81530ff7ceb468d"
+    },
+    {
       "path": "README.md",
-      "bytes": 1767,
-      "sha256": "0fc158da0662bdebaa8fdcda5f8f2f3ba1edce96a2ac29ef6f9666dae4c273b4"
+      "bytes": 1874,
+      "sha256": "fa2cc05de6e9c61a5e55ae163207ad2b4ef98dde35225ef2338b0a952a0a8bc1"
+    },
+    {
+      "path": "audit/README.md",
+      "bytes": 3538,
+      "sha256": "3167836014cac6152d85c8ba15f1d8fd66a473ff3acb979598457edb27676bf7"
+    },
+    {
+      "path": "audit/admission-44.json",
+      "bytes": 10966,
+      "sha256": "5394b947203a0e7b93838ecb1d6766eac6ddb7be4774b2fc2ecdb644d044c59f"
+    },
+    {
+      "path": "audit/cold-receipt.json",
+      "bytes": 688,
+      "sha256": "743f11da0f2578c3760ca3ab442b5512a685288b50e512847eea3c229993f571"
+    },
+    {
+      "path": "audit/lean/FTIRCore.lean",
+      "bytes": 1885,
+      "sha256": "db28794a4100d3aac673f44c7806937aa4ec07b679ba70d645908069159a1b02"
+    },
+    {
+      "path": "audit/lean/KernelPilot.lean",
+      "bytes": 12086,
+      "sha256": "214841d5defdce0828dfae5b011bbd9ba8d766f034d661e8b5b087a8a7bd5489"
+    },
+    {
+      "path": "audit/lean/MC01Evidence.lean",
+      "bytes": 3096,
+      "sha256": "9c6b02c6c1e1222e3f1bd6ffe97170853c83bb403e80fef913d983efea680f93"
+    },
+    {
+      "path": "audit/lean/MC01Identity.lean",
+      "bytes": 2406,
+      "sha256": "8c73d456aa320c3b9245816a7aedd82963a412aabb8654d45afaa27dd71a286d"
+    },
+    {
+      "path": "audit/lean/MC01Rule.lean",
+      "bytes": 4102,
+      "sha256": "e5fa319d1fbcb343074bf5860e1188c9455f973f3aa3e705c563348179922c4d"
+    },
+    {
+      "path": "audit/lean/source-sha256.json",
+      "bytes": 449,
+      "sha256": "079be3730f157baa585a656e04a9822e0aded72a2d3cba453ad75c709d6740a4"
+    },
+    {
+      "path": "audit/probe104-receipt.json",
+      "bytes": 809,
+      "sha256": "bb0607ea2279b6ad27e2c3115ee1c2074c44a21a78c0c0841dec517f288cc8a3"
+    },
+    {
+      "path": "audit/probe104.py",
+      "bytes": 3031,
+      "sha256": "12e786847adc062436b13e32a87c1043d4e244261aefad26ad53b8e1b0d33441"
     },
     {
       "path": "black-white-tree.zip",
@@ -28,8 +88,8 @@
     },
     {
       "path": "interactive/README.md",
-      "bytes": 426,
-      "sha256": "71c5e46ae966407cd97cf6565f71823dbe1c376118aabf38654bbc94f263d7f9"
+      "bytes": 516,
+      "sha256": "33c59ef829ea10b22120738a7940b5f99451a8eded081f968a10a1f0b12bfc14"
     },
     {
       "path": "interactive/reasons.py",

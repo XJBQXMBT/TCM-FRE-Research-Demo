@@ -1,0 +1,453 @@
+{
+  "unit": "first admission refusal per frozen synthetic session",
+  "sessions": 448,
+  "frames": 2845,
+  "not_a_clinical_error_rate": true,
+  "classifies": "runtime rejection reasons only; does not certify whether each refusal was intended or a false rejection",
+  "summary": {
+    "证件回指不属于本轮选定前段": 1,
+    "证件不属于本题指定的评估": 43
+  },
+  "rows": [
+    {
+      "session": "prior15.23",
+      "kind": "admission",
+      "key": "post_guizhi_jue",
+      "frame": 9,
+      "error": "证件回指不属于本轮选定前段",
+      "owners": [
+        "r29_2"
+      ]
+    },
+    {
+      "session": "wave1.3",
+      "kind": "admission",
+      "key": "actual_sweat",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-001-r13_1"
+      ]
+    },
+    {
+      "session": "wave1.7",
+      "kind": "admission",
+      "key": "more_heat_than_cold",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-013-r27_3"
+      ]
+    },
+    {
+      "session": "wave1.11",
+      "kind": "admission",
+      "key": "actual_sweat",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-017-r14_1"
+      ]
+    },
+    {
+      "session": "wave1.15",
+      "kind": "admission",
+      "key": "actual_sweat",
+      "frame": 7,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-020-r35_1"
+      ]
+    },
+    {
+      "session": "wave1.19",
+      "kind": "admission",
+      "key": "actual_sweat",
+      "frame": 5,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-022-r38_1"
+      ]
+    },
+    {
+      "session": "wave1.23",
+      "kind": "admission",
+      "key": "actual_cough",
+      "frame": 5,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-023-r40_1"
+      ]
+    },
+    {
+      "session": "wave1.27",
+      "kind": "admission",
+      "key": "actual_sweat",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-017-r14_1"
+      ]
+    },
+    {
+      "session": "wave1.31",
+      "kind": "admission",
+      "key": "actual_vomiting",
+      "frame": 0,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu029-song379-r379_1"
+      ]
+    },
+    {
+      "session": "wave1.35",
+      "kind": "admission",
+      "key": "observed_fever",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu040-song261-r261_1"
+      ]
+    },
+    {
+      "session": "wave1.39",
+      "kind": "admission",
+      "key": "observed_tidal_fever",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu042-song215-r215_3"
+      ]
+    },
+    {
+      "session": "wave1.43",
+      "kind": "admission",
+      "key": "observed_diarrhea",
+      "frame": 0,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu043-song374-r374_2"
+      ]
+    },
+    {
+      "session": "wave1.47",
+      "kind": "admission",
+      "key": "observed_urine_passes",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu047-song126-r126_5"
+      ]
+    },
+    {
+      "session": "wave1.51",
+      "kind": "admission",
+      "key": "observed_pain_at_epigastric_pressure",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu051-song138-r138_1"
+      ]
+    },
+    {
+      "session": "wave1.55",
+      "kind": "admission",
+      "key": "pulse_deep",
+      "frame": 4,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-085-song-305-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.59",
+      "kind": "admission",
+      "key": "palpitation",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-093-song-177-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.63",
+      "kind": "admission",
+      "key": "headache",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-100-song-378-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.67",
+      "kind": "admission",
+      "key": "pus_blood_in_stool",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-102-song-306-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.71",
+      "kind": "admission",
+      "key": "throat_pain_now",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-103-song-313-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.75",
+      "kind": "admission",
+      "key": "vexation",
+      "frame": 4,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-104-song-310-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.79",
+      "kind": "admission",
+      "key": "loss_of_voice",
+      "frame": 4,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-107-song-312-scope-v1"
+      ]
+    },
+    {
+      "session": "wave1.83",
+      "kind": "admission",
+      "key": "tenesmus",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-109-song-371-scope-v1"
+      ]
+    },
+    {
+      "session": "wave2.4",
+      "kind": "admission",
+      "key": "epigastric_pi_soft_on_exam",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r154_1"
+      ]
+    },
+    {
+      "session": "wave2.8",
+      "kind": "admission",
+      "key": "sweat_at_selected_review",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r155_1"
+      ]
+    },
+    {
+      "session": "wave2.12",
+      "kind": "admission",
+      "key": "actual_desire_to_vomit_173",
+      "frame": 4,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-S173-r1"
+      ]
+    },
+    {
+      "session": "wave2.16",
+      "kind": "admission",
+      "key": "floating_and_slippery_pulse_same_care",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r176_2"
+      ]
+    },
+    {
+      "session": "wave2.20",
+      "kind": "admission",
+      "key": "major_heat_present_169",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r169_1"
+      ]
+    },
+    {
+      "session": "wave2.24",
+      "kind": "admission",
+      "key": "diarrhea_current_actual",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r314_1"
+      ]
+    },
+    {
+      "session": "wave2.28",
+      "kind": "admission",
+      "key": "sini_limb_chill_318",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r318_1"
+      ]
+    },
+    {
+      "session": "wave2.32",
+      "kind": "admission",
+      "key": "fine_near_extinction_pulse_351",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r351_1"
+      ]
+    },
+    {
+      "session": "wave2.36",
+      "kind": "admission",
+      "key": "pain_worsened_on_approach",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-086-song-175-scope-v1"
+      ]
+    },
+    {
+      "session": "wave2.40",
+      "kind": "admission",
+      "key": "song262_observed_body_jaundice_not_prediction",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-097-song-262-scope-v1"
+      ]
+    },
+    {
+      "session": "wave2.44",
+      "kind": "admission",
+      "key": "headache",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-099-song-166-scope-v1"
+      ]
+    },
+    {
+      "session": "wave2.48",
+      "kind": "admission",
+      "key": "seeing_flower_like_phenomena",
+      "frame": 6,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-113-song-392-scope-v1"
+      ]
+    },
+    {
+      "session": "wave3.3",
+      "kind": "admission",
+      "key": "actual_acute_abdominal_pain",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-007-r100_4"
+      ]
+    },
+    {
+      "session": "wave3.6",
+      "kind": "admission",
+      "key": "recognised_same_course_initial_at_selected_review",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-xu113-024-r301_1-initial-bound"
+      ]
+    },
+    {
+      "session": "wave3.9",
+      "kind": "admission",
+      "key": "joint_taiyang_shaoyang_172",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r172_1"
+      ]
+    },
+    {
+      "session": "wave3.12",
+      "kind": "admission",
+      "key": "vomiting_observed_172",
+      "frame": 4,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r172_2"
+      ]
+    },
+    {
+      "session": "wave3.15",
+      "kind": "admission",
+      "key": "thirst_observed_73",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r73_1"
+      ]
+    },
+    {
+      "session": "wave3.18",
+      "kind": "admission",
+      "key": "drink_desire_223",
+      "frame": 3,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r223_1"
+      ]
+    },
+    {
+      "session": "wave3.21",
+      "kind": "admission",
+      "key": "thirst_observed_73",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r73_1"
+      ]
+    },
+    {
+      "session": "wave3.24",
+      "kind": "admission",
+      "key": "deep_pulse_323",
+      "frame": 1,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r323_2"
+      ]
+    },
+    {
+      "session": "wave3.27",
+      "kind": "admission",
+      "key": "exterior_heat_distinct_370",
+      "frame": 2,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r370_1"
+      ]
+    },
+    {
+      "session": "wave3.30",
+      "kind": "admission",
+      "key": "qualifying_water_desire_386",
+      "frame": 5,
+      "error": "证件不属于本题指定的评估",
+      "owners": [
+        "bulk-slice-mid-r386_2"
+      ]
+    }
+  ]
+}
