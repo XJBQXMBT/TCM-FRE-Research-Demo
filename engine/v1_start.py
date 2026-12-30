@@ -24,6 +24,8 @@ def main(words):
         if hashlib.sha256(raw).hexdigest()!="3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f":
             raise SystemExit("冻结包校验失败")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
+        if words==["--check-outlets"]:
+            return run("v1_outlets.py")
         if words==["--check-149"]:
             return run("v1_delta149.py")
         if words==["--check-output"]:
