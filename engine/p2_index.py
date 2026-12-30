@@ -1,0 +1,45 @@
+"""Read-only condition inventory. No text or evidence is sent to the inference kernel."""
+import hashlib,json,sys
+from collections import Counter
+from pathlib import Path
+from p2_registry import registry
+
+def gaps():
+    return [line for line in (Path(__file__).resolve().parents[1]/"P2_GAPS.md").read_text("utf8").splitlines()
+            if line.startswith("|") and not line.startswith(("|条件键|","|---"))]
+
+def catalogue(lines):
+    book=registry()
+    encoded="\n".join(sorted(lines)).encode()
+    if hashlib.sha256(encoded).hexdigest()!="5b5441875973298a0af210d61369a482c2ff062cd549b1f88a305682cefc3a26":
+        raise ValueError("gap inventory drift")
+    out={k:dict(key=k,policy=p,families=f,status="baseline",detail="至少一处条件定位",
+                gap_routes=[],clinical_alias_authorized=False) for k,(p,f) in book.items()}
+    seen=set()
+    for line in lines:
+        _,key,family,role,refs,_=line.split("|")
+        if key in seen or family!=",".join(book[key][1]) or not refs:raise ValueError("invalid row")
+        seen.add(key)
+        status={"位置待审":"pending","仅解释":"interpretation","§12 前评→§34，局部草稿":"prior"}.get(role,"context")
+        out[key].update(status=status,detail=role,gap_routes=refs.split(", "))
+    if Counter(v["status"] for v in out.values())!=Counter(baseline=399,pending=41,prior=4,interpretation=5,context=29):
+        raise ValueError("coverage changed")
+    return out
+
+if __name__=="__main__":
+    lines=gaps()
+    book=catalogue(lines)
+    if len(sys.argv)==3:
+        k=sys.argv[2]
+        if k not in book:raise SystemExit("未登记条件键")
+        print(json.dumps(book[k],ensure_ascii=False))
+    else:
+        assert catalogue(lines[::-1])==book
+        assert book["fever"]["status"]=="prior"
+        assert book["self_sweat"]["status"]=="pending" and set(book["self_sweat"]["gap_routes"])=={"034","233"}
+        assert all(not row["clinical_alias_authorized"] for row in book.values())
+        for bad in (lines[1:],lines+[lines[0]],lines[:-1]+[lines[0]],[lines[0].replace("104","105")]+lines[1:]):
+            try:catalogue(bad)
+            except ValueError:continue
+            raise AssertionError("unchecked metadata")
+        print(len(book),Counter(row["status"] for row in book.values()),"4 alterations rejected")

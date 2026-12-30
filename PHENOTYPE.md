@@ -110,3 +110,10 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 历史2845帧中1267个可简答帧涉及125键，逐帧传入独立合成未记片段，1267项保持U待审且无写入，跨病程替换1267项拒绝。1578帧未作为简答。P2-020 Linux 52763754893 成功，128会话134出口摘要保持。
 私库复现 python -B -X utf8 xu_graph/p2_payload_audit.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+
+### 逐键接管
+公开库运行 python -B -X utf8 engine/v1_start.py --inspect-key self_sweat 。私库将 engine 换成 xu_graph。gap_routes 仅列需要核查的路线，空列表不表示没有来源。baseline 表示已有至少一处条件定位，不保证每条路线有直接引文。clinical_alias_authorized 仅指本接口无权发布全局别名。改变清单后必须先复核来源，再更新索引版本与测试。
+## P2-025
+独立Linux 52764429457 已通过。两端 --check-index 验证478键、79项缺口、4种篡改拒收及排序不变。--inspect-key self_sweat 显示034和233两路，不授权跨条临床等价。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
+公开复现 python -B -X utf8 engine/v1_start.py --check-index
