@@ -205,3 +205,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 首次双侧互比未检出共享引用上的病程修改，退出1。改为执行前独立快照。两库 --check-space 退出0，1024槽对逐一匹配，漏槽、重复、换极性、单侧和双侧换病程均拒收。仅增强验收，不改冻结引擎。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-048
+P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749行3230槽700次观察引用。逐规则漏槽、错病程、伪ID、重复引用172例拒绝。128会话134出口摘要不变。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

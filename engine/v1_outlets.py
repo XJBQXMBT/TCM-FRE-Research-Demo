@@ -20,8 +20,11 @@ for idx in INDICES:
         cards.append(card)
     jobs.append((sid,pos,answers))
 print("recomputing",len(cards),"frames",flush=True)
+from p2_snapshot import audit
+snapshots=json.loads(json.dumps(cards))
 runs=e.batch(cards,rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 assert len(runs)==len(cards)
+audit(snapshots,runs,rs)
 rows=[]
 locations=[]
 for sid,pos,answers in jobs:
