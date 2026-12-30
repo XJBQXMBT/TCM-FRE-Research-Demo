@@ -34,3 +34,16 @@ for k,v in dict(binding={"dose":"second"},phase="BEFORE",value="different",site=
 reject(c,f,dict(a,route="chosen"))
 reject(out[0],f,a)
 print("12 rejected")
+# Synthetic agenda with a dose-bound homonym and an independent observation.
+mixed=deepcopy(f)
+mixed["results"][0]["next"]["binding"]={"dose":"second"}
+alt=deepcopy(f["results"][1])
+alt["route"]="bulk-independent-fixture"
+alt["next"]=dict(alt["next"],key="actual_headache",text="独立合成问题")
+mixed["results"].append(alt)
+ticket,_=prompt(c,mixed,seen)
+assert ticket["key"]=="actual_headache"
+reject(c,mixed,a)
+updated,_,_=apply(c,mixed,seen,dict(token=ticket["token"],state="N"))
+assert updated["records"][len(c["records"]):][0]["key"]=="actual_headache"
+print("blocked homonym isolated; independent question retained")

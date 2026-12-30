@@ -11,7 +11,14 @@ def prompt(card,frame,seen):
         raise ValueError("先澄清冲突或分歧")
     if card["frame"]["at"]>card["frame"]["cutoff"]:raise ValueError("评估晚于截止")
     pending=agenda(frame)
-    r,_=select_current(card,pending,seen)
+    # A non-equivalent owner blocks the key, not all independent questions.
+    signatures={}
+    for _,rows in pending:
+        for owner in rows:
+            signatures.setdefault(owner["next"]["key"],set()).add(signature(owner))
+    independent=[(state,rows) for state,rows in pending
+                 if len(signatures[rows[0]["next"]["key"]])==1]
+    r,_=select_current(card,independent,seen)
     if not r:raise ValueError("需结构化事件或无待补项")
     q=r["next"]
     owners=[o for _,rows in pending for o in rows if o["next"]["key"]==q["key"]]
