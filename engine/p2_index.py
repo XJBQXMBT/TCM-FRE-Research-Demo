@@ -24,6 +24,13 @@ def catalogue(lines):
         out[key].update(status=status,detail=role,gap_routes=refs.split(", "))
     if Counter(v["status"] for v in out.values())!=Counter(baseline=399,pending=41,prior=4,interpretation=5,context=29):
         raise ValueError("coverage changed")
+    # Route annotations are partial. Absence here never authorizes current-exam reuse.
+    prior={"taiyang_wind_context","cold_aversion","fever","dry_retching","self_sweat","nasal_noise"}
+    for k,row in out.items():
+        roles={r:row["detail"] for r in row["gap_routes"]}
+        if k in prior:
+            roles["034"]="§12 前评→§34，局部草稿"
+        row["route_roles"]=roles
     return out
 
 if __name__=="__main__":
@@ -36,6 +43,9 @@ if __name__=="__main__":
     else:
         assert catalogue(lines[::-1])==book
         assert book["fever"]["status"]=="prior"
+        assert book["self_sweat"]["route_roles"]=={"034":"§12 前评→§34，局部草稿","233":"位置待审"}
+        assert book["dry_retching"]["status"]=="baseline"
+        assert book["dry_retching"]["route_roles"]=={"034":"§12 前评→§34，局部草稿"}
         assert book["self_sweat"]["status"]=="pending" and set(book["self_sweat"]["gap_routes"])=={"034","233"}
         assert all(not row["clinical_alias_authorized"] for row in book.values())
         for bad in (lines[1:],lines+[lines[0]],lines[:-1]+[lines[0]],[lines[0].replace("104","105")]+lines[1:]):

@@ -117,3 +117,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 独立Linux 52764429457 已通过。两端 --check-index 验证478键、79项缺口、4种篡改拒收及排序不变。--inspect-key self_sweat 显示034和233两路，不授权跨条临床等价。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
 公开复现 python -B -X utf8 engine/v1_start.py --check-index
+## P2-026
+两库索引通过。route_roles 仅列缺口及六项前评，self_sweat 在034为前评、233位置待审。首次按前评子串筛选误含身份锚，精确角色与 history() 六项一致。无医学授权。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
+公开复现 python -B -X utf8 engine/v1_start.py --check-index
