@@ -37,3 +37,11 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 核对固定UMO对象、DS候选登记及DOT仪表。只读来源接口21处定位，22条链接、17个候选，1处双候选并列，0授权写入。63次篡改来源、原文、审核字段均拒收。未核得全局临床同义授权，不发布原文或词表。
 私库复现 python -B -X utf8 xu_graph/p2_umo.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+
+### 模型与评估端边界
+
+模型对接从 p2_source.request 和 review 开始，替代直接调用底层 candidate。可信控制器为当前问题创建 Source，只取无金标、无目标方名的独立合成片段。只把 request 返回的三个字段发往模型。span 使用 Unicode 代码点、左闭右开。review 只生成 pending，禁止自动转成 respond。控制器必须独立保存输入，禁止将测试答案、评分信息、审计回执拼入模型文本。当前未实现去标识、自动去答案或网络身份验证，不接真实患者。
+## P2-009
+两端 --check-source 退出0。核查端指定文本、来源编号与版本、模型版本，提议只能返回 token、span、state。1条待审，18项越权、错绑、越界和直接写入反例拒收。只约束来源位置，不证明语义或外部真实性。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
+公开复现 python -B -X utf8 engine/v1_start.py --check-source

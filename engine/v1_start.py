@@ -34,6 +34,8 @@ def main(words):
             return run("p2_protocol_test.py")
         if words==["--check-current"]:
             return run("p2_current_test.py")
+        if words==["--check-source"]:
+            return run("p2_source.py")
         if words==["--check-review"]:
             return run("v1_review_test.py")
         if words==["--check-history"]:
