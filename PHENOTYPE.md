@@ -33,3 +33,7 @@
 P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录验证57/57帧六键，按原适配器核对正反投影，171项错时、错引、错评估均未投影。公开 --check-current 热多寒少五问后仍需结构化证据，未补造发作史。只按原键共享当次记录，不合并病史，不把帧数当作方剂数。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-008
+核对固定UMO对象、DS候选登记及DOT仪表。只读来源接口21处定位，22条链接、17个候选，1处双候选并列，0授权写入。63次篡改来源、原文、审核字段均拒收。未核得全局临床同义授权，不发布原文或词表。
+私库复现 python -B -X utf8 xu_graph/p2_umo.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
