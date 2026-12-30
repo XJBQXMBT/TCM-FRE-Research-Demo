@@ -1,5 +1,7 @@
 # 统一表型接管与条件定位缺口
 
+P2-018 在 33 项中查得 4 项跨条前评定位，余 29 项待分层。§12 的前评不等于 §34 的当前表现。
+
 P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、5项仅解释。以下原始分账依据 P2-015。公开受测代码 04d98e99bc8e252186c7dc6af45591a5274c5c6d，[独立 Linux 运行 14/14](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/52755094891)。增量核验程序只在私库，定位依赖本机冻结材料。公开库可复验入口与原有路径。
 
 478 键中 399 键至少有一个条件位置。下表列出尚无直接条件位置的 79 键。5 键有解释性位置，74 键待定位。路线来自历史问题或辅助键归属，不能据此认定原文明确写出该条件。代码 15、55 表示适配器家族，不是条号。
@@ -23,12 +25,12 @@ P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、
 |actual_purgation|15|位置待审|034|
 |actual_purgation_procedure|55|待定位|r107_1-relative-before-source-v1, r147_2-actual-distinct-chain-relative-v1, r76_5, r76_7, r76_8, r79_1-bound-study, r80_1-bound-study|
 |actual_sweating_procedure|55|待定位|r147_2-actual-distinct-chain-relative-v1, r70_4-bound-study, r76_5, r76_7, r76_8|
-|cold_aversion|15|待定位|034|
+|cold_aversion|15|§12 前评→§34，局部草稿|034|
 |current_group_malaria_like|15|位置待审|025|
 |dyspnea|15|位置待审|034|
 |early_diarrhea|15|位置待审|315|
 |emesis_precedes_assessment|55|待定位|r76_5, r76_7, r76_8|
-|fever|15|待定位|034|
+|fever|15|§12 前评→§34，局部草稿|034|
 |followup_diarrhea_relative|15|位置待审|159|
 |gancao_ginger_actually_administered|15|仅解释|r29_4|
 |generic_xiexin_actually_ingested|15|位置待审|159|
@@ -46,7 +48,7 @@ P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、
 |judgment|15|位置待审|233|
 |lizhong_actually_given|15|位置待审|159|
 |lizhong_followup|15|待定位|159|
-|nasal_noise|15|待定位|034|
+|nasal_noise|15|§12 前评→§34，局部草稿|034|
 |observed_heavy_sweat_after_ingestion|15|位置待审|025|
 |observed_spontaneous_sweat_event|55|待定位|r165_1-bound-study|
 |onset_of_same_literary_course|55|待定位|r107_1-relative-before-source-v1, r135_1-same-site-study, r146_1-relative-stage-v1, r147_2-actual-distinct-chain-relative-v1|
@@ -84,7 +86,7 @@ P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、
 |sweat_precedes_assessment|55|待定位|r70_4-bound-study, r76_5, r76_7, r76_8|
 |sweating|15|位置待审|034|
 |sweating_before_purgation|55|待定位|r147_2-actual-distinct-chain-relative-v1|
-|taiyang_wind_context|15|待定位|034|
+|taiyang_wind_context|15|§12 前评→§34，局部草稿|034|
 |urge|15|位置待审|233|
 |urine|15|位置待审|233|
 |yangming|15|位置待审|233|
