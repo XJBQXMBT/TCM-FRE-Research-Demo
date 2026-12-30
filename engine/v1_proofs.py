@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "version 4.24.0," in version
     for mod in mods:
         run("-DwarningAsError=true","-o",str(Path(tmp)/(mod+".olean")),mod+".lean")
+    print(run("-DwarningAsError=true","P2Polarity.lean"))
     text="".join("import "+m+"\n" for m in mods)
     text+="".join(f"#check {n}\n#print axioms {n}\n" for _,n,_ in obligations if n)
     text+="#check V1Live.finiteProgress\n#print axioms V1Live.finiteProgress\n"

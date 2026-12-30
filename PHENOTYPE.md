@@ -193,3 +193,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 私库 p2_polarity.py 与公开 --check-space 退出0。第14与31条四键四态256组全过，CC175 NN57 UU8 UN7 NU7 YN1 NY1 YY0。有限枚举，非临床频率。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-045
+两库 --proofs 严格编译，原12/12不变。P2Polarity.required、exclusive 无公理。相同真值的正反必要文字在任意合取上下文不可双Y，异值和析取反例已编译。定理不认证输入同源或医学同义。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --proofs
+公开复现 python -B -X utf8 engine/v1_start.py --proofs
