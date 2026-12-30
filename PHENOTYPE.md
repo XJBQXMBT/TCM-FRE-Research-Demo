@@ -121,3 +121,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 两库索引通过。route_roles 仅列缺口及六项前评，self_sweat 在034为前评、233位置待审。首次按前评子串筛选误含身份锚，精确角色与 history() 六项一致。无医学授权。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
 公开复现 python -B -X utf8 engine/v1_start.py --check-index
+## P2-027
+本机源端核验六项前评进入正确门，18个评估或时间替换被挡，3种身份混入、跨路误标、漏标均检出。公开库仅同步结果。
+私库复现 python -B -X utf8 xu_graph/p2_history_source.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
