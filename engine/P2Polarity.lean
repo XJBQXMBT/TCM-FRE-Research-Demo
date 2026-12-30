@@ -40,3 +40,33 @@ example : FTIR.eval (.or (.neg (.atom 0)) .top) (fun _ => .y) = .y := by decide
 #print axioms required
 #print axioms exclusive
 end P2Polarity
+
+namespace P2Polarity
+variable (q : ScopePacket) (r t : RulePacket) (s u : SlotPacket)
+    (xs ys : List EvidencePacket)
+
+theorem sameProjection
+    (pos : (resolve q r xs s).positiveIds.Perm (resolve q t ys u).positiveIds)
+    (neg : (resolve q r xs s).negativeIds.Perm (resolve q t ys u).negativeIds) :
+    (resolve q r xs s).state = (resolve q t ys u).state := by
+  have emp {α : Type} (l : List α) : l.isEmpty = decide (l.length = 0) := by cases l <;> simp
+  have p := pos.length_eq
+  have n := neg.length_eq
+  simp only [resolve, List.length_map] at p n
+  simp only [resolve, project, emp, List.length_map, p, n]
+
+theorem receiptExclusive
+    (pos : (resolve q r xs s).positiveIds.Perm (resolve q t ys u).positiveIds)
+    (neg : (resolve q r xs s).negativeIds.Perm (resolve q t ys u).negativeIds)
+    (a b : Context) (i j : Nat) (v w : Nat → Truth)
+    (left : (resolve q r xs s).state = .ok (v i))
+    (right : (resolve q t ys u).state = .ok (w j))
+    (h : FTIR.eval (plug (.atom i) a) v = .y) :
+    FTIR.eval (plug (.neg (.atom j)) b) w ≠ .y := by
+  have eq := sameProjection q r t s u xs ys pos neg
+  rw [left,right] at eq
+  exact exclusive a b i j v w (Except.ok.inj eq) h
+
+#print axioms sameProjection
+#print axioms receiptExclusive
+end P2Polarity

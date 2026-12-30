@@ -197,3 +197,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 两库 --proofs 严格编译，原12/12不变。P2Polarity.required、exclusive 无公理。相同真值的正反必要文字在任意合取上下文不可双Y，异值和析取反例已编译。定理不认证输入同源或医学同义。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --proofs
 公开复现 python -B -X utf8 engine/v1_start.py --proofs
+## P2-046
+双库 --proofs 退出0。sameProjection 证明同域且正反编号各自置换相等则 resolve 状态相等；receiptExclusive 在成功槽值绑定下推出相反必要文字不可双Y。依赖 propext、Classical.choice、Quot.sound。未认证编号来源。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --proofs
+公开复现 python -B -X utf8 engine/v1_start.py --proofs
