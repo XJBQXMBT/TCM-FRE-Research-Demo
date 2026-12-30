@@ -21,6 +21,8 @@ for k in keys:
                 assert list(bound.values())==card["records"]
             labels.append((k,state,sweat))
             cards.append(card)
+from copy import deepcopy
+original=deepcopy(cards)
 frames=e.batch(cards,rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 for (k,state,sweat),frame in zip(labels,frames,strict=True):
     got={r["route"]:r["state"] for r in frame["results"]}
@@ -49,6 +51,7 @@ for v in product("YNUC",repeat=4):
         card=reply(card,dict(route="bulk-"+rules[0]["id"],state="U",next=q),sign)
     assert vector(card)==v
     missing.append(card)
+refs={vector(c):deepcopy(c["records"]) for c in original+missing}
 rest=e.batch(missing,rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 matrix.update((vector(c),f) for c,f in zip(missing,rest,strict=True))
 assert len(matrix)==256
@@ -64,3 +67,37 @@ for v,frame in matrix.items():
     counts[pair]+=1
 assert counts["YN"]==counts["NY"]==1 and counts["YY"]==0
 print("complete polarity matrix",counts)
+
+def signed(frame,reference):
+    pairs=[]
+    for rule in rules:
+        result,=[x for x in frame["results"] if x["route"]=="bulk-"+rule["id"]]
+        slots=result["slots"]
+        if sorted(x["key"] for x in slots)!=sorted(keys):return False
+        trace=result["source_trace"]
+        if len({x["id"] for x in trace})!=len(trace):return False
+        for slot in slots:
+            for sign,field in (("Y","positiveIds"),("N","negativeIds")):
+                ids=sorted(x["id"] for x in trace if x["key"]==slot["key"] and x["state"]==sign)
+                if ids!=sorted(slot[field]):return False
+        pairs.append(sorted(trace,key=lambda x:x["id"]))
+    return pairs[0]==pairs[1]==sorted(reference,key=lambda x:x["id"])
+
+
+import json
+
+assert all(signed(frame,refs[v]) for v,frame in matrix.items())
+sample=matrix[tuple("YYYY")]
+for change in ("missing","duplicate","flip","foreign","both"):
+    bad=json.loads(json.dumps(sample))
+    row=bad["results"][0]
+    slots=row["slots"]
+    if change=="missing":slots.pop()
+    if change=="duplicate":slots[-1]=slots[0]
+    if change=="flip":slots[0]["negativeIds"]=slots[0]["positiveIds"]
+    if change=="foreign":row["source_trace"][0]["course"]="different"
+    if change=="both":
+        for item in bad["results"]:
+            item["source_trace"][0]["course"]="different"
+    assert not signed(bad,refs[tuple("YYYY")]),change
+print("1024 slot pairs bound to matching traces, 5 alterations rejected")

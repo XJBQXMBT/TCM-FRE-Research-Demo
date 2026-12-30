@@ -201,3 +201,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 双库 --proofs 退出0。sameProjection 证明同域且正反编号各自置换相等则 resolve 状态相等；receiptExclusive 在成功槽值绑定下推出相反必要文字不可双Y。依赖 propext、Classical.choice、Quot.sound。未认证编号来源。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --proofs
 公开复现 python -B -X utf8 engine/v1_start.py --proofs
+## P2-047
+首次双侧互比未检出共享引用上的病程修改，退出1。改为执行前独立快照。两库 --check-space 退出0，1024槽对逐一匹配，漏槽、重复、换极性、单侧和双侧换病程均拒收。仅增强验收，不改冻结引擎。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space
