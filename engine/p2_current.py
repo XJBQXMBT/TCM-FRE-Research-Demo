@@ -33,6 +33,14 @@ def projected(card,key,record,mods):
           x["projected"]["state"]==record["state"]}
     return bool(hits) and hits=={rule["id"] for rule in packet["rules"]}
 
+def declared_projection(card,route,record):
+    from v1_live import rs
+    rule,=[x for x in rs if "bulk-"+x["id"]==route]
+    packet,bound=e.declared(rule,card)
+    return bound.get(record["id"])==record and any(
+        x["id"]==record["id"] and x["slot"]==record["key"] and
+        x["rule"]==route and x["state"]==record["state"] for x in packet["evidence"])
+
 def checked(card,owners):
     r=pair(card,owners)
     if not r:return None
@@ -40,5 +48,6 @@ def checked(card,owners):
     for sign in ("Y","N"):
         updated=reply(card,r,sign)
         obs=updated["records"][-1]
+        if not declared_projection(updated,r["route"],obs):return None
         if not projected(updated,obs["key"],obs,mods):return None
     return r

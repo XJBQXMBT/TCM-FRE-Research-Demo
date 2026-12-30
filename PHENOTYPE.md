@@ -129,3 +129,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 79个跨路键涉及447个键与路径对，51键76对同帧可见，43键61对出现签名差异。初始卡与空已问集逐帧探测选中13键19对，含6对异签名，均保留双方出处。非完整时序重放或医学同义授权。
 私库复现 python -B -X utf8 xu_graph/p2_overlap.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-029
+共问前对Y和N预演两侧真实证据包。私库 p2_cross_test.py 57帧6键通过，171次错时点、错事件、错评估两侧均挡。两库五问回放通过。仅合成输入。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
