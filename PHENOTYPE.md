@@ -153,3 +153,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 两库真实问答帧上四态候选重放通过，56种展示替换被拒。含部位、程度、病程、剂次、错引、强改审核。只核对外部给定的归档响应，不证明陈述真实或授权写入。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-035
+本机2845帧中1267可问帧125键均可重放待审未记候选，错病程及捏造程度各1267次拒绝。其余1578帧未走简单输入。不含模型评估。
+私库复现 python -B -X utf8 xu_graph/p2_payload_audit.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
