@@ -53,3 +53,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 在有直接引文的131键中，本机候选定位部位21键、程度2键、相对量1键，类别可重叠。保留原位置、路线、作用域，0写入。少阴、少气、小结胸、无大热均未拆成程度事实。原文不上传。
 私库复现 python -B -X utf8 xu_graph/p2_literal.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-012
+双端 --check-aux 11/11。§29同剂仅足温仍U，手仍冷得N，另一剂手仍冷回U。§131仅项强或早次评估不能替代当次柔痉状，均U。三辅助键保留，未改触发条件。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-aux
+公开复现 python -B -X utf8 engine/v1_start.py --check-aux
