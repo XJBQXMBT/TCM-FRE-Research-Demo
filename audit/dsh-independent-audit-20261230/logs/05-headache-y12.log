@@ -1,0 +1,162 @@
+仅限合成，检索词不计入证据。可输入当前待补键的完整 JSON 记录。 {'case': 'synthetic-live', 'course': 'course-one', 'assessment': 'now', 'at': 100, 'cutoff': 100}
+bulk-xu113-001-r13_1  §13  待补  
+bulk-xu113-020-r35_1  §35  待补  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-001-r13_1 / bulk-xu113-020-r35_1  本次评估有独立记录确认太阳病语境吗？不能由召回症状倒推。  当前评估  {"assessment": "now", "evidence_role": "independent_current_pattern_attestation", "value": null}
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+适配器分支仅显示运行结果，无整链证明
+本次评估有独立记录确认太阳病语境吗？不能由召回症状倒推。 independent_current_pattern_attestation None
+待补键 ['classical_huoluan_386', 'dry_retching', 'taiyang_context', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  待补  
+bulk-xu113-020-r35_1  §35  待补  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-001-r13_1 / bulk-xu113-020-r35_1  本次评估确实有头痛吗？  当前评估  {"assessment": "now", "evidence_role": "actual_current_observation", "value": null}
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+适配器分支仅显示运行结果，无整链证明
+本次评估确实有头痛吗？ actual_current_observation None
+待补键 ['actual_headache', 'classical_huoluan_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  待补  
+bulk-xu113-020-r35_1  §35  待补  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-001-r13_1 / bulk-xu113-020-r35_1  本次评估确实有发热吗？  当前评估  {"assessment": "now", "evidence_role": "actual_current_observation", "value": null}
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+适配器分支仅显示运行结果，无整链证明
+本次评估确实有发热吗？ actual_current_observation None
+待补键 ['actual_fever', 'classical_huoluan_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  待补  
+bulk-xu113-020-r35_1  §35  待补  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-001-r13_1  本次是否明确有汗出？未记不当无汗。  当前评估  {"assessment": "now", "evidence_role": "actual_current_observation", "value": null}
+补证  bulk-xu113-020-r35_1  本次有周身疼吗？  当前评估  {"assessment": "now", "evidence_role": "actual_current_observation", "value": null}
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+适配器分支仅显示运行结果，无整链证明
+本次是否明确有汗出？未记不当无汗。 actual_current_observation None
+待补键 ['actual_general_body_ache', 'actual_sweat', 'classical_huoluan_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  待补  
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-001-r13_1  本次评估确实见恶风、遇风不适吗？  当前评估  {"assessment": "now", "evidence_role": "actual_current_observation", "value": null}
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+适配器分支仅显示运行结果，无整链证明
+本次评估确实见恶风、遇风不适吗？ actual_current_observation None
+待补键 ['actual_wind_aversion', 'classical_huoluan_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  是否有独立的古书「霍乱」语境证据？不等同现代病名。  当前评估  {"assessment": "now", "evidence_role": "independently_attested_classical_text_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+是否有独立的古书「霍乱」语境证据？不等同现代病名。 independently_attested_classical_text_context None
+待补键 ['classical_huoluan_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  同评是否实见头痛？  当前评估  {"assessment": "now", "evidence_role": "actual_headache_current", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+同评是否实见头痛？ actual_headache_current None
+待补键 ['dry_retching', 'headache_386', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  同评是否实见发热？  当前评估  {"assessment": "now", "evidence_role": "actual_fever_same_review", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+同评是否实见发热？ actual_fever_same_review None
+待补键 ['dry_retching', 'fever_386', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  同评是否实见身体疼痛？  当前评估  {"assessment": "now", "evidence_role": "actual_general_body_pain", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+同评是否实见身体疼痛？ actual_general_body_pain None
+待补键 ['body_pain_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  同评是否有本条寒多的明确辨识？仅说怕冷不代证。  当前评估  {"assessment": "now", "evidence_role": "independent_relative_cold_predominance", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+同评是否有本条寒多的明确辨识？仅说怕冷不代证。 independent_relative_cold_predominance None
+待补键 ['cold_predominant_386', 'dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  待补  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-slice-mid-r386_2  本评有没有想饮水？本条不用水须有明确相反记录，仅未饮水或未记都不算。  当前评估  {"assessment": "now", "evidence_role": "explicitly_assessed_water_desire_in_this_textual_context", "value": null}
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+本评有没有想饮水？本条不用水须有明确相反记录，仅未饮水或未记都不算。 explicitly_assessed_water_desire_in_this_textual_context None
+待补键 ['dry_retching', 'qualifying_water_desire_386', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  本支关闭  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有干呕的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+本次同一评估有没有干呕的实见记录？ observed_present None
+待补键 ['dry_retching', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > bulk-xu113-001-r13_1  §13  文献指向  桂枝汤
+bulk-xu113-020-r35_1  §35  本支关闭  
+bulk-slice-mid-r386_2  §386  本支关闭  
+bulk-xu113-100-song-378-scope-v1  §378  待补  
+hist-45-49-S152-r3  §152  待补  
+补证  bulk-xu113-100-song-378-scope-v1  本次同一评估有没有吐涎沫的实见记录？  当前评估  {"assessment": "now", "evidence_role": "observed_present", "value": null}
+补证  hist-45-49-S152-r3  本条所选同阶段是否有独立原字「太阳中风」语境？  AT  {"binding": {}}
+声明式正向 Lean 回执 {"route": "bulk-xu113-001-r13_1", "source": {"edition": "Song-frozen", "clause": 13, "line": 14, "column": "C3", "start": 16, "end": 21, "sha256": "a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c"}, "candidate": "桂枝汤", "role": "literary_named_direction_not_clinical", "rule_sha256": "cf786704f10687e8c63be853a0e750a073f031c8614007089a56aaea062c505a", "certificate": {"clause": 13, "cutoff": 100, "reply": {"coverage_delta": 0, "error": null, "formal": false, "kernel": "MathCore01.ScopedRule/applyRule", "rows": [{"candidate": "桂枝汤", "clause": 13, "corpus": "Song-frozen@a35fcc28b1311602d81dfe40c7a9857b64b6f4c8abf7a3633094db2cc579808c", "guard": "Y", "id": "bulk-xu113-001-r13_1", "next": null, "result": "Y", "scope": "Y", "slots": [{"key": "taiyang_context", "negativeIds": [], "positiveIds": ["live-1"], "state": "Y"}, {"key": "actual_headache", "negativeIds": [], "positiveIds": ["live-2"], "state": "Y"}, {"key": "actual_fever", "negativeIds": [], "positiveIds": ["live-3"], "state": "Y"}, {"key": "actual_sweat", "negativeIds": [], "positiveIds": ["live-4"], "state": "Y"}, {"key": "actual_wind_aversion", "negativeIds": [], "positiveIds": ["live-5"], "state": "Y"}], "source": {"end": 21, "quote": "桂枝湯主之", "start": 16}, "status": "matched", "target": {"code": "桂枝汤", "kind": "formula", "mode": "prescribes"}, "world": "xu113-scoped-research-v1"}], "status": "ok"}, "rule": "bulk-xu113-001-r13_1"}}
+适配器分支仅显示运行结果，无整链证明
+本次同一评估有没有吐涎沫的实见记录？ observed_present None
+待补键 ['expel_saliva_foam', 'taiyang_wind_attested_152']
+Y有 N无 U未记 C冲突 W模拟有无 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > 停止原因 主动退出 已登记记录 12
+bulk-xu113-001-r13_1  文献指向 
+bulk-xu113-020-r35_1  本支关闭 
+bulk-slice-mid-r386_2  本支关闭 
+bulk-xu113-100-song-378-scope-v1  仍缺证据，记录结束 expel_saliva_foam
+hist-45-49-S152-r3  仍缺证据，记录结束 taiyang_wind_attested_152

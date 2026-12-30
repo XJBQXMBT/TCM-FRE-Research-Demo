@@ -1,0 +1,15 @@
+active 128
+active 49
+active 48
+active 38
+active 27
+active 17
+active 7
+active 4
+active 3
+active 2
+cost Counter({'Y': 185, 'U': 44, 'N': 10}) stops Counter({'pending': 101, 'done': 27})
+short rows 46 sessions 46 IDs 43
+IDs ['XU113-001', 'XU113-007', 'XU113-013', 'XU113-017', 'XU113-020', 'XU113-022', 'XU113-023', 'XU113-024', 'XU113-026', 'XU113-029', 'XU113-040', 'XU113-042', 'XU113-043', 'XU113-047', 'XU113-051', 'XU113-057', 'XU113-058', 'XU113-059', 'XU113-060', 'XU113-061', 'XU113-065', 'XU113-066', 'XU113-068', 'XU113-069', 'XU113-071', 'XU113-072', 'XU113-074', 'XU113-077', 'XU113-080', 'XU113-081', 'XU113-083', 'XU113-085', 'XU113-086', 'XU113-093', 'XU113-097', 'XU113-099', 'XU113-100', 'XU113-102', 'XU113-103', 'XU113-104', 'XU113-107', 'XU113-109', 'XU113-113']
+69e82171c9e077134d16f713cd1eeb8f95157b2b87875072085b30290efa85e5
+sessions with outlet still pending 19

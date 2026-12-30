@@ -1,0 +1,7 @@
+mask 0..31, bit 0 = first record UUUUUUUUUUUUUUUXUUUUUUUUUUUUUUUY Counter({'U': 30, 'X': 1, 'Y': 1})
+'onlyFull' does not depend on any axioms
+'removal' does not depend on any axioms
+
+prefix, omissions, conflicting input ['U', 'U', 'U', 'U', 'X', 'Y', 'U', 'U', 'U', 'U', 'X', 'C']
+strict tail 0
+5/5 withheld, 4 missing, 1 divergence; conflict protected
