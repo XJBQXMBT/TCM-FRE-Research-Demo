@@ -32,3 +32,35 @@ for (k,state,sweat),frame in zip(labels,frames,strict=True):
         if state=="C":expected=["C","C"]
     assert actual==expected,(k,state,sweat,actual,expected)
 print(len(frames),"dual projections, opposite polarity preserved")
+
+# Complete the 4^4 matrix, retaining the 28 targeted checks above.
+from itertools import product
+from collections import Counter
+def vector(card):
+    codes={frozenset():"U",frozenset("Y"):"Y",frozenset("N"):"N",frozenset("YN"):"C"}
+    return tuple(codes[frozenset(r["state"] for r in card["records"] if r["key"]==k)] for k in keys)
+matrix={vector(c):f for c,f in zip(cards,frames,strict=True)}
+missing=[]
+for v in product("YNUC",repeat=4):
+    if v in matrix:continue
+    card=start(["项背强"])
+    for key,sign in zip(keys,v,strict=True):
+        q=dict(key=key,phase="CURRENT",assessment=card["frame"]["assessment"],value=None)
+        card=reply(card,dict(route="bulk-"+rules[0]["id"],state="U",next=q),sign)
+    assert vector(card)==v
+    missing.append(card)
+rest=e.batch(missing,rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
+matrix.update((vector(c),f) for c,f in zip(missing,rest,strict=True))
+assert len(matrix)==256
+counts=Counter()
+for v,frame in matrix.items():
+    got={r["route"]:r["state"] for r in frame["results"]}
+    pair="".join(got["bulk-"+r["id"]] for r in rules)
+    def expected(required):
+        if "C" in v:return "C"
+        if any(x!="U" and x!=y for x,y in zip(v,required,strict=True)):return "N"
+        return "U" if "U" in v else "Y"
+    assert pair==expected("YYYY")+expected("YYNY"),(v,pair)
+    counts[pair]+=1
+assert counts["YN"]==counts["NY"]==1 and counts["YY"]==0
+print("complete polarity matrix",counts)

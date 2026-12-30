@@ -189,3 +189,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 两库 --check-space 退出0。第14、31条三表现与一个语境28组同一观察双投影。其余三条件齐全时汗出 Y/N/U/C 对应 YN、NY、UU、CC。无同义授权。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-044
+私库 p2_polarity.py 与公开 --check-space 退出0。第14与31条四键四态256组全过，CC175 NN57 UU8 UN7 NU7 YN1 NY1 YY0。有限枚举，非临床频率。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space
