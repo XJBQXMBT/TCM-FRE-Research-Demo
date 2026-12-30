@@ -44,6 +44,9 @@ def enter(card,frame,read=input,show=print):
     for owner in info["routes"]:
         q=owner["question"]
         b=q.get("binding") or {}
+        from v1_binding import reference
+        ref=reference(owner["route"],q)
+        if ref:refs.append(ref)
         if owner["route"]=="149" and b.get("purge"):refs.append(b["purge"])
         for v in [q.get("exact_value"),q.get("value"),*(q.get("permitted_values") or [])]:
             if type(v) in (int,str) and v not in vals:vals.append(v)
