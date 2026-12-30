@@ -17,3 +17,7 @@
 公开 --check-protocol 合成四问均有，取得第14条回执。私库 --phenotype 项背强 实际管道只在汗出答无，取得第31条回执。均退出0。未调用外部模型。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-protocol
 公开复现 python -B -X utf8 engine/v1_start.py --check-protocol
+## P2-004
+公开包 --check-protocol 退出0，两条路线前三问完全相同，仅改变第三项汗出答复，分别取得第14与31条回执。公开工作流增加表型登记、作用域和协议三项。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-protocol
+公开复现 python -B -X utf8 engine/v1_start.py --check-protocol

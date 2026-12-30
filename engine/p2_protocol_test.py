@@ -14,3 +14,14 @@ for bad in (p,dict(p,review="approved"),dict(token=p["token"],answer="没有记�
     except ValueError:continue
     raise AssertionError("model wrote fact")
 print("pending isolation OK")
+
+def no_sweat(q):
+    return dict(token=q["token"],answer="无" if "汗出" in q["question"] else "有")
+other=session(["项背强"],no_sweat)
+assert result["stop"]==other["stop"]=="complete"
+assert [r["route"] for r in other["receipts"]]==["bulk-xu113-026-r31_1"]
+assert len(result["audit"])==len(other["audit"])==4
+assert [r["ticket"] for r in result["audit"][:3]]==[r["ticket"] for r in other["audit"][:3]]
+assert [r["answer"] for r in other["audit"]]==["有","有","无","有"]
+assert other["audit"][2]["ticket"]["key"]=="actual_sweat"
+print("two certified branches, same first three questions")
