@@ -152,3 +152,50 @@ def owners_audit(cards,runs):
     refs=next(ids for _,_,ids in altered if len(set(ids))>1)
     refs[0]=refs[-1]
     assert digest(altered)!=pin
+
+def states233(card):
+    f=card["frame"]
+    selectors=dict(honey_text="Song:C3:L234[39,46)",pig_material="Song:C3:L234[52,56)",
+                   pig_heading="Song:C4:L234[108,112)")
+    keys=set("yangming self_sweat urine judgment hard urge".split())|set(selectors)
+    seen={k:set() for k in keys}
+    for x in card["records"]:
+        k=x["key"]
+        if k not in keys or x["ref"] is not None or x["value"]!=selectors.get(k):continue
+        if x["visible"]>f["cutoff"] or any(x[j]!=f[j] for j in ("case","course","at","assessment")):continue
+        seen[k].add(x["state"])
+    return {k:"C" if len(v)>1 else next(iter(v),"U") for k,v in seen.items()}
+
+def other_audit(cards,runs):
+    counts=Counter()
+    for card,frame in zip(cards,runs,strict=True):
+        inv={x["id"]:x for x in card["records"]}
+        for row in frame["results"]:
+            r=row["route"]
+            t=row.get("source_trace") or row
+            if r=="233":
+                assert states233(card)==t["states"]
+                counts[r]+=1
+            if r=="315":
+                for uid in t.get("input_record_ids",[]):
+                    assert uid in inv
+                    counts[r]+=1
+            if r=="104":
+                for x in t.get("scope_audit",{}).get("trace",[]):
+                    assert set(x["source_receipt_ids"])<=inv.keys()
+                    counts[r]+=len(x["source_receipt_ids"])
+            if r=="034":
+                for x in t.get("provenance",[])+t.get("historical_provenance",[]):
+                    assert x["owner"] in inv
+                    counts[r]+=1
+    print("other",counts)
+    assert dict(counts)=={"034":84,"104":60,"315":55,"233":36}
+    # Synthetic controls for selector source, visibility, reference and conflict.
+    f=dict(case="A",course="B",assessment="C",at=1,cutoff=2)
+    a=dict(case="A",course="B",assessment="C",at=1,visible=2,ref=None,key="pig_heading",
+           value="Song:C4:L234[108,112)",state="Y")
+    def state(*obs):return states233(dict(frame=f,records=obs))["pig_heading"]
+    assert state(a)=="Y" and state(a,dict(a,state="N"))=="C" and state()=="U"
+    for wrong in (dict(value="Song:C3:L234[108,112)"),dict(course="foreign"),
+                  dict(assessment="foreign"),dict(visible=3),dict(ref="alien")):
+        assert state(dict(a,**wrong))=="U"

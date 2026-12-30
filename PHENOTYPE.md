@@ -221,3 +221,7 @@ P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749�
 双库936帧退出0。初版混入其他列表型来源，改按5类时序适配器核验12路271行5629次编号均属当帧。逐帧编号多重集摘要可检测漏行及同帧替换，仅回归，不认证关系语义。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-052
+双库936帧退出0。§34、104、315当帧编号各84、60、55次；§233外治36帧九状态独立重算一致，错列、病程、评估、可见时间、引用均挡。未证明编号选择的充分性。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
