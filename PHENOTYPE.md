@@ -29,3 +29,7 @@
 同名异绑定仅隔离对应键。私有历史帧首问1208保持，59个原阻塞帧中2个可安全改问，57个保留结构化入口。公开 --check-space 四态、12项反例及异剂同名隔离和独立改问均通过。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-007
+P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录验证57/57帧六键，按原适配器核对正反投影，171项错时、错引、错评估均未投影。公开 --check-current 热多寒少五问后仍需结构化证据，未补造发作史。只按原键共享当次记录，不合并病史，不把帧数当作方剂数。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current

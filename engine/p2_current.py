@@ -1,0 +1,44 @@
+"""Only these current slots use a null reference in both frozen adapters."""
+from v1_live import e,reply
+
+def pair(card,owners):
+    if len(owners)!=2 or any(o["state"]!="U" for o in owners):return None
+    r,t=sorted(owners,key=lambda o:not o["route"].startswith("bulk-"))
+    q,b=r["next"],t["next"]
+    f=card["frame"]
+    k=q["key"]
+    if (b["key"]!=k or q.get("value") is not None or q.get("phase")!="CURRENT"
+        or q.get("assessment")!=f["assessment"] or set(q)!=set("key text phase assessment value evidence_role reason witness".split())):
+        return None
+    routes=(r["route"],t["route"])
+    if routes==("bulk-xu113-013-r27_3","xu113-011-r23_7-both-readings"):
+        if k not in {"taiyang_context","actual_fever","actual_cold_aversion","more_heat_than_cold"}:return None
+        if set(b)!=set("binding key text phase reason".split()) or b["phase"]!="CURRENT":return None
+        if set(b["binding"])!={"selected_day_group","explicit_complete_count","attacks_as_separate_event_ids"}:return None
+    elif routes==("bulk-xu113-103-song-313-scope-v1","XU113-105-historical-adapter-v1"):
+        if k not in {"independent_shaoyin_context","throat_pain_now"}:return None
+        if set(b)!={"binding","key","text"} or set(b["binding"])!={"assessment","historical_event"}:return None
+        if b["binding"]["assessment"]!=f["assessment"]:return None
+    else:return None
+    return r
+
+def projected(card,key,record,mods):
+    if key in ("independent_shaoyin_context","throat_pain_now"):
+        ps=mods["last"].prepare_public(card,"XU113-105")["packets"]
+        return bool(ps) and all(any(x["slot"]==key and x["id"]==record["id"] and
+            x["state"]==record["state"] for x in p["evidence"]) for p in ps)
+    packet,meta=mods["early023"].plan(card)
+    hits={x["projected"]["rule"] for x in meta["proof"]
+          if x["record"]==record and x["projected"]["slot"]==key and
+          x["projected"]["state"]==record["state"]}
+    return bool(hits) and hits=={rule["id"] for rule in packet["rules"]}
+
+def checked(card,owners):
+    r=pair(card,owners)
+    if not r:return None
+    mods={name:m for name,_,m in e.temporal_registrations()}
+    for sign in ("Y","N"):
+        updated=reply(card,r,sign)
+        obs=updated["records"][-1]
+        if not projected(updated,obs["key"],obs,mods):return None
+    return r
