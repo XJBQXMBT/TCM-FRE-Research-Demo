@@ -141,3 +141,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 修前私库 p2_cross_test.py 在 taiyang_context 同号核验退出1。两侧先验证唯一记录与见证相等，修后57帧新增114例同号异病程见证及同号反向重复均挡，累计456例；公开包五问回放退出0。未证明正式规则发生过误判。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-032
+公开包 --check-current 五问及缺记录、异病程、完全重复、正反同号两种排列通过，5种输入两侧均拒绝。无私有档案依赖。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
