@@ -47,6 +47,9 @@ if __name__=="__main__":
     assert set(req)=={"token","text","question"}
     answer=dict(token=req["token"],state="U",span=[0,2])
     result=review(ticket,src,model,answer)
+    answer["span"][1]=1
+    assert result["span"]==[0,2] and result["raw"]==src.text
+    answer["span"][1]=2
     assert result["raw"]=="未记" and result["review"]=="pending" and result["confidence"] is None
     def reject(fn,*args):
         try:fn(*args)

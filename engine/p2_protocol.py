@@ -19,7 +19,7 @@ def candidate(ticket,proposal,text):
         or not all(type(i)==int for i in proposal["span"]) or not 0<=proposal["span"][0]<proposal["span"][1]<=len(text)):
         raise ValueError("unbound proposal")
     lo,hi=proposal["span"]
-    return dict(proposal,raw=text[lo:hi],review="pending",confidence=None)
+    return dict(proposal,span=[lo,hi],raw=text[lo:hi],review="pending",confidence=None)
 
 def respond(card,frame,seen,data):
     if not isinstance(data,dict) or set(data)!={"token","answer"}:raise ValueError("trusted answer required")

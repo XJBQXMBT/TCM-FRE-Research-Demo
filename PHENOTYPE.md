@@ -145,3 +145,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 公开包 --check-current 五问及缺记录、异病程、完全重复、正反同号两种排列通过，5种输入两侧均拒绝。无私有档案依赖。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-033
+公开 P2-032 CI 52807165150 通过。UMO 17候选22锚0确认。模型响应原列表改动可错移候选出处，--check-source 修前退出1，复制位置后双库退出0，保持待审。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
+公开复现 python -B -X utf8 engine/v1_start.py --check-source
