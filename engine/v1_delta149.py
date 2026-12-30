@@ -12,8 +12,12 @@ def check():
     cards=[dict(card,records=records[:i]) for i in range(6)]
     cards.extend(dict(card,records=records[:i]+records[i+1:]) for i in range(5))
     cards.append(dict(card,records=records+[dict(records[-1],id="extra",state="Y")]))
+    from v1_subsets import complete,certify
+    indices=complete(cards,card,records)
     runs=e.batch(cards,rs,cat,shutil.which("lean"),True,True,prior,t)
     rows=[next(r for r in f["results"] if r["route"]=="149") for f in runs]
+    certify(indices,rows)
+    rows=rows[:12]  # Original prefix, deletion and conflict assertions below.
     print("prefix, omissions, conflicting input", [r["state"] for r in rows],flush=True)
     for i,a in enumerate(records):
         assert admit_step(cards[i],runs[i],json.dumps(a))==cards[i+1]
