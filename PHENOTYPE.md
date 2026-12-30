@@ -225,3 +225,7 @@ P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749�
 双库936帧退出0。§34、104、315当帧编号各84、60、55次；§233外治36帧九状态独立重算一致，错列、病程、评估、可见时间、引用均挡。未证明编号选择的充分性。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-053
+两库 --check-outlets 按134行实际出口重建比对 P2_LEVELS.md，113母项中槽位快照43、原记录字段53、仅编号15、外治状态2。摘要不变。不同核验层次不能等同医学审定。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

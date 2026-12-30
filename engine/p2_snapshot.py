@@ -199,3 +199,26 @@ def other_audit(cards,runs):
     for wrong in (dict(value="Song:C3:L234[108,112)"),dict(course="foreign"),
                   dict(assessment="foreign"),dict(visible=3),dict(ref="alien")):
         assert state(dict(a,**wrong))=="U"
+
+def level(row):
+    r=row["route"]
+    t=row.get("source_trace") or {}
+    if r.startswith("bulk-"):return "槽位与快照"
+    if r=="233":return "外治状态重算"
+    if any(owners(row)):return "时序编号"
+    if r=="034" and (t.get("provenance") or t.get("historical_provenance")):return "前评编号"
+    if r=="315" and t.get("input_record_ids"):return "输入编号"
+    if r=="104" and any(x["source_receipt_ids"] for x in row["scope_audit"]["trace"]):return "阶段编号"
+    if any(set(x)>=RAW for x in embedded(t)):return "原记录字段"
+    return "缺关联"
+
+def render_levels(entries):
+    groups={}
+    for key,sid,route,role,tag in entries:
+        groups.setdefault((key,route,role,tag),set()).add(sid)
+    head=["# 冻结出口的输入快照核验","",
+          "按母项、路线、角色与检查方式分组。编号仅核对属于当帧；原记录字段仅核对已有引用，不证明无遗漏。外治不计具名。无医学授权。","",
+          "|母项|路线|角色|核对方式|会话数|","|---|---|---|---|---|"]
+    for k,v in sorted(groups.items()):head.append("|"+"|".join((*k,str(len(v))))+"|")
+    print("levels",Counter(k[-1] for k in groups),"groups",len(groups))
+    return "\n".join(head)+"\n"

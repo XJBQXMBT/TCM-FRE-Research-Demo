@@ -30,6 +30,8 @@ owners_audit(snapshots,runs)
 other_audit(snapshots,runs)
 rows=[]
 locations=[]
+from p2_snapshot import level,render_levels
+entries=[]
 for sid,pos,answers in jobs:
     for i,a in enumerate(answers):
         assert admit_step(cards[pos+i],runs[pos+i],json.dumps(a))==cards[pos+i+1],(sid,i)
@@ -44,6 +46,7 @@ for sid,pos,answers in jobs:
         loc=src if isinstance(src,str) else str(src.get("clause") or src.get("location"))
         role=inspect({key:items[name]},key,session,str(r["route"]),loc)
         assert role in ("named","external"),(sid,role)
+        entries.append((key,sid,str(r["route"]),role,level(r)))
         locations.append([key,sid,str(r["route"]),loc])
         rows.append([key,sid,str(r["route"]),role])
 assert hashlib.sha256(json.dumps(sorted(locations)).encode()).hexdigest()=="e959994396c5cfe5ef57bc2ac20563a7082371b782e63dfe459391350b2638f1"
@@ -54,3 +57,6 @@ for role,total in [("named",111),("external",2)]:
     print(role,len(keys))
 assert len(rows)==134 and len({s for _,s,_,_ in rows})==128
 print("128 admitted sessions, 134 verified outlets",DIGEST)
+from pathlib import Path
+assert len(set((k,r,t,tag) for k,_,r,t,tag in entries))==113
+assert Path(__file__).with_name("P2_LEVELS.md").read_text(encoding="utf8")==render_levels(entries)
