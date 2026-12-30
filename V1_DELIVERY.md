@@ -80,3 +80,6 @@ M1/M2 §159 初评、下后复评、末次对照，内部 v1_review_test.py 加�
 ## V1-118
 M6 双端 --check-149 退出0。冻结五事实32子集30U、1X、1Y。删明确不硬，原始双读 Y/U，入口 X 并追问硬，删明确不痛 U/U。X 是解释分歧，C 才是证据冲突。strictGap、onlyFull、removal 无公理依赖，仅证导出表。31个真子集均无肯定，严格单删全U为假，保留83/84。不能将X改成U。
 公开复现 python -B -X utf8 engine/v1_start.py --check-149
+## V1-119
+M6 双端 --check-149 退出0。实际假设回执在同出处、同事件与同评估且唯一轨迹时列原状态、补齐、两次单删、双读法和下一问。严格口径不变。公开 Linux 工作流 da4978c71428f9630de718a6f652fe9e63583cd7 已启动，结果另记。
+公开复现 python -B -X utf8 engine/v1_start.py --check-149

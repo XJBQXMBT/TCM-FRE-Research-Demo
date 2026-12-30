@@ -38,6 +38,22 @@ def compare(frame,records,runs):
                 result.setdefault("单删出现分歧，未计严格补证",[]).append(dict(
                     route=route,source=e.source_locator(new["source"]),
                     without={r["id"]:state for r,state in zip(records,deleted,strict=True)}))
+                if route=="149":
+                    item=result["单删出现分歧，未计严格补证"][-1]
+                    def describe(row):
+                        trace=row.get("source_trace",[])
+                        if len(trace)!=1 or e.source_locator(row["source"])!=item["source"]:
+                            return None
+                        a=trace[0]
+                        raw=a["original"]
+                        return dict(绑定=a["binding"],状态=row["state"],读法=raw["readings"],
+                                    追问=(row.get("next") or {}).get("key"))
+                    parts=[describe(r) for r in [old,new,*[o[route] for o in omit]]]
+                    if all(parts) and all(x["绑定"]==parts[0]["绑定"] for x in parts):
+                        item["原状态"],item["补齐"]=parts[:2]
+                        item["逐项删除"]=[dict(删除=r["key"],记录=r["id"],**detail)
+                                          for r,detail in zip(records,parts[2:],strict=True)]
+                        item["说明"]="逐项删除均失去肯定。X 代表读法分歧，仍可补问。严格全 U 未通过。"
             continue
         result["适配器补证"].append(dict(route=route,candidate=new["candidate"],source=e.source_locator(new["source"]),
             without={r["id"]:state for r,state in zip(records,deleted,strict=True)}))

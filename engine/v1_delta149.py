@@ -33,6 +33,12 @@ def check():
     assert not result["适配器补证"]
     item,=result["单删出现分歧，未计严格补证"]
     assert item["route"]=="149" and item["without"]=={"obs3":"U","obs4":"X"}
+    pain,hard=item["逐项删除"]
+    assert pain["删除"]==keys[3] and pain["状态"]=="U"
+    assert hard["删除"]==hard["追问"]==keys[4] and hard["状态"]=="X"
+    assert hard["读法"]=={"full_and_no_pain":"Y","also_explicit_no_hardness":"U"}
+    assert item["原状态"]["状态"]=="U" and item["补齐"]["状态"]=="Y"
+    print(json.dumps(item,ensure_ascii=False))
     print("5/5 withheld, 4 missing, 1 divergence; conflict protected")
     return rows,result
 if __name__=="__main__":check()
