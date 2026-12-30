@@ -177,3 +177,7 @@ P2-036 Linux CI 52815743801 已过，128会话134出口摘要未变。两库 --c
 Lean 4.24 严格编译首轮多余 omega 和 Bool 分支错误已修。atomic 无公理，both、noPartial、unrecorded 仅 propext。双库 --check-space 中0至120条四态484/484匹配实际 reply 的追加或拒绝，不是全Python证明。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-041
+P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9键，其中一处有两个候选，9处无交集。63个范围对照通过，0授权。仅比出处，不合并条件。
+私库复现 python -B -X utf8 xu_graph/p2_alignment.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
