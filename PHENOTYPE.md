@@ -90,3 +90,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 初测40项两处预期不符。§25 selectGroup 可由唯一组号推得，§315 typed315 按前治记录ID核对。保留两项Y对照，新增异组与替换实际ID均U。公开包42/42与冻结语义一致，未改规则。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-identity
 公开复现 python -B -X utf8 engine/v1_start.py --check-identity
+## P2-021
+重新生成79/79行，与两库清单逐行一致。初验发现 self_sweat 同时在§233直接位置与§34前评中出现。按键只计一次，保留两条路线。位置核验123项拒收保持。
+私库复现 python -B -X utf8 xu_graph/p2_gaps.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
