@@ -44,21 +44,21 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
     audit=[]
-    def stop(reason,frame):
+    def stop(reason,frame=None):
         if len(audit)<len(prefix):raise ValueError("unconsumed prefix")
-        receipts=positive_receipts(card,frame) if proposal_only is None else []
+        receipts=positive_receipts(card,frame) if frame is not None and proposal_only is None else []
         return dict(stop=reason,audit=audit,receipts=receipts)
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)
         if any(r["state"] in ("C","X") for r in frame["results"]):
-            return dict(stop="clarify",audit=audit,receipts=[])
+            return stop("clarify")
         if not any(r.get("next") for r in frame["results"]):
             return stop("complete",frame)
         try:ticket,_=prompt(card,frame,seen)
         except ValueError as err:
             return stop(str(err),frame)
         if ticket["key"] not in book:raise ValueError("unregistered question")
-        if len(card["records"])>=120:return dict(stop="limit",audit=audit,receipts=[])
+        if len(card["records"])>=120:return stop("limit")
         if len(audit)<len(prefix):
             data=prefix[len(audit)]
         elif proposal_only is not None:

@@ -25,3 +25,19 @@ assert [r["ticket"] for r in result["audit"][:3]]==[r["ticket"] for r in other["
 assert [r["answer"] for r in other["audit"]]==["有","有","无","有"]
 assert other["audit"][2]["ticket"]["key"]=="actual_sweat"
 print("two certified branches, same first three questions")
+
+# Replay a complete operator path in proposal mode. It must not issue a receipt.
+def terminal(prefix):
+    def forbidden(_):raise AssertionError("unexpected generator call")
+    return session(["项背强"],None,proposal_only=(None,None,forbidden),trusted_prefix=prefix)
+path=tuple(dict(token=x["ticket"]["token"],answer=x["answer"]) for x in result["audit"])
+finished=terminal(path)
+assert finished==dict(stop="complete",audit=result["audit"],receipts=[])
+conflict=(dict(path[0],answer="冲突"),)
+stopped=terminal(conflict)
+assert stopped["stop"]=="clarify" and not stopped["receipts"] and len(stopped["audit"])==1
+for extra in (conflict+path[:1],path+path[:1]):
+    try:terminal(extra)
+    except ValueError as err:assert str(err)=="unconsumed prefix",err
+    else:raise AssertionError("surplus answer ignored")
+print("complete and conflict stop without proposal receipts, both reject extra answers")
