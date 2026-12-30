@@ -12,7 +12,19 @@ class Source:
         if not all(isinstance(v,str) and v.strip() for v in (self.sid,self.version,self.text)):
             raise ValueError("invalid source")
 
+def guard_text(text):
+    import re,unicodedata
+    from v1_live import e,cat
+    if not e.token(text):raise ValueError("single short synthetic fragment required")
+    compact="".join(c for c in unicodedata.normalize("NFKC",text)
+                    if not c.isspace() and unicodedata.category(c)!="Cf")
+    if (not e.safe_seed(compact,cat) or
+        re.search(r"XU113|bulk-|r[0-9]+[_-]|(?:答案|金标|金標|正确选项|正確選項|gold|target|route|formula)[:=]",compact,re.I)):
+        raise ValueError("withheld: possible answer or route identifier")
+
 def request(ticket,src,model):
+    guard_text(src.text)
+    guard_text(ticket["question"])
     if not isinstance(model,str) or not model.strip():raise ValueError("version")
     context=digest(["p2.1",question(ticket),src.sid,src.version,src.text,model])
     return dict(token=context,question=ticket["question"],text=src.text)
@@ -51,6 +63,15 @@ if __name__=="__main__":
     reject(respond,None,None,None,result)
     reject(respond,None,None,None,answer)
     print("1 pending, 18 rejected, no answer writes")
+    from v1_live import cat
+    assert len(cat)==113
+    for term in cat.values():
+        name=term["name"]
+        reject(request,ticket,replace(src,text="合成记录"+name),model)
+        reject(request,dict(ticket,question="核对"+" ".join(name)),src,model)
+    for text in ("记录 XU113-001","查询 r14_1","金标：A","答案=B","记录桂枝\u200b汤"):
+        reject(request,ticket,replace(src,text=text),model)
+    print("113 names blocked in source and question, 5 control leaks blocked")
 
 @dataclass(frozen=True)
 class Observation:

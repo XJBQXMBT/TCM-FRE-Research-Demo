@@ -102,3 +102,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 公开 --check-source 及 --check-space 均退出0。截止时可见仅产生 pending，换病例、病程、评估、时点、截止后可见、事件、剂次、部位或程度共9项均拒收，直接写入也拒收。未接模型。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-023
+双端 --check-source 退出0。113目录名逐个注入来源与问题，226项拒收；另5项含路径、标签和零宽字符均拦截。历史179种 CURRENT 问句未误拦。仅短合成片段，不能检出所有别名、答案或隐私，不能替代盲卷隔离。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
+公开复现 python -B -X utf8 engine/v1_start.py --check-source
