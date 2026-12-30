@@ -120,3 +120,35 @@ def trace_audit(cards,runs):
     assert (hits,len(checked),len(seen),events)==(3802,53,69,1284)
     print("raw trace occurrences",hits,"routes",len(checked),"of",len(seen),
           "event fields verified",events,sorted(event_routes),"no raw",sorted(seen-checked))
+
+def owners(row):
+    if row.get("research_generation") not in {"scoped-temporal-"+s for s in ("gstage","gobjects","g147","gafter","g076")}:return
+    trace=row.get("source_trace") or {}
+    if not isinstance(trace,dict):return
+    for item in trace.get("provenance",{}).values():
+        for field in ("owners","owner_receipts","original_ids","original_receipt_ids"):
+            if field in item:yield from item[field]
+    for item in trace.get("derived_receipts",{}).values():
+        yield from item.get("raw_ids",[])
+
+def owners_audit(cards,runs):
+    from collections import defaultdict
+    stats=defaultdict(Counter)
+    ledger=[]
+    for card,frame in zip(cards,runs,strict=True):
+        ids={x["id"] for x in card["records"]}
+        for row in frame["results"]:
+            selected=list(owners(row))
+            if selected:ledger.append([row["route"],digest(card),sorted(selected)])
+            for uid in selected:
+                stats[row["route"]][uid in ids]+=1
+    assert len(stats)==12 and sum(c[True] for c in stats.values())==5629
+    assert all(c[False]==0 for c in stats.values())
+    print("owner references",len(ledger),digest(ledger))
+    pin="06409b44e3874a9d7f6afc3b1add3af4e5a992f9b4dbf5475797f3f0daea379f"
+    assert len(ledger)==271 and digest(ledger)==pin
+    assert digest(ledger[:-1])!=pin
+    altered=deepcopy(ledger)
+    refs=next(ids for _,_,ids in altered if len(set(ids))>1)
+    refs[0]=refs[-1]
+    assert digest(altered)!=pin
