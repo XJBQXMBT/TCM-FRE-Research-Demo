@@ -261,3 +261,7 @@ P2-059 CI 52858044250 成功。私库 p2_archive_frames.py 生成独立档案摘
 两库 --check-cues 退出0，三路248词、132种检索选择器集合，36词跨家族。128组冻结输入均可定位。--inspect-cue 咽痛 显示三家族4个选择器，写入0事实。检索集合相同不代表同义。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cues
 公开复现 python -B -X utf8 engine/v1_start.py --check-cues
+## P2-062
+双库逐词实跑248个检索词，388行均U，132种召回组合，无肯定。--phenotype 未记录是否有汗 修前返回complete，修后unrecognized_cue。混合输入先返回未识别位置，不静默忽略；仅去首尾空白，不授权医学映射。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
+公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay

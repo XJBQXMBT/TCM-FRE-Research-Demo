@@ -39,7 +39,14 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
         prefix.append(item.copy())
     if proposal_only is not None and ask is not None:
         raise ValueError("proposal and answer channels must be separate")
-    card=start(seeds)
+    from p2_cues import vocabulary,inspect_cue
+    start(seeds)
+    lookup=vocabulary()
+    inspected=[inspect_cue(s,lookup) for s in seeds]
+    missed=[i+1 for i,x in enumerate(inspected) if not x["exact"]]
+    if missed:
+        return dict(stop="unrecognized_cue",unmatched_positions=missed,audit=[],receipts=[])
+    card=start([x["lookup"] for x in inspected])
     book=registry()
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
