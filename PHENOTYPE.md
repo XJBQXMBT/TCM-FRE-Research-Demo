@@ -161,3 +161,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 两库 --check-current 退出0。session(seeds,None,proposal_only=(obs,model,generate)) 由引擎选首问，合成回调只见问题、片段和令牌，重放后停在 pending，无事实写入或回执。禁止混用答题通道。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-037
+P2-036 Linux CI 52815743801 已过，128会话134出口摘要未变。两库 --check-current 退出0。proposal_only 可配 trusted_prefix 元组逐步重放核查方答案。第二问只保留首答，4种越权或过期输入拒绝。令牌不认证身份。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current

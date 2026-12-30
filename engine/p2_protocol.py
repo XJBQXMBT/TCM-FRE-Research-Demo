@@ -27,7 +27,16 @@ def respond(card,frame,seen,data):
     if not sign:raise ValueError("unsupported answer")
     return apply(card,frame,seen,dict(token=data["token"],state=sign))
 
-def session(seeds,ask,*,proposal_only=None):
+def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
+    """Replay operator answers only. Tokens bind context, never authenticate a user."""
+    if type(trusted_prefix)!=tuple or (trusted_prefix and proposal_only is None):
+        raise ValueError("prefix requires proposal mode")
+    prefix=[]
+    for item in trusted_prefix:
+        if (type(item)!=dict or set(item)!={"token","answer"} or
+            type(item["token"])!=str or type(item["answer"])!=str or item["answer"] not in NORMAL):
+            raise ValueError("invalid prefix answer")
+        prefix.append(item.copy())
     if proposal_only is not None and ask is not None:
         raise ValueError("proposal and answer channels must be separate")
     card=start(seeds)
@@ -35,18 +44,24 @@ def session(seeds,ask,*,proposal_only=None):
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
     audit=[]
+    def stop(reason,frame):
+        if len(audit)<len(prefix):raise ValueError("unconsumed prefix")
+        receipts=positive_receipts(card,frame) if proposal_only is None else []
+        return dict(stop=reason,audit=audit,receipts=receipts)
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)
         if any(r["state"] in ("C","X") for r in frame["results"]):
             return dict(stop="clarify",audit=audit,receipts=[])
         if not any(r.get("next") for r in frame["results"]):
-            return dict(stop="complete",audit=audit,receipts=positive_receipts(card,frame))
+            return stop("complete",frame)
         try:ticket,_=prompt(card,frame,seen)
         except ValueError as err:
-            return dict(stop=str(err),audit=audit,receipts=positive_receipts(card,frame))
+            return stop(str(err),frame)
         if ticket["key"] not in book:raise ValueError("unregistered question")
         if len(card["records"])>=120:return dict(stop="limit",audit=audit,receipts=[])
-        if proposal_only is not None:
+        if len(audit)<len(prefix):
+            data=prefix[len(audit)]
+        elif proposal_only is not None:
             from p2_source import ask_current,review_current,replay_current
             obs,model,generate=proposal_only
             payload=ask_current(card,frame,seen,obs,model)
@@ -55,7 +70,7 @@ def session(seeds,ask,*,proposal_only=None):
             verified=replay_current(card,frame,seen,obs,model,archived,pending)
             return dict(stop="pending",audit=audit,receipts=[],proposal=verified,
                         archived=archived,question=ticket["question"])
-        data=ask(question(ticket))
+        else:data=ask(question(ticket))
         if data is None:return dict(stop="quit",audit=audit,receipts=[])
         n=len(card["records"])
         card,seen,_=respond(card,frame,seen,data)

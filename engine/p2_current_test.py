@@ -37,3 +37,25 @@ assert pending["proposal"]["condition"]=="taiyang_context"
 assert pending["proposal"]["review"]=="pending" and pending["proposal"]["state"]=="U"
 assert pending["proposal"]["span"] is not pending["archived"]["span"]
 print("session proposal replayed; no fact, route choice or receipt")
+
+def prefix_of(audit):
+    return tuple(dict(token=step["ticket"]["token"],answer=step["answer"]) for step in audit)
+def second(payload):
+    assert set(payload)=={"token","text","question"}
+    assert payload["question"]==r["audit"][1]["ticket"]["question"]
+    return dict(token=payload["token"],state="U",span=[0,2])
+prefix=prefix_of(r["audit"][:1])
+def resume(pr,gen):
+    return session(["热多寒少"],None,proposal_only=(obs,"stub",gen),trusted_prefix=pr)
+later=resume(prefix,second)
+assert later["stop"]=="pending" and later["audit"]==r["audit"][:1]
+assert later["proposal"]["condition"]=="actual_fever" and not later["receipts"]
+def never(_):raise AssertionError("stale turn reached generator")
+for bad in ((pending["proposal"],),(pending["archived"],),prefix_of(r["audit"][1:2])):
+    try:resume(bad,never)
+    except ValueError:continue
+    raise AssertionError("untrusted prefix")
+try:resume(prefix,lambda _:pending["archived"])
+except ValueError:pass
+else:raise AssertionError("stale proposal")
+print("second turn bound, 4 invalid replays rejected")
