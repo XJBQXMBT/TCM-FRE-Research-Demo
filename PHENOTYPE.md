@@ -9,3 +9,11 @@
 两端真实入口退出0。项背强起，§14、31同问太阳病、项背强和汗出。汗出 Y 得 U/N，N 得 N/U，未记 U/U，冲突 C/C。12项改变范围、过期或越权输入均拒收。仅同次当前声明式问题可用，摘要用于核对上下文，不认证来源。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+
+### DSH 与 DOT 接管入口
+
+公开库使用 Python 3.10+ 与 Lean 4.24.0，运行 python -B -X utf8 engine/v1_start.py --phenotype 项背强 。每行问题只含 question 与 token。可信合成答题端回传 {"token":"复制本轮摘要","answer":"有"}，也支持无、未记、冲突。最终结果仅交评估端，含审计轨迹与声明式回执。历史事件仍需原入口。模型仅调用 candidate 提交带版本、来源与原文位置的 pending 提议，禁止将模型连到可信答题端。进程边界由调用方隔离，摘要不用于身份认证。不得传入金标或真实病历。
+## P2-003
+公开 --check-protocol 合成四问均有，取得第14条回执。私库 --phenotype 项背强 实际管道只在汗出答无，取得第31条回执。均退出0。未调用外部模型。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-protocol
+公开复现 python -B -X utf8 engine/v1_start.py --check-protocol

@@ -5,7 +5,7 @@ from pathlib import Path
 def main(words):
     if not __debug__ or sys.version_info<(3,10):
         raise SystemExit("需要 Python 3.10+ 且不启用 -O")
-    seeds=words[3:] if words[:1]==["--frame"] else words
+    seeds=words[3:] if words[:1]==["--frame"] else words[1:] if words[:1]==["--phenotype"] else words
     if not 1<=len(seeds)<=3:raise SystemExit("请提供1至3个无方名检索词")
     base=Path(__file__).resolve().parent
     lean=os.getenv("TCM_LEAN") or shutil.which("lean")
@@ -26,8 +26,12 @@ def main(words):
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
         if words==["--check-phenotypes"]:
             return run("p2_registry.py")
+        if words[:1]==["--phenotype"]:
+            return run("p2_protocol.py",*seeds)
         if words==["--check-space"]:
             return run("p2_space_test.py")
+        if words==["--check-protocol"]:
+            return run("p2_protocol_test.py")
         if words==["--check-review"]:
             return run("v1_review_test.py")
         if words==["--check-history"]:
