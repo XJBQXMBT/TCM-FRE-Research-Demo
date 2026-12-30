@@ -1,0 +1,33 @@
+"""Run a synthetic live session from a verified Git archive, no cached traces."""
+import os,shutil,subprocess,sys,tempfile
+from pathlib import Path
+
+def main(words):
+    if not __debug__ or sys.version_info<(3,10):
+        raise SystemExit("需要 Python 3.10+ 且不启用 -O")
+    seeds=words[3:] if words[:1]==["--frame"] else words
+    if not 1<=len(seeds)<=3:raise SystemExit("请提供1至3个无方名检索词")
+    base=Path(__file__).resolve().parent
+    lean=os.getenv("TCM_LEAN") or shutil.which("lean")
+    if not lean or not Path(lean).is_file():raise SystemExit("请将 Lean 4.24.0 放入 PATH 或指定 TCM_LEAN 可执行文件绝对路径")
+    lean=str(Path(lean).resolve())
+    if "version 4.24.0," not in subprocess.check_output([lean,"--version"],text=True):
+        raise SystemExit("仅支持 Lean 4.24.0")
+    env=dict(os.environ,TCM_LEAN=lean,PATH=str(Path(lean).parent)+os.pathsep+os.environ.get("PATH",""))
+    with tempfile.TemporaryDirectory(prefix="tcm-live-") as folder:
+        root=Path(folder)/"package"
+        def run(script,*args):
+            return subprocess.run([sys.executable,"-B","-X","utf8",str(base/script),str(root),*args],
+                                  env=env,cwd=base.parent).returncode
+        import hashlib, zipfile, io
+        raw=(base.parent/"frozen-xu113.zip").read_bytes()
+        if hashlib.sha256(raw).hexdigest()!="3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f":
+            raise SystemExit("冻结包校验失败")
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
+        if words==["--check-output"]:
+            return run("v1_modality_test.py")
+        if words==["--proofs"]:
+            root.with_name(root.name+"-view").mkdir()
+            return run("v1_proofs.py")
+        return run("trace_console.py","--live",*words)
+if __name__=="__main__":raise SystemExit(main(sys.argv[1:]))
