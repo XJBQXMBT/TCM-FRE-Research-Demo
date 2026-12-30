@@ -1,0 +1,32 @@
+name: FRE independent Linux replay
+on:
+  push:
+    branches: [research/codex-fre-integration]
+    paths: ['.github/workflows/fre-replay.yml', 'engine/**', 'frozen-xu113.zip']
+permissions: {}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch exact public research commit
+        run: |
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/XJBQXMBT/TCM-FRE-Research-Demo.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Prepare Lean 4.24.0 and Python
+        run: |
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.24.0/lean-4.24.0-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.24.0-linux/bin" >> "$GITHUB_PATH"
+          python3 -m venv --without-pip "$RUNNER_TEMP/clean"
+      - name: Check proofs, admission and output
+        run: |
+          lean --version
+          "$RUNNER_TEMP/clean/bin/python" -V
+          for flag in --check-149 --proofs --check-output --check-form --check-binding --check-history --check-review --check-outlets; do
+            echo "Running $flag"
+            "$RUNNER_TEMP/clean/bin/python" -B -X utf8 engine/v1_start.py "$flag"
+            echo "$flag exit 0"
+          done
+          git diff --exit-code
