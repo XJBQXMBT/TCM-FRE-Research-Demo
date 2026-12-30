@@ -26,6 +26,8 @@ def main(words):
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
         if words==["--check-phenotypes"]:
             return run("p2_registry.py")
+        if words==["--check-space"]:
+            return run("p2_space_test.py")
         if words==["--check-review"]:
             return run("v1_review_test.py")
         if words==["--check-history"]:

@@ -1,0 +1,36 @@
+from p2_space import prompt,apply
+from v1_live import start,e,rs,cat,shutil
+from copy import deepcopy
+prior,t=e.old15(),e.temporal_registrations()
+def run(cards):
+    return e.batch(cards,rs,cat,shutil.which("lean"),True,True,prior,t)
+c=start(["项背强"])
+seen=set()
+for i in range(6):
+    f,=run([c])
+    p,r=prompt(c,f,seen)
+    print(p["key"],len(p["sources"]),flush=True)
+    a=dict(token=p["token"],state="Y")
+    if p["key"]=="actual_sweat":break
+    c,seen,_=apply(c,f,seen,a)
+assert p["key"]=="actual_sweat" and len(p["sources"])==2
+assert {x[0].split("-")[-1] for x in p["sources"]}=={"r14_1","r31_1"}
+out=[apply(c,f,seen,dict(a,state=s))[0] for s in "YNUC"]
+assert out[2]==c
+for s,frame in zip("YNUC",run(out),strict=True):
+    states=[r["state"] for r in sorted(frame["results"],key=lambda x:x["route"])]
+    print(s,states,flush=True)
+    assert states=={"Y":["U","N"],"N":["N","U"],"U":["U","U"],"C":["C","C"]}[s]
+def reject(card,frame,ans):
+    try:apply(card,frame,seen,ans)
+    except ValueError:return
+    raise AssertionError("unexpected admission")
+for k,v in dict(case="another",course="episode2",assessment="prior",at=99,cutoff=101).items():
+    reject(dict(c,frame=dict(c["frame"],**{k:v})),f,a)
+for k,v in dict(binding={"dose":"second"},phase="BEFORE",value="different",site="other",degree="greater").items():
+    changed=deepcopy(f)
+    changed["results"][0]["next"][k]=v
+    reject(c,changed,a)
+reject(c,f,dict(a,route="chosen"))
+reject(out[0],f,a)
+print("12 rejected")
