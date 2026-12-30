@@ -233,3 +233,7 @@ P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749�
 P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、病程、发生及可见时间、极性域；90个反例拒绝，15个截止等号通过。未证明同帧选证正确。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-055
+双库936帧通过。§34初版误拒前评未齐的6个中间帧，改从处置引用找锚；具名终点仍须前评。核对前评先于处置、现评绑定、正反引用归属及同帧换证。未裁定医学语义。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

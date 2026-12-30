@@ -30,7 +30,7 @@
 |XU113-024|bulk-xu113-024-r301_1-initial-bound|named|槽位与快照|1|
 |XU113-025|302|named|原记录字段|1|
 |XU113-026|bulk-xu113-026-r31_1|named|槽位与快照|1|
-|XU113-027|034|named|前评编号及范围|1|
+|XU113-027|034|named|前评与事件链|1|
 |XU113-028|xu113-028-r33_1-composed-location|named|原记录字段|1|
 |XU113-029|bulk-xu029-song379-r379_1|named|槽位与快照|1|
 |XU113-030|r165_1-bound-study|named|时序编号及范围|1|

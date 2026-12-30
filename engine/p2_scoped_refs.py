@@ -26,6 +26,21 @@ def scope_audit(cards,runs):
         f=card["frame"]
         for row in run["results"]:
             route=row["route"]
+            if route=="034":
+                t=row["source_trace"]
+                assert valid34(card,t)
+                if row.get("candidate"):
+                    from copy import deepcopy
+                    assert len(t["historical_provenance"])==6
+                    for group in ("provenance","historical_provenance"):
+                        for i,p in enumerate(t[group]):
+                            bad=deepcopy(t)
+                            bad[group][i]["owner"]=t[group][(i+1)%len(t[group])]["owner"]
+                            assert not valid34(card,bad)
+                    swapped=deepcopy(t)
+                    swapped["historical_provenance"][0]["owner"],swapped["historical_provenance"][1]["owner"]=(
+                        t["historical_provenance"][1]["owner"],t["historical_provenance"][0]["owner"])
+                    assert not valid34(card,swapped)
             for uid in references(row):
                 x=records[uid]
                 if not eligible(f,x):rejected[route]+=1
@@ -39,3 +54,43 @@ def scope_audit(cards,runs):
                     assert eligible(f,dict(x,visible=f["cutoff"]))
     assert not rejected and len(counts)==15 and sum(counts.values())==5828
     print("15 routes, 5828 referenced occurrences, 90 scope controls")
+
+def valid34(card,t):
+    """Verify the selected earlier assessment -> treatment -> current links."""
+    f=card["frame"]
+    records={x["id"]:x for x in card["records"]}
+    current=t.get("provenance",[])
+    history=t.get("historical_provenance",[])
+    if not current and not history:return True
+    ids=[p["owner"] for p in current+history]
+    if len(ids)!=len(set(ids)) or not set(ids)<=records.keys():return False
+    anchors=[records[p["owner"]] for p in current if p["key"]=="prior_pattern"]
+    events=[records[p["owner"]] for p in current if p["key"]=="actual_purge"]
+    if len(events)!=1 or len(anchors)>1:return False
+    b=events[0]
+    if b["ref"] not in records:return False
+    a=records[b["ref"]]
+    if anchors and anchors[0]!=a:return False
+    if not anchors and t.get("candidate"):return False
+    if not (a["key"]=="previous_assessment_anchor" and a["assessment"] and
+            a["assessment"]!=f["assessment"] and a["ref"] is None and
+            b["key"]=="actual_purgation" and b["ref"]==a["id"] and b["assessment"]=="" and
+            a["at"]<b["at"]<f["at"] and a["visible"]<=b["at"] and b["visible"]<=f["at"]):return False
+    for p in history:
+        x=records[p["owner"]]
+        if (x["key"],x["at"],x["visible"],x["ref"],x["assessment"])!=(
+            p["key"],p["at"],p["visible"],a["id"],a["assessment"]):return False
+        if x["at"]!=a["at"] or x["visible"]>b["at"]:return False
+    for p in current:
+        x=records[p["owner"]]
+        k=p["key"]
+        if (x["at"],x["visible"],x["ref"])!=(p["record_at"],p["record_visible"],p["direct_ref"]):return False
+        if k=="prior_pattern":deps=[y["owner"] for y in history]
+        elif k=="actual_purge":deps=[a["id"]]
+        else:
+            ref=None if k=="solar_context" else b["id"]
+            if (x["key"],x["assessment"],x["at"],x["ref"])!=(k,f["assessment"],f["at"],ref):return False
+            if p["seen_assessment"]!=f["assessment"]:return False
+            deps=[] if ref is None else [ref]
+        if sorted(p["refIds"])!=sorted(deps):return False
+    return True
