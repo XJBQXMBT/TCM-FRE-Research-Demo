@@ -82,3 +82,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 六键回指第12条前评草稿，新增4个跨条位置，另2个保留多来源。6项正确投影、18项换评估或时间均不投影。初次错时构造晚于可见时点触发输入校验，改用合法早一步隔离。
 私库复现 python -B -X utf8 xu_graph/p2_history_source.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-019
+§76/104/147/165 双端退出0。4组完整回放取得具名出口，9项删除与8项换引用均为 U 且无候选。14个需独立记录键分账，不视为逐项已验证。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-edges
+公开复现 python -B -X utf8 engine/v1_start.py --check-edges
