@@ -45,3 +45,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 两端 --check-source 退出0。核查端指定文本、来源编号与版本、模型版本，提议只能返回 token、span、state。1条待审，18项越权、错绑、越界和直接写入反例拒收。只约束来源位置，不证明语义或外部真实性。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
 公开复现 python -B -X utf8 engine/v1_start.py --check-source
+## P2-010
+本地448会话2845帧，每帧空已问集合。1267帧125键可答，13种受控答案共16471次与原构造一致。1568帧无简答或需结构化，10帧冲突或分歧。478键中475有问题，727种出处与限定组合。131键有直接引文，256有phase，独立site与degree均0，不表示临床无部位或程度。未输出原文。
+私库复现 python -B -X utf8 xu_graph/p2_words.py <本机xu113-graph路径> 及同参数 p2_facets.py
+仅私库执行，公开仅汇总
