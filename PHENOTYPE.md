@@ -94,3 +94,11 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 重新生成79/79行，与两库清单逐行一致。初验发现 self_sweat 同时在§233直接位置与§34前评中出现。按键只计一次，保留两条路线。位置核验123项拒收保持。
 私库复现 python -B -X utf8 xu_graph/p2_gaps.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+
+### 当次观察的模型调用
+
+当前合成问答使用 p2_source.ask_current 与 review_current，控制器提供 Observation 和真实问题帧。request 与 review 仅为低层文本定位，不用于跨病例接纳。带事件或剂次的事实仍走原结构化入口。模型响应不含可信身份，不允许转发到答题管道。此版本核对的是限定是否变化，尚不判断文本是否表达了该限定。
+## P2-022
+公开 --check-source 及 --check-space 均退出0。截止时可见仅产生 pending，换病例、病程、评估、时点、截止后可见、事件、剂次、部位或程度共9项均拒收，直接写入也拒收。未接模型。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space

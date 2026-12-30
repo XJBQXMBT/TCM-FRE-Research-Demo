@@ -51,3 +51,48 @@ if __name__=="__main__":
     reject(respond,None,None,None,result)
     reject(respond,None,None,None,answer)
     print("1 pending, 18 rejected, no answer writes")
+
+@dataclass(frozen=True)
+class Observation:
+    """Trusted synthetic provenance, not model input. No automatic fact writes."""
+    source:Source
+    case:str
+    course:str
+    assessment:str
+    at:int
+    visible:int
+    event:str|None=None
+    dose:str|None=None
+    site:str|None=None
+    degree:str|None=None
+
+    def __post_init__(self):
+        if not isinstance(self.source,Source):raise ValueError("invalid source")
+        for v in (self.case,self.course,self.assessment):
+            if not isinstance(v,str) or not v.strip():raise ValueError("missing identity")
+        for v in (self.event,self.dose,self.site,self.degree):
+            if v is not None and (not isinstance(v,str) or not v.strip()):raise ValueError("invalid qualifier")
+        if type(self.at)!=int or type(self.visible)!=int or not 0<=self.at<=self.visible:
+            raise ValueError("invalid time")
+
+def current_ticket(card,frame,seen,obs):
+    """Only selected-current observations. No projection from dose or event histories."""
+    from p2_space import prompt
+    from dataclasses import asdict
+    f=card["frame"]
+    if (obs.case,obs.course,obs.assessment,obs.at)!=(f["case"],f["course"],f["assessment"],f["at"]):
+        raise ValueError("wrong observation scope")
+    if obs.visible>f["cutoff"] or obs.event is not None or obs.dose is not None:
+        raise ValueError("late or event-bound observation")
+    ticket,_=prompt(card,frame,seen)
+    scope=asdict(obs)
+    del scope["source"]
+    return dict(ticket,token=digest(["p2.current",ticket["token"],scope])),scope
+
+def ask_current(card,frame,seen,obs,model):
+    t,_=current_ticket(card,frame,seen,obs)
+    return request(t,obs.source,model)
+
+def review_current(card,frame,seen,obs,model,response):
+    t,scope=current_ticket(card,frame,seen,obs)
+    return dict(review(t,obs.source,model,response),scope=scope,condition=t["key"])

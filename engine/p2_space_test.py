@@ -47,3 +47,23 @@ reject(c,mixed,a)
 updated,_,_=apply(c,mixed,seen,dict(token=ticket["token"],state="N"))
 assert updated["records"][len(c["records"]):][0]["key"]=="actual_headache"
 print("blocked homonym isolated; independent question retained")
+
+# Reuse the actual last prompt of the same synthetic comparison.
+from p2_source import Source,Observation,ask_current,review_current
+from dataclasses import replace
+cf=c["frame"]
+o=Observation(Source("fragment","v1","未记"),cf["case"],cf["course"],cf["assessment"],cf["at"],cf["cutoff"])
+req=ask_current(c,f,seen,o,"stub")
+assert set(req)=={"token","question","text"}
+answer=dict(token=req["token"],state="U",span=[0,2])
+pending=review_current(c,f,seen,o,"stub",answer)
+assert pending["review"]=="pending" and pending["condition"]=="actual_sweat"
+assert pending["scope"]["visible"]==cf["cutoff"] and pending["state"]=="U"
+for change in (dict(case="other"),dict(course="earlier"),dict(assessment="prior"),
+               dict(at=o.at-1),dict(visible=o.visible+1),dict(event="B"),dict(dose="D"),
+               dict(site="elsewhere"),dict(degree="higher")):
+    try:review_current(c,f,seen,replace(o,**change),"stub",answer)
+    except ValueError:continue
+    raise AssertionError(change)
+reject(c,f,pending)
+print("pending at cutoff, 9 mismatches and direct write rejected")
