@@ -40,6 +40,8 @@ def main(words):
             return run("p2_aux_test.py")
         if words==["--check-edges"]:
             return run("p2_edge_test.py")
+        if words==["--check-identity"]:
+            return run("p2_identity_test.py")
         if words==["--check-review"]:
             return run("v1_review_test.py")
         if words==["--check-history"]:

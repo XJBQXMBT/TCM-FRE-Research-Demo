@@ -1,5 +1,7 @@
 # 统一表型接管与条件定位缺口
 
+P2-020 原79键已分层。41项位置待审，4项跨条草稿，5项仅解释，29项需事件、身份、关系或读法证据。分层不构成全部走通。第25条组号允许唯一推得，不强制显式选组。
+
 P2-019 分出14个独立记录或时间关系键，余15项待分层。未将临床记录要求当作原文直接事实。
 
 P2-018 在 33 项中查得 4 项跨条前评定位，余 29 项待分层。§12 的前评不等于 §34 的当前表现。
@@ -41,46 +43,46 @@ P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、
 |hard|15|位置待审|233|
 |honey_text|15|位置待审|233|
 |independent_chest_bind|15|位置待审|131|
-|independent_post_purge_review|15|待定位|149|
-|initial_decoction_followup|15|待定位|159|
+|independent_post_purge_review|15|事件后独立复核|149|
+|initial_decoction_followup|15|首剂复评身份|159|
 |initial_decoction_ingested|15|位置待审|159|
 |initial_diarrhea_persists|15|位置待审|159|
 |initial_epigastric_pi_hard|15|位置待审|159|
 |initial_shanghan_context|15|位置待审|159|
 |judgment|15|位置待审|233|
 |lizhong_actually_given|15|位置待审|159|
-|lizhong_followup|15|待定位|159|
+|lizhong_followup|15|理中后复评身份|159|
 |nasal_noise|15|§12 前评→§34，局部草稿|034|
 |observed_heavy_sweat_after_ingestion|15|位置待审|025|
 |observed_spontaneous_sweat_event|55|需独立记录 · 实见自汗，非施汗|r165_1-bound-study|
 |onset_of_same_literary_course|55|需独立记录 · 同程起病锚点|r107_1-relative-before-source-v1, r135_1-same-site-study, r146_1-relative-stage-v1, r147_2-actual-distinct-chain-relative-v1|
 |other_purge_after_xiexin|15|位置待审|159|
-|other_purge_followup|15|待定位|159|
+|other_purge_followup|15|他药下后复评身份|159|
 |persistent_diarrhea|15|位置待审|034|
 |persisting_diarrhea|15|位置待审|315|
 |pig_heading|15|位置待审|233|
 |pig_material|15|位置待审|233|
-|post_dose_review|15|待定位|315|
+|post_dose_review|15|同剂后评身份|315|
 |post_purge_diarrhea_persists|15|位置待审|159|
 |post_purge_epigastric_full|15|位置待审|149|
-|post_purge_epigastric_hard|15|待定位|149|
+|post_purge_epigastric_hard|15|双读法鉴别项，非明文不硬|149|
 |post_purge_epigastric_pain|15|位置待审|149|
-|previous_assessment_anchor|15|待定位|034|
-|prior_actual_treatment|15|待定位|315|
+|previous_assessment_anchor|15|前评身份|034|
+|prior_actual_treatment|15|真实前治，文献不能代证|315|
 |prior_guizhi_actual_ingestion|15|位置待审|025|
 |pulse_absent|15|位置待审|315|
-|pulse_capture|15|待定位|315|
+|pulse_capture|15|同次采察身份|315|
 |purgation_precedes_assessment|55|需独立记录 · 下法先于评估|r107_1-relative-before-source-v1, r147_2-actual-distinct-chain-relative-v1, r76_5, r76_7, r76_8, r79_1-bound-study, r80_1-bound-study|
 |rapid_irregular_pulse|15|位置待审|034|
 |reversal|15|位置待审|315|
 |same_assessment_flexible_spasm_appearance|15|位置待审|131|
 |same_assessment_neck_stiffness|15|位置待审|§131|
-|same_day_actual_attack|15|待定位|025|
+|same_day_actual_attack|15|逐次实见发作|025|
 |same_dose_full_limb_cold_resolved|15|仅解释|r29_4|
 |same_dose_hands_still_cold|15|仅解释|§29|
-|selected_pair_attack_identity|15|待定位|025|
+|selected_pair_attack_identity|15|发作对身份|025|
 |selected_posterior_assessment|15|需独立记录 · 所选复评身份|104|
-|selected_same_day_attack_group|15|待定位|025|
+|selected_same_day_attack_group|15|同日发作组身份|025|
 |self_sweat|15|位置待审|034, 233|
 |shaoyin_attested|15|位置待审|315|
 |solar_context|15|位置待审|034|
@@ -92,7 +94,7 @@ P2-017 新增41项位置待审，不提升为医学授权。余33项待定位、
 |urge|15|位置待审|233|
 |urine|15|位置待审|233|
 |yangming|15|位置待审|233|
-|原病实见复作|15|待定位|393|
+|原病实见复作|15|劳复联合解释 · 复作观察|393|
 |大病实际好转|15|位置待审|393|
-|实际劳作|15|待定位|393|
-|独立劳作关联|15|待定位|393|
+|实际劳作|15|劳复联合解释 · 独立事件|393|
+|独立劳作关联|15|劳复联合解释 · 关联另证|393|

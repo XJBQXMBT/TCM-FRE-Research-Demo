@@ -86,3 +86,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 §76/104/147/165 双端退出0。4组完整回放取得具名出口，9项删除与8项换引用均为 U 且无候选。14个需独立记录键分账，不视为逐项已验证。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-edges
 公开复现 python -B -X utf8 engine/v1_start.py --check-edges
+## P2-020
+初测40项两处预期不符。§25 selectGroup 可由唯一组号推得，§315 typed315 按前治记录ID核对。保留两项Y对照，新增异组与替换实际ID均U。公开包42/42与冻结语义一致，未改规则。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-identity
+公开复现 python -B -X utf8 engine/v1_start.py --check-identity
