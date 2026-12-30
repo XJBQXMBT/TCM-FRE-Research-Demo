@@ -19,3 +19,8 @@ def forbidden(_):raise AssertionError("unknown cue reached respondent")
 for seeds,missed in [(["未记录是否有汗"],[1]),(["头痛","未记录是否有汗"],[2])]:
     assert session(seeds,forbidden)==dict(stop="unrecognized_cue",unmatched_positions=missed,audit=[],receipts=[])
 print("unknown and mixed inputs explicitly stopped")
+def first(payload):
+    assert set(payload)=={"question","token"}
+    return None
+assert session([" 项背强 "],first)==dict(stop="quit",audit=[],receipts=[])
+print("recognized padded cue reached first question")

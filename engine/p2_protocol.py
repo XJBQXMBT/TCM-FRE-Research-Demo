@@ -40,7 +40,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
     if proposal_only is not None and ask is not None:
         raise ValueError("proposal and answer channels must be separate")
     from p2_cues import vocabulary,inspect_cue
-    start(seeds)
+    if not isinstance(seeds,(list,tuple)) or not 1<=len(seeds)<=3:raise ValueError("seed count")
     lookup=vocabulary()
     inspected=[inspect_cue(s,lookup) for s in seeds]
     missed=[i+1 for i,x in enumerate(inspected) if not x["exact"]]
