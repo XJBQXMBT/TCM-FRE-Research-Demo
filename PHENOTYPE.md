@@ -241,3 +241,7 @@ P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、�
 双库936帧通过，§104按显式先后引用核左右端点，不按时间戳猜先后；§315核对处置、复评和脉象记录链。两条具名样本11个同帧替换均拒。限定冻结样本。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-057
+双库936帧通过，12路2264次多记录分组均核对端点及错绑反例，含同次实察、同部位、相对先后、重复事件对。私有448会话额外核过分组。不能证明所有应引记录均已引用。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

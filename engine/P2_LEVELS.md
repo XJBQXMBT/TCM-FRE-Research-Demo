@@ -1,6 +1,6 @@
 # 冻结出口的输入快照核验
 
-按母项、路线、角色与检查方式分组。编号及范围核对当帧归属、患者、病程、记录时间和截止可见性，不证明关系正确；原记录字段仅核对已有引用，不证明无遗漏。外治不计具名。无医学授权。
+按母项、路线、角色与检查方式分组。时序引用组核对当帧归属、患者、病程、时间及多记录端点绑定，不证明选证充分或医学语义正确；原记录字段仅核对已有引用，不证明无遗漏。外治不计具名。无医学授权。
 
 |母项|路线|角色|核对方式|会话数|
 |---|---|---|---|---|
@@ -33,26 +33,26 @@
 |XU113-027|034|named|前评与事件链|1|
 |XU113-028|xu113-028-r33_1-composed-location|named|原记录字段|1|
 |XU113-029|bulk-xu029-song379-r379_1|named|槽位与快照|1|
-|XU113-030|r165_1-bound-study|named|时序编号及范围|1|
-|XU113-031|r146_1-relative-stage-v1|named|时序编号及范围|1|
-|XU113-032|r107_1-relative-before-source-v1|named|时序编号及范围|1|
-|XU113-033|r147_2-actual-distinct-chain-relative-v1|named|时序编号及范围|1|
+|XU113-030|r165_1-bound-study|named|时序引用组|1|
+|XU113-031|r146_1-relative-stage-v1|named|时序引用组|1|
+|XU113-032|r107_1-relative-before-source-v1|named|时序引用组|1|
+|XU113-033|r147_2-actual-distinct-chain-relative-v1|named|时序引用组|1|
 |XU113-034|104|named|阶段关系端点|1|
-|XU113-035|r76_5|named|时序编号及范围|7|
-|XU113-036|r76_7|named|时序编号及范围|1|
-|XU113-037|r76_8|named|时序编号及范围|1|
-|XU113-038|r80_1-bound-study|named|时序编号及范围|1|
-|XU113-039|r79_1-bound-study|named|时序编号及范围|1|
+|XU113-035|r76_5|named|时序引用组|7|
+|XU113-036|r76_7|named|时序引用组|1|
+|XU113-037|r76_8|named|时序引用组|1|
+|XU113-038|r80_1-bound-study|named|时序引用组|1|
+|XU113-039|r79_1-bound-study|named|时序引用组|1|
 |XU113-040|bulk-xu040-song261-r261_1|named|槽位与快照|1|
 |XU113-041|393|named|原记录字段|1|
 |XU113-042|bulk-xu042-song215-r215_3|named|槽位与快照|1|
 |XU113-043|bulk-xu043-song374-r374_2|named|槽位与快照|1|
-|XU113-044|r70_4-bound-study|named|时序编号及范围|1|
+|XU113-044|r70_4-bound-study|named|时序引用组|1|
 |XU113-045|hist-45-49-r106_7|named|原记录字段|1|
-|XU113-046|r237_5-same-stool-study|named|时序编号及范围|1|
+|XU113-046|r237_5-same-stool-study|named|时序引用组|1|
 |XU113-047|bulk-xu047-song126-r126_5|named|槽位与快照|1|
 |XU113-048|hist-45-49-S152-r3|named|原记录字段|1|
-|XU113-049|r135_1-same-site-study|named|时序编号及范围|1|
+|XU113-049|r135_1-same-site-study|named|时序引用组|1|
 |XU113-050|131|named|原记录字段|1|
 |XU113-051|bulk-xu051-song138-r138_1|named|槽位与快照|1|
 |XU113-052|141|named|原记录字段|1|

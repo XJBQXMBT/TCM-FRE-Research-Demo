@@ -19,12 +19,14 @@ def eligible(f,x):
 
 def scope_audit(cards,runs):
     counts=Counter()
+    bindings=Counter()
     rejected=Counter()
     for card,run in zip(cards,runs,strict=True):
         records={x["id"]:x for x in card["records"]}
         assert len(records)==len(card["records"])
         f=card["frame"]
         for row in run["results"]:
+            check_groups(row,records,bindings)
             route=row["route"]
             if route in ("104","315"):
                 t=row.get("source_trace") or row
@@ -70,6 +72,8 @@ def scope_audit(cards,runs):
                                   dict(at=True),dict(state="U")):
                         assert not eligible(f,dict(x,**delta)),route
                     assert eligible(f,dict(x,visible=f["cutoff"]))
+    print("relations",bindings)
+    assert len(bindings)==12
     assert not rejected and len(counts)==15 and sum(counts.values())==5828
     print("15 routes, 5828 referenced occurrences, 90 scope controls")
 
@@ -158,3 +162,68 @@ def valid315(card,t):
         if "prior_actual_treatment" not in by or not by["prior_actual_treatment"]["at"]<x["at"]<=f["at"]:return False
         if k=="pulse_absent" and x["at"]!=by[parent]["at"]:return False
     return True
+
+GROUPS={"gstage":("owners","relationships"),"gobjects":("original_ids","bindings"),
+        "g147":("original_receipt_ids","qualified_participant_groups"),
+        "gafter":("owner_receipts","qualified_reference_sets"),"g076":("raw_ids","groups")}
+
+def groups(row):
+    name=row.get("research_generation","").removeprefix("scoped-temporal-")
+    if name not in GROUPS:return
+    trace=row.get("source_trace") or {}
+    field,group=GROUPS[name]
+    for label,x in trace.get("derived_receipts" if name=="g076" else "provenance",{}).items():
+        yield label,x[field],x[group],x.get("original_states")
+
+def grouped(ids,parts,states,inv):
+    if not parts or not all(parts):return False
+    if len(set(ids))!=len(ids) or set(ids)!={i for part in parts for i in part}:return False
+    if not set(ids)<=inv.keys():return False
+    if states is not None and states!={i:inv[i]["state"] for i in ids}:return False
+    return True
+
+# Frozen replay contract only. Do not infer new medical equivalences.
+PAIRS={
+    "sweat_observation_precedes_assessment":"observed_spontaneous_sweat_event",
+    "purgation_precedes_assessment":"actual_purgation_procedure",
+    "sweat_precedes_assessment":"actual_sweating_procedure",
+    "emesis_precedes_assessment":"actual_emesis_procedure",
+    "relative_stage_at_current_review":"onset_of_same_literary_course",
+    "observed_stool_hard":"selected_stool_event",
+    "observed_stool_black":"selected_stool_event",
+    "observed_stool_easily_passed":"selected_stool_event",
+    "observed_pulse_deep":"selected_pulse_exam",
+    "observed_pulse_tight":"selected_pulse_exam",
+    "observed_hardness_at_selected_palpation":"selected_same_epigastric_palpation",
+}
+
+def linked(part,inv):
+    keys=[inv[i]["key"] for i in part]
+    chain=["actual_sweating_procedure","actual_purgation_procedure"]
+    if len(part)==1:return True
+    if len(part)==2:
+        return PAIRS.get(keys[1])==keys[0] and inv[part[1]]["ref"]==part[0]
+    if len(part)==4:return keys==chain+chain and part[:2]==part[2:]
+    if len(part)!=3 or len(set(part))!=3:return False
+    if keys==chain+["sweating_before_purgation"]:
+        x=inv[part[2]]
+        return x["ref"]==part[0] and x["value"] in ("before|"+part[1],"after|"+part[1])
+    if keys==["onset_of_same_literary_course","relative_stage_at_actual_purgation","actual_purgation_procedure"]:
+        x=inv[part[1]]
+        return x["ref"]==part[2] and x["value"] in ("initial|"+part[0],"continued|"+part[0])
+    return False
+
+def check_groups(row,inv,stats):
+    for label,ids,parts,states in groups(row):
+        assert grouped(ids,parts,states,inv)
+        for part in parts:
+            assert linked(part,inv),(row["route"],label,len(part))
+            if len(part)<2:continue
+            stats[row["route"]]+=1
+            wrong=list(part)
+            wrong[-1]=wrong[0]
+            assert not linked(wrong,inv)
+            if len(part)==2:
+                changed=dict(inv)
+                changed[part[1]]=dict(inv[part[1]],ref=part[1])
+                assert not linked(part,changed)
