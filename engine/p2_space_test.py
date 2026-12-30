@@ -109,3 +109,32 @@ for size in (118,119,120):
             assert "".join(v["state"] for v in result["records"][size:])==states
         assert padded==snapshot
 print("12 constructor limits, no partial conflict write")
+
+# Enumerate Lean capacity decisions; compare only the append/reject contract.
+from pathlib import Path
+import subprocess
+spec=Path(__file__).with_name("P2Capacity.lean")
+lines=subprocess.check_output([shutil.which("lean"),"-DwarningAsError=true","--run",str(spec)],
+                              encoding="utf8").splitlines()
+expected={}
+for line in lines:
+    if line.startswith("'P2Capacity."):
+        print(line)
+        continue
+    n,sign,outcome=line.split()
+    assert (int(n),sign) not in expected
+    expected[int(n),sign]=outcome
+assert len(expected)==484
+for size in range(121):
+    padded=dict(base,records=[dict(id=f"live-{i+1}") for i in range(size)])
+    for sign in "YNUC":
+        snapshot=deepcopy(padded)
+        try:updated=reply(padded,owner,sign)
+        except ValueError as err:
+            assert str(err)=="记录上限"
+            actual="reject"
+        else:
+            assert updated["records"][:size]==snapshot["records"]
+            actual="ok"+"".join(rec["state"] for rec in updated["records"][size:])
+        assert actual==expected[size,sign] and padded==snapshot,(size,sign,actual)
+print("Lean vs reply: 484/484 capacity outcomes")

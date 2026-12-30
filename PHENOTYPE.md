@@ -173,3 +173,7 @@ P2-036 Linux CI 52815743801 已过，128会话134出口摘要未变。两库 --c
 双库 --check-space 通过。记录构造器118、119、120条各测四态，118条冲突同时写Y和N，119条拒绝冲突且原卡不变，未记不写。填充未交给Lean，不是120轮实测。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-040
+Lean 4.24 严格编译首轮多余 omega 和 Bool 分支错误已修。atomic 无公理，both、noPartial、unrecorded 仅 propext。双库 --check-space 中0至120条四态484/484匹配实际 reply 的追加或拒绝，不是全Python证明。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space
