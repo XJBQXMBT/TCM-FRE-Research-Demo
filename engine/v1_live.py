@@ -89,7 +89,7 @@ def structured(card,frame,line):
         if q.get("permitted_values") is not None and not any(
                 e.equiv(record["value"],v) for v in q["permitted_values"]):return False
         from v1_binding import matches
-        if not matches(owner["route"],q,record):return False
+        if not matches(owner["route"],q,record,card,f):return False
         binding=q.get("binding") or {}
         if owner["route"]=="149" and binding.get("purge"):
             return (record["ref"]==binding["purge"] and

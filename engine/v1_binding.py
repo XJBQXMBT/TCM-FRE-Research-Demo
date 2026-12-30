@@ -1,7 +1,12 @@
 """Mirror only explicit reference fields of public5355 and multi085."""
+STAGES={"initial_shanghan_context":"A0","initial_diarrhea_persists":"A0",
+        "initial_epigastric_pi_hard":"A0","post_purge_diarrhea_persists":"A1",
+        "followup_diarrhea_relative":"A1"}
+
 def reference(route,q):
     b=q.get("binding") or {}
     key=q["key"]
+    if route=="159" and key in STAGES:return b.get(STAGES[key])
     if route=="XU113-089-multi-history-v1":
         if key=="song67_shaking_after_actual_sweat":
             return b.get("independent_sweating")
@@ -20,7 +25,18 @@ def reference(route,q):
                       "song163_exterior_still_before_purges")
         return b.get("first_actual_purge" if early else "repeat_actual_purge")
 
-def matches(route,q,record):
+def matches(route,q,record,card,f):
+    key=q["key"]
+    if route=="159" and key in STAGES:
+        ref=reference(route,q)
+        if not ref or record["ref"]!=ref:return False
+        if key=="followup_diarrhea_relative":
+            return (record["assessment"]==q["binding"]["A2"] and record["at"]==f["at"]
+                    and record["value"] in ("worse","same","less"))
+        anchor="initial_decoction_followup" if STAGES[key]=="A0" else "other_purge_followup"
+        return (record["assessment"]==ref and record["value"] is None and
+                any(r["key"]==anchor and r["assessment"]==ref and r["state"]=="Y"
+                    and r["at"]==record["at"] for r in card["records"]))
     ref=reference(route,q)
     b=q.get("binding") or {}
     if route=="XU113-089-multi-history-v1":

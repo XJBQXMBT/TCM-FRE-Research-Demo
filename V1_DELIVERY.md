@@ -74,3 +74,6 @@ M1/M2 §158/163 首次与再次下法引用核对，双端冻结入口各19/19�
 ## V1-116
 M1/M2 §67/357 冻结前缀20/20接纳，替换引用18/18拒收。内部 v1_history_test.py 加本地目录退出0。公开 --check-history 初用内部启动器缺历史退出1，保留公开包校验启动器后退出0。仅合成输入。
 公开复现 python -B -X utf8 engine/v1_start.py --check-history
+## V1-117
+M1/M2 §159 初评、下后复评、末次对照，内部 v1_review_test.py 加本地目录及公开 --check-review 各5/5正确步骤接纳，错引用、评估、时间15/15拒收，退出0。首次编辑编码失败后指定 UTF-8。未改变冻结规则。
+公开复现 python -B -X utf8 engine/v1_start.py --check-review
