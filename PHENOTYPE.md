@@ -249,3 +249,7 @@ P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、�
 私库 p2_archive_roles.py 从本机档案独立取摘要。双库 --check-outlets 退出0，12路18行终点角色与原始分组一致，18种整组交换均拒绝。仅证明与历史一致。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-059
+双库936帧退出0。首次按行数推断差异失败。私库原档259行含6个完全重复，去重253位置全部同组；现有271位置另18个在 prior15.34 的两路历史仅有U，逐项核U，不算角色一致。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

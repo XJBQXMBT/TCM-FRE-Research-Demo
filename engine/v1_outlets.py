@@ -28,9 +28,10 @@ audit(snapshots,runs,rs)
 trace_audit(snapshots,runs)
 owners_audit(snapshots,runs)
 other_audit(snapshots,runs)
-from p2_scoped_refs import scope_audit,role_audit
+from p2_scoped_refs import scope_audit,role_audit,compare_frame_roles
 scope_audit(snapshots,runs)
 role_audit(jobs,runs)
+compare_frame_roles(jobs,runs)
 rows=[]
 locations=[]
 from p2_snapshot import level,render_levels

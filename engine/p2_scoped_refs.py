@@ -250,3 +250,21 @@ def role_audit(jobs,runs):
         assert digest(sorted(entries))!=pin
         pairs[0],pairs[idx]=a,b
     print("18 temporal outlets match archived role bindings; 18 whole-group swaps rejected")
+
+def compare_frame_roles(jobs,runs):
+    from p2_space import digest
+    stored=[]
+    no_archive=[]
+    for sid,pos,answers in jobs:
+        for n in range(len(answers)+1):
+            for row in runs[pos+n]["results"]:
+                pairs=roles(row)
+                if not pairs:continue
+                key=(sid,n,row["route"])
+                if sid=="prior15.34" and row["route"] in ("r165_1-bound-study","r76_8"):
+                    no_archive.append((n,row["route"],row["state"]))
+                else:stored.append((*key,pairs))
+    print("historical roles",len(stored),digest(sorted(stored)),"historical state only",len(no_archive))
+    assert len(stored)==253 and digest(sorted(stored))=="bec99d4a318d555627b8c2f15fa781b99f513aa9b55ddbacbef78b12488eaba1"
+    assert sorted(no_archive)==sorted([(i,"r165_1-bound-study","U") for i in range(1,12)]+
+                                      [(i,"r76_8","U") for i in range(5,12)])
