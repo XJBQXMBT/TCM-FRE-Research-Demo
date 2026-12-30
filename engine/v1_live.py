@@ -89,6 +89,14 @@ def structured(card,frame,line):
         if q.get("permitted_values") is not None and not any(
                 e.equiv(record["value"],v) for v in q["permitted_values"]):return False
         binding=q.get("binding") or {}
+        if owner["route"]=="149" and binding.get("purge"):
+            return (record["ref"]==binding["purge"] and
+                    record["assessment"]==binding["review"]==f["assessment"] and
+                    record["at"]==f["at"] and any(
+                        a["key"]=="actual_other_purge" and a["state"]=="Y" and
+                        a["ref"]==binding["purge"] and a["at"]<f["at"] and
+                        a["visible"]<=f["cutoff"] and a["case"]==f["case"] and
+                        a["course"]==f["course"] for a in card["records"]))
         ids=binding.get("eligible_event_ids")
         if not ids:return True
         phase=q.get("phase")
@@ -116,6 +124,8 @@ def structured(card,frame,line):
                    all(r[k]==f[k] for k in ("case","course","assessment","at"))
                    for r in card["records"])
     if not any(eligible(owner) for owner in choices):
+        if all(o["route"]=="149" for o in choices):
+            raise ValueError("须绑定同次下法和复核")
         if all(owner["route"].startswith("bulk-") for owner in choices):
             raise ValueError("当前观察的评估、时点、引用或值与待补槽不符")
         if any(q.get("exact_value") is not None or q.get("permitted_values") is not None for q in (o["next"] for o in choices)):
