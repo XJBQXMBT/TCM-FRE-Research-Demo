@@ -91,3 +91,21 @@ for sign in "YNUC":
         except ValueError:continue
         raise AssertionError(field)
 print("4 archived proposal replays, 56 display substitutions rejected")
+
+# Record constructor boundary only. Padding is not passed to the Lean engine.
+from v1_live import reply
+base=start(["项背强"])
+owner=dict(route="bulk-limit-fixture",state="U",
+           next=dict(key="actual_sweat",phase="CURRENT",assessment=base["frame"]["assessment"],value=None))
+for size in (118,119,120):
+    padded=dict(base,records=[dict(id=f"live-{i+1}") for i in range(size)])
+    snapshot=deepcopy(padded)
+    for sign,states in (("Y","Y"),("N","N"),("U",""),("C","YN")):
+        try:result=reply(padded,owner,sign)
+        except ValueError as err:
+            assert str(err)=="记录上限" and (size,sign) in {(119,"C"),(120,"C"),(120,"Y"),(120,"N")}
+        else:
+            assert len(result["records"])<=120
+            assert "".join(v["state"] for v in result["records"][size:])==states
+        assert padded==snapshot
+print("12 constructor limits, no partial conflict write")

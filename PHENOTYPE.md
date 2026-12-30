@@ -169,3 +169,7 @@ P2-036 Linux CI 52815743801 已过，128会话134出口摘要未变。两库 --c
 两库 --check-protocol 退出0。第14及31条保留前三问及不同出口。候选模式重放完整路径、冲突路径均无回执、不调用模型，均拒绝多余答案。120记录上限共用拒收逻辑，未实测该上限。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-protocol
 公开复现 python -B -X utf8 engine/v1_start.py --check-protocol
+## P2-039
+双库 --check-space 通过。记录构造器118、119、120条各测四态，118条冲突同时写Y和N，119条拒绝冲突且原卡不变，未记不写。填充未交给Lean，不是120轮实测。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space
