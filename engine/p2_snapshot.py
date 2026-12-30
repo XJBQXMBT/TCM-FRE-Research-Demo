@@ -51,3 +51,44 @@ def audit(cards,runs,rules):
     assert seen==set(by_route) and len(seen)==43
     print("declared snapshots",len(seen),counts,flush=True)
     assert challenged==seen,seen-challenged
+
+RAW=frozenset("assessment at case course id key ref state value visible".split())
+EVENT=frozenset("assessment at case course event key role source uid value visible".split())
+def embedded(x):
+    if isinstance(x,dict):
+        if "course" in x and ("key" in x or "id" in x):
+            if set(x) not in (RAW,RAW|{"section"},EVENT):raise ValueError("unknown trace schema")
+            yield x
+        else:
+            for v in x.values():yield from embedded(v)
+    elif isinstance(x,list):
+        for v in x:yield from embedded(v)
+
+def bound_raw(inventory,route,x):
+    if "section" in x and not x["section"]==route=="393":return False
+    return inventory.get(x["id"])==digest({k:x[k] for k in RAW})
+
+def trace_audit(cards,runs):
+    seen=set()
+    checked=set()
+    hits=events=0
+    for card,frame in zip(cards,runs,strict=True):
+        inventory={x["id"]:digest(x) for x in card["records"]}
+        assert len(inventory)==len(card["records"])
+        for r in frame["results"]:
+            route=r["route"]
+            if route.startswith("bulk-"):continue
+            seen.add(route)
+            for x in embedded(r.get("source_trace")):
+                if set(x)==EVENT:
+                    events+=1
+                    continue
+                if not bound_raw(inventory,route,x):raise ValueError(("unbound",route))
+                if route not in checked:
+                    for field in ("course","case","assessment","id","ref","visible","section"):
+                        assert not bound_raw(inventory,route,dict(x,**{field:"foreign"}))
+                hits+=1
+                checked.add(route)
+    assert (hits,len(checked),len(seen),events)==(3802,53,69,1284)
+    print("raw trace occurrences",hits,"routes",len(checked),"of",len(seen),
+          "event occurrences separately counted",events,"no raw",sorted(seen-checked))

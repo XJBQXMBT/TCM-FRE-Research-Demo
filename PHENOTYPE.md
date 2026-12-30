@@ -209,3 +209,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749行3230槽700次观察引用。逐规则漏槽、错病程、伪ID、重复引用172例拒绝。128会话134出口摘要不变。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-049
+双库 --check-outlets 通过。初版未兼容§393条号和派生事件，修后69个非声明式路线ID中53个含原记录3802次均匹配，371个字段篡改拒收。16个无该格式，1284次事件仅计数，不能折算母项。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
