@@ -2,6 +2,7 @@
 from v1_live import e,rs,cat,shutil,json,admit_step,start
 from plan_data import D
 from v1_anchor import inspect
+from v1_form_test import replay
 import hashlib
 from v1_cohort import INDICES, DIGEST, items, sessions
 cards=[]
@@ -26,6 +27,7 @@ locations=[]
 for sid,pos,answers in jobs:
     for i,a in enumerate(answers):
         assert admit_step(cards[pos+i],runs[pos+i],json.dumps(a))==cards[pos+i+1],(sid,i)
+        assert replay(cards[pos+i],runs[pos+i],a)==cards[pos+i+1]
     end=runs[pos+len(answers)]
     session=dict(initial=cards[pos],frames=[dict(answer=a) for a in answers]+[end])
     for r in end["results"]:

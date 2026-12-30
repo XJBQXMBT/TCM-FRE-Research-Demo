@@ -284,9 +284,12 @@ def live(seed,render,explain):
             print("读法尚未一致，仅补充鉴别事实",clarify["text"])
             while True:
                 try:
-                    line=input("U未记暂停 Q退出 或完整JSON记录 > ").strip()
+                    line=input("F逐项填表 U未记暂停 Q退出 或完整JSON记录 > ").strip()
                     if line.upper() in ("Q","U"):return stop("保留读法分歧，未裁定")
-                    updated=admit_step(card,frame,line)
+                    if line.upper()=="F":
+                        from v1_form import enter
+                        updated=enter(card,frame,input)
+                    else:updated=admit_step(card,frame,line)
                     card=updated
                     break
                 except EOFError:return stop("输入结束，保留分歧")
@@ -300,7 +303,7 @@ def live(seed,render,explain):
         print("待补键",sorted({r["next"]["key"] for _,owners in pending for r in owners}))
         while True:
             try:
-                line=input(("Y有 N无 U未记 C冲突 W模拟有无 " if current else "")+"J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > ").strip()
+                line=input(("Y有 N无 U未记 C冲突 W模拟有无 " if current else "")+"F 逐项填表 J 联合补证 B [记录] 模拟适配器 ? 键查看模板 JSON记录 Q退出 > ").strip()
                 if line.upper()=="Q":return stop("主动退出")
                 if line[:2].upper()=="B ":
                     from v1_trial import trial
@@ -321,7 +324,11 @@ def live(seed,render,explain):
                 if line.startswith("?"):
                     print(json.dumps(template(card,frame,line[1:].strip()),ensure_ascii=False))
                     continue
-                if line.startswith("{"):
+                if line.upper()=="F":
+                    from v1_form import enter
+                    card=enter(card,frame,input)
+                    submitted=frame,card["records"][-1]["key"]
+                elif line.startswith("{"):
                     card=admit_step(card,frame,line)
                     submitted=frame,card["records"][-1]["key"]
                 elif current:
