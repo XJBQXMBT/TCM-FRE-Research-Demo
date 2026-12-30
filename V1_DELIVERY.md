@@ -1,6 +1,6 @@
 # TCM-FRE v1.0 交付验收记录
 
-状态为研究试用，尚未签收。公开受测提交 13a37a60219c3f8a3b738dc711dbe683ab0c32c4，内部对应 c859744568c64e7115ce8abaaf4a44e240ebc70e。当前结果不替代旧版演示的历史验收。
+状态为研究试用，尚未签收。公开受测提交 933152c136595c08064a9814af6f531dddb8ea05，内部对应 2ce552463497f74b12e4cd0ee4ab468856c9b61b。当前结果不替代旧版演示的历史验收。
 
 ## 另一位研究者如何复核
 
@@ -9,14 +9,34 @@
 ~~~sh
 git clone -b research/codex-fre-integration https://github.com/XJBQXMBT/TCM-FRE-Research-Demo.git fre-review
 cd fre-review
-git switch --detach 13a37a60219c3f8a3b738dc711dbe683ab0c32c4
+git switch --detach 933152c136595c08064a9814af6f531dddb8ea05
 python -B -X utf8 engine/v1_start.py --proofs
 python -B -X utf8 engine/v1_start.py --check-149
 python -B -X utf8 engine/v1_start.py 头痛
 git status --porcelain
 ~~~
 
-本轮 Windows 同机空目录匿名浅克隆，禁用 Git 凭据助手、用户级 Python 包及外部 Git 对象，核对 HEAD。三条 Python 命令退出码均为 0，证明清单 12/12，单删 5/5 无肯定，头痛启动后 Q 主动退出，工作树无变化。未在第二台机器执行。复核者请保留系统、版本、SHA、逐条输出与退出码。不要发送患者材料。
+历史基线 13a37a60 在 Windows 同机空目录匿名浅克隆，禁用 Git 凭据助手、用户级 Python 包及外部 Git 对象，核对 HEAD。三条 Python 命令退出码均为 0，证明清单 12/12，单删 5/5 无肯定，头痛启动后 Q 主动退出，工作树无变化。该次仅本机，后续独立复现见下。复核者请保留系统、版本、SHA、逐条输出与退出码。不要发送患者材料。
+
+## 独立运行记录
+
+[首次运行](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/52710110246) 使用 da4978c71428f9630de718a6f652fe9e63583cd7。
+[含双读法回执的运行](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/52710369228) 使用上方完整受测 SHA。后续仅更新交付文档。
+
+两次均在 GitHub 托管 Ubuntu 24.04 按公开 SHA 浅取，使用无 pip 的 Python 3.12.3 虚拟环境和 Lean 4.24.0 Linux Release 797c613eb9b6d4ec95db23e3e00af9ac6657f24b。无私库、桌面归档或 Windows 编译缓存。复现脚本位于公开分支 .github/workflows/fre-replay.yml。以下各参数分别传给 python -B -X utf8 engine/v1_start.py。
+
+|参数|两次退出码|核对内容|
+|---|---|---|
+|--check-149|0 / 0|32 子集与冲突，严格补证返回零项为预期|
+|--proofs|0 / 0|12 项局部证明及版本清单|
+|--check-output|0 / 0|输出模态|
+|--check-form|0 / 0|结构化录入|
+|--check-binding|0 / 0|19 接纳，18 拒收|
+|--check-history|0 / 0|20 接纳，18 拒收|
+|--check-review|0 / 0|5 接纳，15 拒收|
+|--check-outlets|0 / 0|936 帧，128 会话，134 行出口，111 具名和 2 外治|
+
+两次出口摘要均为 7e265465b6d5cb56f14687c23d658c502d671dd03ec8244135008a333d98e9a4。固定正例会话逐步重放，未进行盲测、临床试验或自然语言理解验收。下表中的 M2–M5 沿用已有分账。M6 仍有一个严格缺口，CI 成功表示复现了该缺口。
 
 ## 八项验收分账
 
@@ -29,13 +49,13 @@ git status --porcelain
 |M5 追问|原 127 会话各 847 次，新增会话各 5 项，合计 128 会话各 852 次|新增会话按冻结帧和当前守卫增量核对，计结构化记录，未显示问数优势|
 |M6 补证|严格末两项 83/84，沿用历史并增量验证第149条。第104条回归两次单删均为 U|第149条末两项单删为 U、X，不满足全 U|
 |M7 Lean|实际重建 12 项局部证明清单|不覆盖所有适配器、Python 展示或医学解释|
-|M8 交付|公开分支可匿名获取并在本机冷启动|异机未证，内部档案未公开|
+|M8 交付|公开分支已由独立 Ubuntu 运行器复现八条命令|仅合成研究流程，内部档案未公开|
 
 ## 第149条的精确边界
 
 输入检索词心下满，不计作证据。依次提交下法、同次独立复核、满、明确不痛、明确不硬，状态从 U 依次变为 U U U X Y。X 时只收集已有的鉴别观察，不选定读法。反向追加明确硬会得到 C，禁止给出肯定候选。
 
-逐一删除上述五项得到 U U U U X。每项对这组见证的肯定结论都有影响。删除最后一项恢复读法分歧，不能混入普通缺证。维持原严格口径及单独的分歧报告，未修改医学规则。下一步由独立环境复验。若要另立允许 X 的补证标准，须另行审定，旧标准保留。
+逐一删除上述五项得到 U U U U X。每项对这组见证的肯定结论都有影响。删除最后一项恢复读法分歧，不能混入普通缺证。维持原严格口径及单独的分歧报告，未修改医学规则。已在独立 Linux 环境确认。若要另立允许 X 的补证标准，须另行审定，旧标准保留。
 
 ## 第149条全子集复核
 
@@ -82,4 +102,7 @@ M6 双端 --check-149 退出0。冻结五事实32子集30U、1X、1Y。删明确
 公开复现 python -B -X utf8 engine/v1_start.py --check-149
 ## V1-119
 M6 双端 --check-149 退出0。实际假设回执在同出处、同事件与同评估且唯一轨迹时列原状态、补齐、两次单删、双读法和下一问。严格口径不变。公开 Linux 工作流 da4978c71428f9630de718a6f652fe9e63583cd7 已启动，结果另记。
+公开复现 python -B -X utf8 engine/v1_start.py --check-149
+## V1-120
+M8 Ubuntu 24.04 两次独立公开复现通过，Python 3.12.3、Lean 4.24.0，八命令退出0。936帧、128会话134行，111具名+2外治。M6 严格83/84，余项是口径裁定。
 公开复现 python -B -X utf8 engine/v1_start.py --check-149
