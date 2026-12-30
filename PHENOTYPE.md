@@ -213,3 +213,7 @@ P2-047 CI 52836868658 成功。双库936帧快照核对43条声明式规则749�
 双库 --check-outlets 通过。初版未兼容§393条号和派生事件，修后69个非声明式路线ID中53个含原记录3802次均匹配，371个字段篡改拒收。16个无该格式，1284次事件仅计数，不能折算母项。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-050
+两库936帧通过。§29两路1284次派生记录按输入唯一ID、事件、评估、时间、角色等11字段回核，22个替换被拒。与前批53路重叠，不新增方数。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

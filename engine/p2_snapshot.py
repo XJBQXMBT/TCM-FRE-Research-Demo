@@ -68,7 +68,29 @@ def bound_raw(inventory,route,x):
     if "section" in x and not x["section"]==route=="393":return False
     return inventory.get(x["id"])==digest({k:x[k] for k in RAW})
 
+def bound_event(x,card,mod):
+    from hashlib import sha256
+    matches=[o for o in card["records"] if o["id"]==x["uid"]]
+    if len(matches)!=1:return False
+    o=matches[0]
+    phase,=[p for p,keys in zip(mod.ORDER,mod.KEYSETS,strict=True) if o["key"] in keys]
+    key,role=mod.SRC_BY_KEY[o["key"]]
+    assessment=o["assessment"]
+    event=None
+    if phase in ("gui","gan"):
+        event=assessment
+        assessment=f"private-{phase}-"+sha256(event.encode()).hexdigest()
+    if phase in ("post","follow"):event=o["ref"]
+    f=card["frame"]
+    if o["course"]!=f["course"] or o["case"]!=f["case"] or o["visible"]>f["cutoff"]:return False
+    return digest(x)==digest(dict(uid=o["id"],source=mod.S.SOURCE,case=o["case"],
+        course=o["course"],assessment=assessment,event=event,role=role,key=key,
+        value=o["state"],at=o["at"],visible=o["visible"]))
+
 def trace_audit(cards,runs):
+    from v1_live import e
+    mod=e.old15().external_modules()["029"]
+    event_routes=set()
     seen=set()
     checked=set()
     hits=events=0
@@ -81,6 +103,12 @@ def trace_audit(cards,runs):
             seen.add(route)
             for x in embedded(r.get("source_trace")):
                 if set(x)==EVENT:
+                    assert route in ("r29_2","r29_4"),route
+                    assert bound_event(x,card,mod),route
+                    if route not in event_routes:
+                        for field in EVENT:
+                            assert not bound_event(dict(x,**{field:"foreign"}),card,mod)
+                        event_routes.add(route)
                     events+=1
                     continue
                 if not bound_raw(inventory,route,x):raise ValueError(("unbound",route))
@@ -91,4 +119,4 @@ def trace_audit(cards,runs):
                 checked.add(route)
     assert (hits,len(checked),len(seen),events)==(3802,53,69,1284)
     print("raw trace occurrences",hits,"routes",len(checked),"of",len(seen),
-          "event occurrences separately counted",events,"no raw",sorted(seen-checked))
+          "event fields verified",events,sorted(event_routes),"no raw",sorted(seen-checked))
