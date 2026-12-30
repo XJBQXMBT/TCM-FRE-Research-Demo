@@ -57,3 +57,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 双端 --check-aux 11/11。§29同剂仅足温仍U，手仍冷得N，另一剂手仍冷回U。§131仅项强或早次评估不能替代当次柔痉状，均U。三辅助键保留，未改触发条件。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-aux
 公开复现 python -B -X utf8 engine/v1_start.py --check-aux
+## P2-013
+从声明式与7组时序适配器恢复414个条件位置，覆盖310/478键至少一处。逐项与冻结本C3正文核对版本、行号、切片，828项版本替换或越界均拒收。非全部路线已核。原书和切片不外传。
+私库复现 python -B -X utf8 xu_graph/p2_anchor.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
