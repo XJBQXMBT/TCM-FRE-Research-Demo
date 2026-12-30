@@ -64,3 +64,5 @@ print("128 admitted sessions, 134 verified outlets",DIGEST)
 from pathlib import Path
 assert len(set((k,r,t,tag) for k,_,r,t,tag in entries))==113
 assert Path(__file__).with_name("P2_LEVELS.md").read_text(encoding="utf8")==render_levels(entries)
+from p2_frame_pin import check as check_frame_history
+check_frame_history(jobs,runs)

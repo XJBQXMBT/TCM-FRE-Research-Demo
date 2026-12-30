@@ -253,3 +253,7 @@ P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、�
 双库936帧退出0。首次按行数推断差异失败。私库原档259行含6个完全重复，去重253位置全部同组；现有271位置另18个在 prior15.34 的两路历史仅有U，逐项核U，不算角色一致。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-060
+P2-059 CI 52858044250 成功。私库 p2_archive_frames.py 生成独立档案摘要。初版唯一路线假设被§233双出口推翻。双库936帧2402行完整下一问、状态、候选和外治结果按多重集一致，7种变动被识别。非问诊策略排序证明。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
