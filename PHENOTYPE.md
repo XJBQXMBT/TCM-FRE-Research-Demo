@@ -185,3 +185,7 @@ P2-040 CI 52827180857 通过。UMO 21处对照399键，12处完全同位涉及9�
 9处属§1、15、214、221、224、245、324，未见于现有条件、待审锚、前评、解释和问答来源。非断言全库无相关实验。首次遗漏字符串和嵌套定位，修复并验证§34、104、233。
 私库复现 python -B -X utf8 xu_graph/p2_unaligned.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-043
+两库 --check-space 退出0。第14、31条三表现与一个语境28组同一观察双投影。其余三条件齐全时汗出 Y/N/U/C 对应 YN、NY、UU、CC。无同义授权。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space

@@ -138,3 +138,6 @@ for size in range(121):
             actual="ok"+"".join(rec["state"] for rec in updated["records"][size:])
         assert actual==expected[size,sign] and padded==snapshot,(size,sign,actual)
 print("Lean vs reply: 484/484 capacity outcomes")
+
+import runpy
+runpy.run_path(str(Path(__file__).with_name("p2_polarity.py")),run_name="__main__")
