@@ -20,3 +20,20 @@ for records in ([],[dict(obs,course="two")],[obs,obs],[obs,dict(obs,state="N")],
     assert not declared_projection(card,"unused",obs)
     assert not projected(card,"unused",obs,{})
 print("5 invalid identity cases rejected on both sides")
+
+from p2_source import Source,Observation
+def propose(payload):
+    assert set(payload)=={"token","text","question"}
+    assert payload["text"]=="未记" and payload["question"]==r["audit"][0]["ticket"]["question"]
+    return dict(token=payload["token"],state="U",span=[0,2])
+obs=Observation(Source("fixture","v1","未记"),"synthetic-live","course-one","now",100,100)
+channel=(obs,"stub",propose)
+try:session(["热多寒少"],ask,proposal_only=channel)
+except ValueError:pass
+else:raise AssertionError("mixed channels")
+pending=session(["热多寒少"],None,proposal_only=channel)
+assert pending["stop"]=="pending" and pending["audit"]==pending["receipts"]==[]
+assert pending["proposal"]["condition"]=="taiyang_context"
+assert pending["proposal"]["review"]=="pending" and pending["proposal"]["state"]=="U"
+assert pending["proposal"]["span"] is not pending["archived"]["span"]
+print("session proposal replayed; no fact, route choice or receipt")

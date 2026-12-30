@@ -27,7 +27,9 @@ def respond(card,frame,seen,data):
     if not sign:raise ValueError("unsupported answer")
     return apply(card,frame,seen,dict(token=data["token"],state=sign))
 
-def session(seeds,ask):
+def session(seeds,ask,*,proposal_only=None):
+    if proposal_only is not None and ask is not None:
+        raise ValueError("proposal and answer channels must be separate")
     card=start(seeds)
     book=registry()
     seen=set()
@@ -44,6 +46,15 @@ def session(seeds,ask):
             return dict(stop=str(err),audit=audit,receipts=positive_receipts(card,frame))
         if ticket["key"] not in book:raise ValueError("unregistered question")
         if len(card["records"])>=120:return dict(stop="limit",audit=audit,receipts=[])
+        if proposal_only is not None:
+            from p2_source import ask_current,review_current,replay_current
+            obs,model,generate=proposal_only
+            payload=ask_current(card,frame,seen,obs,model)
+            archived=json.loads(json.dumps(generate(payload)),object_pairs_hook=e.unique)
+            pending=review_current(card,frame,seen,obs,model,archived)
+            verified=replay_current(card,frame,seen,obs,model,archived,pending)
+            return dict(stop="pending",audit=audit,receipts=[],proposal=verified,
+                        archived=archived,question=ticket["question"])
         data=ask(question(ticket))
         if data is None:return dict(stop="quit",audit=audit,receipts=[])
         n=len(card["records"])

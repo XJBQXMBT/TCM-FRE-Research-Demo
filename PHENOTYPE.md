@@ -157,3 +157,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 本机2845帧中1267可问帧125键均可重放待审未记候选，错病程及捏造程度各1267次拒绝。其余1578帧未走简单输入。不含模型评估。
 私库复现 python -B -X utf8 xu_graph/p2_payload_audit.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-036
+两库 --check-current 退出0。session(seeds,None,proposal_only=(obs,model,generate)) 由引擎选首问，合成回调只见问题、片段和令牌，重放后停在 pending，无事实写入或回执。禁止混用答题通道。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
