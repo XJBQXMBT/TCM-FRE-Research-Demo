@@ -106,3 +106,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 双端 --check-source 退出0。113目录名逐个注入来源与问题，226项拒收；另5项含路径、标签和零宽字符均拦截。历史179种 CURRENT 问句未误拦。仅短合成片段，不能检出所有别名、答案或隐私，不能替代盲卷隔离。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
 公开复现 python -B -X utf8 engine/v1_start.py --check-source
+## P2-024
+历史2845帧中1267个可简答帧涉及125键，逐帧传入独立合成未记片段，1267项保持U待审且无写入，跨病程替换1267项拒绝。1578帧未作为简答。P2-020 Linux 52763754893 成功，128会话134出口摘要保持。
+私库复现 python -B -X utf8 xu_graph/p2_payload_audit.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
