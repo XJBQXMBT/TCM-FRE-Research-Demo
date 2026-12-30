@@ -228,6 +228,21 @@ def clarification(frame):
     if len(rows)==1 and rows[0]["state"]=="X" and rows[0].get("next"):
         return rows[0]["next"]
 
+def admit_step(card,frame,line):
+    clarify=clarification(frame)
+    if not clarify:
+        if any(r["state"] in ("C","X") for r in frame["results"]):
+            raise ValueError("先澄清冲突或读法")
+        return structured(card,frame,line)
+    updated=structured(card,frame,line)
+    record=updated["records"][-1]
+    if record["key"]!=clarify["key"]:raise ValueError("只能补充当前鉴别事实")
+    b=clarify.get("binding") or {}
+    if "purge" in b and (record["ref"]!=b["purge"] or
+            record["assessment"]!=b["review"] or record["at"]!=card["frame"]["at"]):
+        raise ValueError("须绑定同次下法和复核")
+    return updated
+
 def live(seed,render,explain):
     card=start_args(seed)
     prior,temporal=e.old15(),e.temporal_registrations()
@@ -271,13 +286,7 @@ def live(seed,render,explain):
                 try:
                     line=input("U未记暂停 Q退出 或完整JSON记录 > ").strip()
                     if line.upper() in ("Q","U"):return stop("保留读法分歧，未裁定")
-                    updated=structured(card,frame,line)
-                    record=updated["records"][-1]
-                    if record["key"]!=clarify["key"]:raise ValueError("只能补充当前鉴别事实")
-                    b=clarify.get("binding") or {}
-                    if "purge" in b and (record["ref"]!=b["purge"] or
-                            record["assessment"]!=b["review"] or record["at"]!=card["frame"]["at"]):
-                        raise ValueError("须绑定同次下法和复核")
+                    updated=admit_step(card,frame,line)
                     card=updated
                     break
                 except EOFError:return stop("输入结束，保留分歧")
@@ -313,7 +322,7 @@ def live(seed,render,explain):
                     print(json.dumps(template(card,frame,line[1:].strip()),ensure_ascii=False))
                     continue
                 if line.startswith("{"):
-                    card=structured(card,frame,line)
+                    card=admit_step(card,frame,line)
                     submitted=frame,card["records"][-1]["key"]
                 elif current:
                     card=reply(card,current,line.upper())
