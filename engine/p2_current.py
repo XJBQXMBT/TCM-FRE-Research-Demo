@@ -22,7 +22,11 @@ def pair(card,owners):
     else:return None
     return r
 
+def unique_record(card,record):
+    return [x for x in card["records"] if x["id"]==record["id"]]==[record]
+
 def projected(card,key,record,mods):
+    if not unique_record(card,record):return False
     if key in ("independent_shaoyin_context","throat_pain_now"):
         ps=mods["last"].prepare_public(card,"XU113-105")["packets"]
         return bool(ps) and all(any(x["slot"]==key and x["id"]==record["id"] and
@@ -34,6 +38,7 @@ def projected(card,key,record,mods):
     return bool(hits) and hits=={rule["id"] for rule in packet["rules"]}
 
 def declared_projection(card,route,record):
+    if not unique_record(card,record):return False
     from v1_live import rs
     rule,=[x for x in rs if "bulk-"+x["id"]==route]
     packet,bound=e.declared(rule,card)

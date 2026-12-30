@@ -137,3 +137,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 私库57帧共问新增换主体、换病程、截止后可见171例，两侧均拒绝，连同上一批合计342例。未认证外部证据。
 私库复现 python -B -X utf8 xu_graph/p2_cross_test.py <本机xu113-graph路径>
 仅私库执行，公开仅汇总
+## P2-031
+修前私库 p2_cross_test.py 在 taiyang_context 同号核验退出1。两侧先验证唯一记录与见证相等，修后57帧新增114例同号异病程见证及同号反向重复均挡，累计456例；公开包五问回放退出0。未证明正式规则发生过误判。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
