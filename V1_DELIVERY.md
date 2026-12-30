@@ -77,3 +77,6 @@ M1/M2 §67/357 冻结前缀20/20接纳，替换引用18/18拒收。内部 v1_his
 ## V1-117
 M1/M2 §159 初评、下后复评、末次对照，内部 v1_review_test.py 加本地目录及公开 --check-review 各5/5正确步骤接纳，错引用、评估、时间15/15拒收，退出0。首次编辑编码失败后指定 UTF-8。未改变冻结规则。
 公开复现 python -B -X utf8 engine/v1_start.py --check-review
+## V1-118
+M6 双端 --check-149 退出0。冻结五事实32子集30U、1X、1Y。删明确不硬，原始双读 Y/U，入口 X 并追问硬，删明确不痛 U/U。X 是解释分歧，C 才是证据冲突。strictGap、onlyFull、removal 无公理依赖，仅证导出表。31个真子集均无肯定，严格单删全U为假，保留83/84。不能将X改成U。
+公开复现 python -B -X utf8 engine/v1_start.py --check-149
