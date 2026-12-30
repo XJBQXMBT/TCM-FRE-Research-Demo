@@ -133,3 +133,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 共问前对Y和N预演两侧真实证据包。私库 p2_cross_test.py 57帧6键通过，171次错时点、错事件、错评估两侧均挡。两库五问回放通过。仅合成输入。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-030
+私库57帧共问新增换主体、换病程、截止后可见171例，两侧均拒绝，连同上一批合计342例。未认证外部证据。
+私库复现 python -B -X utf8 xu_graph/p2_cross_test.py <本机xu113-graph路径>
+仅私库执行，公开仅汇总
