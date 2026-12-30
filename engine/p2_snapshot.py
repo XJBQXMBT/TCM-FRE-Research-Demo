@@ -207,8 +207,8 @@ def level(row):
     if r=="233":return "外治状态重算"
     if any(owners(row)):return "时序编号及范围"
     if r=="034" and (t.get("provenance") or t.get("historical_provenance")):return "前评与事件链"
-    if r=="315" and t.get("input_record_ids"):return "输入编号及范围"
-    if r=="104" and any(x["source_receipt_ids"] for x in row["scope_audit"]["trace"]):return "阶段编号及范围"
+    if r=="315" and t.get("input_record_ids"):return "处置后评引用链"
+    if r=="104" and any(x["source_receipt_ids"] for x in row["scope_audit"]["trace"]):return "阶段关系端点"
     if any(set(x)>=RAW for x in embedded(t)):return "原记录字段"
     return "缺关联"
 

@@ -237,3 +237,7 @@ P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、�
 双库936帧通过。§34初版误拒前评未齐的6个中间帧，改从处置引用找锚；具名终点仍须前评。核对前评先于处置、现评绑定、正反引用归属及同帧换证。未裁定医学语义。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-056
+双库936帧通过，§104按显式先后引用核左右端点，不按时间戳猜先后；§315核对处置、复评和脉象记录链。两条具名样本11个同帧替换均拒。限定冻结样本。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

@@ -37,7 +37,7 @@
 |XU113-031|r146_1-relative-stage-v1|named|时序编号及范围|1|
 |XU113-032|r107_1-relative-before-source-v1|named|时序编号及范围|1|
 |XU113-033|r147_2-actual-distinct-chain-relative-v1|named|时序编号及范围|1|
-|XU113-034|104|named|阶段编号及范围|1|
+|XU113-034|104|named|阶段关系端点|1|
 |XU113-035|r76_5|named|时序编号及范围|7|
 |XU113-036|r76_7|named|时序编号及范围|1|
 |XU113-037|r76_8|named|时序编号及范围|1|
@@ -81,7 +81,7 @@
 |XU113-075|hist-mid-r390_1|named|原记录字段|1|
 |XU113-076|hist-mid-r61_1|named|原记录字段|1|
 |XU113-077|bulk-slice-mid-r314_1|named|槽位与快照|1|
-|XU113-078|315|named|输入编号及范围|1|
+|XU113-078|315|named|处置后评引用链|1|
 |XU113-079|hist-mid-r69_1|named|原记录字段|1|
 |XU113-080|bulk-slice-mid-r318_1|named|槽位与快照|1|
 |XU113-081|bulk-slice-mid-r351_1|named|槽位与快照|1|
