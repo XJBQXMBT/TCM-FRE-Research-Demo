@@ -245,3 +245,7 @@ P2-053 CI 52848924033 通过。双库936帧中15项5828次引用核对患者、�
 双库936帧通过，12路2264次多记录分组均核对端点及错绑反例，含同次实察、同部位、相对先后、重复事件对。私有448会话额外核过分组。不能证明所有应引记录均已引用。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-058
+私库 p2_archive_roles.py 从本机档案独立取摘要。双库 --check-outlets 退出0，12路18行终点角色与原始分组一致，18种整组交换均拒绝。仅证明与历史一致。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

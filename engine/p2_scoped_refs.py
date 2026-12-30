@@ -227,3 +227,26 @@ def check_groups(row,inv,stats):
                 changed=dict(inv)
                 changed[part[1]]=dict(inv[part[1]],ref=part[1])
                 assert not linked(part,changed)
+
+def roles(row):
+    return sorted((label,sorted(ids),sorted(parts)) for label,ids,parts,_ in groups(row))
+
+def role_audit(jobs,runs):
+    from p2_space import digest
+    entries=[]
+    for sid,pos,answers in jobs:
+        for r in runs[pos+len(answers)]["results"]:
+            pairs=roles(r)
+            if r.get("candidate") and pairs:
+                assert any(len(p)>1 for _,_,ps in pairs for p in ps)
+                entries.append((sid,r["route"],pairs))
+    assert len(entries)==18 and len({r for _,r,_ in entries})==12
+    pin="4ece31f445c82f2df7e0da89ecb3799fd487c28be0045aefa07fbe9f90139b09"
+    assert digest(sorted(entries))==pin,digest(sorted(entries))
+    for _,_,pairs in entries:
+        idx=next(i for i,item in enumerate(pairs) if item[1:]!=pairs[0][1:])
+        a,b=pairs[0],pairs[idx]
+        pairs[0],pairs[idx]=(a[0],*b[1:]),(b[0],*a[1:])
+        assert digest(sorted(entries))!=pin
+        pairs[0],pairs[idx]=a,b
+    print("18 temporal outlets match archived role bindings; 18 whole-group swaps rejected")
