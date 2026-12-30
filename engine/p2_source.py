@@ -120,3 +120,10 @@ def ask_current(card,frame,seen,obs,model):
 def review_current(card,frame,seen,obs,model,response):
     t,scope=current_ticket(card,frame,seen,obs)
     return dict(review(t,obs.source,model,response),scope=scope,condition=t["key"])
+
+def replay_current(card,frame,seen,obs,model,archived_response,display):
+    """Compare with an independently retained response. Never approve a fact."""
+    expected=review_current(card,frame,seen,obs,model,archived_response)
+    if not isinstance(display,dict) or digest(display)!=digest(expected):
+        raise ValueError("candidate differs from replay")
+    return expected

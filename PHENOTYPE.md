@@ -149,3 +149,7 @@ P2-004 Ubuntu 52752963705 共11命令成功。p2_cross_test.py 加本地目录�
 公开 P2-032 CI 52807165150 通过。UMO 17候选22锚0确认。模型响应原列表改动可错移候选出处，--check-source 修前退出1，复制位置后双库退出0，保持待审。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
 公开复现 python -B -X utf8 engine/v1_start.py --check-source
+## P2-034
+两库真实问答帧上四态候选重放通过，56种展示替换被拒。含部位、程度、病程、剂次、错引、强改审核。只核对外部给定的归档响应，不证明陈述真实或授权写入。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space

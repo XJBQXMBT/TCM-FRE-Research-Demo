@@ -67,3 +67,27 @@ for change in (dict(case="other"),dict(course="earlier"),dict(assessment="prior"
     raise AssertionError(change)
 reject(c,f,pending)
 print("pending at cutoff, 9 mismatches and direct write rejected")
+
+from p2_source import replay_current
+from copy import deepcopy
+import json
+for sign in "YNUC":
+    bound=replace(o,site="site-A",degree="degree-A")
+    packet=ask_current(c,f,seen,bound,"stub")
+    archived=json.loads(json.dumps(dict(token=packet["token"],state=sign,span=[0,2])))
+    shown=review_current(c,f,seen,bound,"stub",archived)
+    def check(shown):
+        return replay_current(c,f,seen,bound,"stub",archived,shown)
+    assert check(shown)==shown and shown["review"]=="pending"
+    for field,value in (("review","approved"),("state","N" if sign=="Y" else "Y"),
+                        ("condition","other"),("raw","other"),("span",[False,2]),
+                        ("source","other"),("sourceVersion","v2"),("sourceDigest","other"),
+                        ("scope.site","B"),("scope.degree",None),("scope.course","B"),
+                        ("scope.event","B"),("scope.dose","B"),("scope.visible",o.visible+1)):
+        altered=deepcopy(shown)
+        if "." in field:altered["scope"][field.split(".")[1]]=value
+        else:altered[field]=value
+        try:check(altered)
+        except ValueError:continue
+        raise AssertionError(field)
+print("4 archived proposal replays, 56 display substitutions rejected")
