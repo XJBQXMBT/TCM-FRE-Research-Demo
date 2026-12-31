@@ -14,7 +14,7 @@ def verify(jobs,cards,runs,reference):
         return json.dumps(p,sort_keys=True,allow_nan=False)
     packets={}
     for sid,pos,end in jobs:
-        if any(r["state"] in ("C","X") for f in runs[pos:end+1] for r in f["results"]):
+        if any(r["state"] in ("C","X") for f in runs[end:end+1] for r in f["results"]):
             continue
         for row in declared_positives(runs[end]):
             packet,_=e.declared(v1_receipt.rules[row["catalogue"]],cards[end])
@@ -40,6 +40,7 @@ def verify(jobs,cards,runs,reference):
             history.append(j)
             if len(history)>end-pos+200:raise AssertionError("loop")
             return [runs[j]]
+        variant="normal"
         def read(label):
             if queue:return queue.pop(0)
             j=history[-1]
@@ -54,22 +55,34 @@ def verify(jobs,cards,runs,reference):
                 return "1"
             a=cards[j+1]["records"][-1]
             v=a["value"]
+            if j==pos+4 and sid=="prior15.14":
+                if variant=="unknown":
+                    queue.append("U")
+                    return "1"
+                if variant=="foreign":a=dict(a,ref="foreign")
+                if variant=="review":a=dict(a,assessment="foreign")
             queue.extend([a["state"],a["id"],a["assessment"],str(a["at"]),str(a["visible"]),
                           a["ref"] or "","#"+str(v) if type(v)==int else v or "","OK"])
             return str(options(runs[j]).index(a["key"])+1)
         with patch.object(e,"batch",batch),patch.object(v1_receipt,"issue",lookup):
+            if sid=="prior15.14":
+                for variant in ("unknown","foreign","review"):
+                    denied=guided(first["seed"],read,lambda *_:None,clock=(f["at"],f["cutoff"]))
+                    assert denied["stop"]=="clarify" and not denied["receipts"] and not denied.get("literature")
+                    assert len(denied["audit"])==4 and not queue
+                    history.clear()
+                variant="normal"
             out=guided(first["seed"],read,lambda *_:None,clock=(f["at"],f["cutoff"]))
         assert not queue
         stops[out["stop"]]+=1
         written=[r for step in out["audit"] for r in step["records"]]
         assert written==cards[history[-1]]["records"]
         if sid=="prior15.14":
-            assert out["stop"]=="clarify" and not out["receipts"] and not out.get("literature")
-            continue
+            assert out["audit"][-1]["channel"]=="clarification"
         assert history[-1]==end and out["stop"] in ("complete","unrecorded"),(sid,out["stop"])
         assert sorted(out["literature"],key=digest)==sorted(reference[sid],key=digest)
         count+=len(out["literature"])
     assert used==set(issued) and used
     print("distinct Lean packets verified",len(used))
     print("guided stops",stops,"unknown",unknown,"literary rows",count,flush=True)
-    assert stops==dict(complete=73,unrecorded=54,clarify=1) and count==133
+    assert stops==dict(complete=74,unrecorded=54) and count==134

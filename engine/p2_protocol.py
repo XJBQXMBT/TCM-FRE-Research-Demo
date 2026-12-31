@@ -75,7 +75,20 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)
         if any(r["state"] in ("C","X") for r in frame["results"]):
-            return stop("clarify")
+            from v1_live import clarification
+            if form_io is None or not clarification(frame):return stop("clarify")
+            if len(card["records"])>=120:return stop("limit")
+            from v1_form import enter
+            try:updated=enter(card,frame,*form_io)
+            except EOFError:return stop("clarify")
+            except ValueError as exc:
+                form_io[1](str(exc))
+                return stop("clarify")
+            added=updated["records"][len(card["records"]):]
+            if len(added)!=1:raise ValueError("clarification cardinality")
+            audit.append(dict(channel="clarification",records=added))
+            card=updated
+            continue
         if not any(r.get("next") for r in frame["results"]):
             return stop("complete",frame)
         try:

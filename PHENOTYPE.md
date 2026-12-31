@@ -325,3 +325,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。128个合成问答按原答序走人工表单，73结束、54答未记停止（简答44次、表单94次）、1澄清无回执。133行文献展示含未记组，非133项结论。精确匹配当轮重算帧，46个不同声明式输入由原Lean签发器批处理并逐份核验。未优化逐次编译对照仍在运行。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-078
+两库退出0。保留旧严格停止对照，prior15.14仅同次下法复核有效，未记、错下法、错复核停止且无回执。真实冲突仍停。74结束、54未记、134行定位，46份不同声明式包。P2-077逐次编译对照已退出0。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
