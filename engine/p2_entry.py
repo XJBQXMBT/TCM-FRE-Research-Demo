@@ -27,3 +27,4 @@ def report(book,base):
         counts["has_form" if keys else "no_form"]+=1
     print("structured",counts)
     assert Counter(items.values())==dict(question=82,structured=166)
+    assert counts==dict(has_form=166),counts

@@ -1,6 +1,6 @@
 """Batch probes of combined retrieval. No rule facts supplied."""
 from collections import defaultdict
-from p2_space import digest,prompt
+from p2_space import digest,prompt,NeedsStructure
 
 def design(book):
     buckets=defaultdict(list)
@@ -29,7 +29,20 @@ def audit(book,base,combos,frames):
         assert all(r["state"]=="U" and not r.get("candidate") and not r.get("documentary_outlet") for r in f["results"])
         from v1_live import start
         try:t,_=prompt(start(list(combo)),f,set())
-        except ValueError as exc:result=str(exc)
+        except NeedsStructure:
+            from v1_form import options
+            from v1_live import template
+            card=start(list(combo))
+            keys=options(f)
+            assert keys,("no structured choice",combo)
+            result=[]
+            for k in keys:
+                owners=template(card,f,k)["routes"]
+                assert owners,("orphan",k)
+                result.append((k,sorted((o["route"],digest(o["question"])) for o in owners)))
+        except ValueError as exc:
+            if str(exc)!="同键限定不同，须逐条复核":raise
+            result=str(exc)
         else:result=(t["key"],t["question"],digest(t["sources"]))
         key=tuple(sorted(set(combo)))
         assert found.setdefault(key,result)==result

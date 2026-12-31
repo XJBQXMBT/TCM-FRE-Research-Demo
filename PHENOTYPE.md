@@ -301,3 +301,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 公开库实际命令行输入退出0，见 engine/GUIDED.md（私库 xu_graph/GUIDED.md）。未记后两条同事件记录仅定位§338，formal=false。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --guided 项背强 久利
 公开复现 python -B -X utf8 engine/v1_start.py --guided 项背强 久利
+## P2-072
+两库退出0。248个单词入口含82简答与166可用表单，976组组合探针覆盖364种集合，重排核对结构化问题与对应规则，意外异常不再算作相同停止。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
+公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay
