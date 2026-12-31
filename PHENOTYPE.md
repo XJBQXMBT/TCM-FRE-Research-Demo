@@ -285,3 +285,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 双库 --check-outlets 重放936帧，统一展示函数134行与冻结母项、会话、路线及角色完全相符，含两外治。是末帧展示验证，不是128次自动选问走通。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-068
+两库 --check-guided 退出0。§338同事件Y，另一事件两条记录均录入后实际核对U并追问当前持续情况；取消、未记、EOF、禁止混用模型通过。公开 CI 新增本命令。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-guided
+公开复现 python -B -X utf8 engine/v1_start.py --check-guided

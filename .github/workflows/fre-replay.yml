@@ -24,7 +24,7 @@ jobs:
         run: |
           lean --version
           "$RUNNER_TEMP/clean/bin/python" -V
-          for flag in --check-phenotypes --check-cues --check-cue-replay --check-index --check-space --check-protocol --check-current --check-source --check-aux --check-edges --check-identity --check-149 --proofs --check-output --check-form --check-binding --check-history --check-review --check-outlets; do
+          for flag in --check-phenotypes --check-cues --check-cue-replay --check-guided --check-index --check-space --check-protocol --check-current --check-source --check-aux --check-edges --check-identity --check-149 --proofs --check-output --check-form --check-binding --check-history --check-review --check-outlets; do
             echo "Running $flag"
             "$RUNNER_TEMP/clean/bin/python" -B -X utf8 engine/v1_start.py "$flag"
             echo "$flag exit 0"
