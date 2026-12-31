@@ -413,3 +413,7 @@ Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日�
 P2-098 Ubuntu运行52920859791读回22/22退出0。修前浮点时点可冒充整数记录，修后双库 --check-current 退出0，6种类型替换均拒绝且字段重排保留。私库57个历史共享帧保持。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-100
+私有448会话逐步累积，679个同键帧中4帧首问相对初始卡探针改变。797组分为353共问、57双投影、387隔离。公开仅汇总及独立验证入口。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
