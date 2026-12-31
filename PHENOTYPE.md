@@ -341,3 +341,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 公开库CI从20项增至22项，命令去重与入口静态核对通过。两项Windows本地已有实跑，Ubuntu新增项待核，未提前计入验收。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-082
+公开5a81ec24a5fd87f6816a3203359462c047448e5c，Ubuntu 24.04，Lean4.24.0 Python3.12.3，运行52904854988日志22项逐条退出0。见P2_REPLAY.md。Windows与Linux停止分布及待补范围相符。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
