@@ -34,6 +34,17 @@ for k,v in dict(binding={"dose":"second"},phase="BEFORE",value="different",site=
 reject(c,f,dict(a,route="chosen"))
 reject(out[0],f,a)
 print("12 rejected")
+for field in ("line","text","value","evidence_role","witness"):
+    altered=deepcopy(f)
+    if field=="line":altered["results"][0]["source"]["line"]+=1
+    else:
+        for row in altered["results"]:
+            if field=="witness":row["next"]["witness"]["start"]+=1
+            else:row["next"][field]="other"
+    try:prompt(c,altered,seen)
+    except ValueError:pass
+    else:raise AssertionError("unbound shared question: "+field)
+print("five fresh shared question substitutions rejected")
 # Synthetic agenda with a dose-bound homonym and an independent observation.
 mixed=deepcopy(f)
 mixed["results"][0]["next"]["binding"]={"dose":"second"}

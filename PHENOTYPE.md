@@ -401,3 +401,7 @@ Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日�
 双库 --check-current 退出0，真实共答帧的双侧换行和错位拒绝。私库修前114错行与57错位均通过共答，修后171全部拒绝。仅核对已登记来源位置及声明式条件见证。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-097
+双库 --check-space 退出0。修前换来源或同时改问句和值会得到新票据。修后五类替换均拒绝，原12例、四态、第14与31条鉴别保持，历史跨适配器57帧通过。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
+公开复现 python -B -X utf8 engine/v1_start.py --check-space

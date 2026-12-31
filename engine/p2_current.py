@@ -53,15 +53,11 @@ def checked(card,owners):
     # Shape alone cannot establish that this is the binding for the supplied card.
     import json
     other=next(o for o in owners if o is not r)
-    from v1_live import rs
-    from p2_space import digest
-    declared,=[rule for rule in rs if "bulk-"+rule["id"]==r["route"]]
-    slots=[slot for slot in declared["slots"] if slot["key"]==r["next"]["key"]]
-    if len(slots)!=1 or digest(r["next"]["witness"])!=digest(e.span(slots[0]["span"])):return None
+    from p2_space import digest,declared_owner
+    if not declared_owner(card,r):return None
     def same_location(row,expected):
         actual=row.get("source")
         return isinstance(actual,dict) and digest(e.source_locator(actual))==digest(e.source_locator(expected))
-    if not same_location(r,declared["source"]):return None
     binding=other["next"]["binding"]
     if other["route"]=="xu113-011-r23_7-both-readings":
         if not same_location(other,mods["early023"].M["source"]):return None
