@@ -273,3 +273,7 @@ P2-059 CI 52858044250 成功。私库 p2_archive_frames.py 生成独立档案摘
 P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不同词集。各路线问题及状态与单词并集一致，顺序与重复未改变首问或停止结果。非全组合穷举，未授权词面等价。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
 公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay
+## P2-065
+双库248词首帧实际可直接四态问答82，需结构化166，166均有可生成模板的选项。仅证明首问存在，未证明自由输入终点。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
+公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay

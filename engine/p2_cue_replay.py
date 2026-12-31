@@ -29,3 +29,5 @@ def first(payload):
     return None
 assert session([" 项背强 "],first)==dict(stop="quit",audit=[],receipts=[])
 print("recognized padded cue reached first question")
+from p2_entry import report
+report(book,dict(zip(sorted(book),runs,strict=True)))
