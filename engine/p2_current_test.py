@@ -97,3 +97,11 @@ for variant in ("wrong-existing","wrong-trace","drop","reorder","wrong-witness")
     if variant=="wrong-witness":trace[0]["kernel"]["slots"][0]["positiveIds"]=["obs1"]
     assert not checked(c,bad),variant
 print("two available onsets: five crossed or incomplete traces rejected")
+for index in range(2):
+    wrong=deepcopy(owners)
+    wrong[index]["source"]["line"]+=1
+    assert checked(c,wrong) is None
+wrong=deepcopy(owners)
+next(o for o in wrong if o["route"].startswith("bulk-"))["next"]["witness"]["start"]+=1
+assert checked(c,wrong) is None
+print("two source substitutions and shifted witness rejected")
