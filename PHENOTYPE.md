@@ -369,3 +369,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 原37/119分组见两库回放。本次私库细查119中原生23、声明53、仅路线和条号9、仅同条32、未匹配2。公开只同步汇总，未重跑私有细查。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-089
+第104条两处核实为结论与前件区间分立，错换位置或路线均拒绝。另9处版本摘要和行列对应，索引无完整结论区间。公开仅汇总，保留32次同条不同路线待核。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
