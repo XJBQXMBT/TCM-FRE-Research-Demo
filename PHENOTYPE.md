@@ -409,3 +409,7 @@ Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日�
 双库 --check-current 退出0。第23条问句和提问原因、第311条问句均独立对照。私库历史57帧保留，57个错换问句被拒绝。DSH、DOT 从公开库本提交另开分支，先运行下方公开命令，再用 --check-transfer 验证74结束、54未记、134行。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-099
+P2-098 Ubuntu运行52920859791读回22/22退出0。修前浮点时点可冒充整数记录，修后双库 --check-current 退出0，6种类型替换均拒绝且字段重排保留。私库57个历史共享帧保持。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current

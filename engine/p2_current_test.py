@@ -20,6 +20,17 @@ for records in ([],[dict(obs,course="two")],[obs,obs],[obs,dict(obs,state="N")],
     assert not declared_projection(card,"unused",obs)
     assert not projected(card,"unused",obs,{})
 print("5 invalid identity cases rejected on both sides")
+entry=dict(obs,at=1,visible=1,value=1)
+card=dict(records=[entry])
+assert unique_record(card,dict(reversed(list(entry.items()))))
+for key in ("at","visible","value"):
+    for replacement in (True,1.0):
+        bad=dict(entry,**{key:replacement})
+        assert not unique_record(card,bad)
+        assert not declared_projection(card,"unused",bad)
+        assert not projected(card,"unused",bad,{})
+        if key!="value":assert not unique_record(dict(records=[bad]),bad)
+print("six type substitutions rejected before projection; field order preserved")
 
 from p2_source import Source,Observation
 def propose(payload):

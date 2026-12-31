@@ -23,7 +23,13 @@ def pair(card,owners):
     return r
 
 def unique_record(card,record):
-    return [x for x in card["records"] if x["id"]==record["id"]]==[record]
+    from p2_space import digest
+    if type(record.get("id")) is not str or not record["id"]:return False
+    matches=[x for x in card["records"] if x["id"]==record["id"]]
+    if len(matches)!=1:return False
+    for row in (matches[0],record):
+        if any(k in row and type(row[k]) is not int for k in ("at","visible")):return False
+    return digest(matches[0])==digest(record)
 
 def projected(card,key,record,mods):
     if not unique_record(card,record):return False
