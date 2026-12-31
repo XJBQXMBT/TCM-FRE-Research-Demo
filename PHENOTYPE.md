@@ -349,3 +349,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。未记组有6会话9个额外限定，既往下法1、处置前语境2、发汗处置3。逐项确认未获共答，简答未记不写记录，保留限定与各路线出处。74/54停止分布不变。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-084
+两库退出0。修前仅零宽空格也进待审，修后拒收。首测NUL整段被原入口拦截，保留该限制。6种合法混排保持原跨度及摘要。DOT与DS远端头已核，固定UMO仍仅候选，不扩权。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
+公开复现 python -B -X utf8 engine/v1_start.py --check-source

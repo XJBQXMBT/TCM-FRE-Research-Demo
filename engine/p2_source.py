@@ -3,13 +3,19 @@ from dataclasses import dataclass
 from p2_protocol import candidate,question,respond
 from p2_space import digest
 
+def visible_text(value):
+    """Require a visible base character. Do not normalize the source or its offsets."""
+    import unicodedata
+    return isinstance(value,str) and any(
+        unicodedata.category(c)[0] in "LNPS" for c in value)
+
 @dataclass(frozen=True)
 class Source:
     sid:str
     version:str
     text:str
     def __post_init__(self):
-        if not all(isinstance(v,str) and v.strip() for v in (self.sid,self.version,self.text)):
+        if not all(visible_text(v) for v in (self.sid,self.version,self.text)):
             raise ValueError("invalid source")
 
 def guard_text(text):
@@ -25,7 +31,7 @@ def guard_text(text):
 def request(ticket,src,model):
     guard_text(src.text)
     guard_text(ticket["question"])
-    if not isinstance(model,str) or not model.strip():raise ValueError("version")
+    if not visible_text(model):raise ValueError("version")
     context=digest(["p2.1",question(ticket),src.sid,src.version,src.text,model])
     return dict(token=context,question=ticket["question"],text=src.text)
 
@@ -35,7 +41,7 @@ def review(ticket,src,model,response):
         or response["token"]!=req["token"] or not isinstance(response["state"],str)):
         raise ValueError("context or schema mismatch")
     raw=candidate(req,dict(response,source=src.sid,version=model),src.text)
-    if not raw["raw"].strip():raise ValueError("empty evidence")
+    if not visible_text(raw["raw"]):raise ValueError("empty evidence")
     return dict(raw,sourceVersion=src.version,sourceDigest=digest(src.text))
 
 if __name__=="__main__":
@@ -66,6 +72,22 @@ if __name__=="__main__":
     reject(respond,None,None,None,result)
     reject(respond,None,None,None,answer)
     print("1 pending, 18 rejected, no answer writes")
+    for invisible in (" ",chr(0x200b),chr(0xfeff),chr(0x2060),chr(0xfe0f),chr(0x301),chr(0)):
+        reject(Source,invisible,"v1","未记")
+        reject(Source,"A",invisible,"未记")
+        reject(Source,"A","v1",invisible)
+        reject(request,ticket,src,invisible)
+        marked=replace(src,text="未"+invisible+"记")
+        if invisible==chr(0):
+            reject(request,ticket,marked,model)
+            continue
+        req2=request(ticket,marked,model)
+        isolated=dict(answer,token=req2["token"],span=[1,2])
+        reject(review,ticket,marked,model,isolated)
+        accepted=review(ticket,marked,model,dict(isolated,span=[0,3]))
+        assert accepted["raw"]==marked.text and accepted["span"]==[0,3]
+        assert accepted["review"]=="pending" and accepted["sourceDigest"]==digest(marked.text)
+    print("invisible-only fields rejected; original offsets preserved")
     from v1_live import cat
     assert len(cat)==113
     for term in cat.values():
