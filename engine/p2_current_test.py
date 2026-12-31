@@ -73,3 +73,27 @@ for field in ("selected_day_group","explicit_complete_count","attacks_as_separat
     next(o for o in forged if not o["route"].startswith("bulk-"))["next"]["binding"][field]="other"
     assert checked(card,forged) is None
 print("three substituted day bindings rejected")
+
+from p2_current import checked
+from v1_live import agenda
+from copy import deepcopy
+c=start(['咽中痛'])
+def add(k,ref,at,assessment='',value=None):
+ c['records'].append(dict(id='obs'+str(len(c['records'])),key=k,case=c['frame']['case'],course=c['frame']['course'],assessment=assessment,at=at,visible=at,value=value,ref=ref,state='Y'))
+for oid,at in [('event-a',81),('event-b',92)]:add('same_course_onset_event',oid,at)
+add('song311_current_early_phase','event-b',100,'now','early_relative_to_recorded_onset')
+f,=e.batch([c],rs,cat,shutil.which('lean'),True,True,e.old15(),e.temporal_registrations())
+owners=[o for _,g in agenda(f) for o in g if o['next']['key']=='independent_shaoyin_context']
+assert len(owners)==2 and checked(c,owners)
+for variant in ("wrong-existing","wrong-trace","drop","reorder","wrong-witness"):
+    bad=deepcopy(owners)
+    row=next(r for r in bad if "binding" in r["next"])
+    trace=row["source_trace"]
+    assert row["next"]["binding"]["historical_event"]=="event-b"
+    if variant=="wrong-existing":row["next"]["binding"]["historical_event"]="event-a"
+    if variant=="wrong-trace":trace[0]["binding"]["historical_event"]="event-b"
+    if variant=="drop":trace.pop()
+    if variant=="reorder":trace.reverse()
+    if variant=="wrong-witness":trace[0]["kernel"]["slots"][0]["positiveIds"]=["obs1"]
+    assert not checked(c,bad),variant
+print("two available onsets: five crossed or incomplete traces rejected")

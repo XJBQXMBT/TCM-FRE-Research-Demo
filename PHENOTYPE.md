@@ -393,3 +393,7 @@ Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日�
 修前热多寒少帧换病日组仍可共答，修后双库 --check-current 退出0，病日组、次数与事件列表替换均拒绝。仅保护既有两组适配器，不授予同义。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-095
+咽中痛两次起病实测，修前替换为另一次已有事件可共答。修后原帧通过，错事件、错轨迹、缺行、换序、错证据ID五例拒绝，历史57帧保持。两库 --check-current 退出0。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current

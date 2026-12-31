@@ -57,7 +57,26 @@ def checked(card,owners):
     if other["route"]=="xu113-011-r23_7-both-readings":
         expected=[mods["early023"].plan(card)[1]["binding"]]
     else:
-        expected=mods["last"].prepare_public(card,"XU113-105")["bindings"]
+        plan=mods["last"].prepare_public(card,"XU113-105")
+        expected=plan["bindings"]
+        if len(expected)>1:
+            traces=other.get("source_trace")
+            if not isinstance(traces,list) or len(traces)!=len(expected):return None
+            possible=[]
+            for trace,bind,packet in zip(traces,expected,plan["packets"],strict=True):
+                if trace.get("binding")!=bind:return None
+                slots=trace.get("kernel",{}).get("slots",[])
+                spec=packet["rules"][0]["slots"]
+                if len(slots)!=len(spec):return None
+                for slot,field in zip(slots,spec,strict=True):
+                    if slot["key"]!=field["id"]:return None
+                    for sign,ids in (("Y","positiveIds"),("N","negativeIds")):
+                        wanted=[x["id"] for x in packet["evidence"] if x["slot"]==field["id"] and x["state"]==sign]
+                        if slot.get(ids)!=wanted:return None
+                if trace["state"]=="U" and trace.get("next")==other["next"]:
+                    possible.append(bind)
+            if len(possible)!=1:return None
+            expected=possible
     def canonical(x):
         return json.dumps(x,sort_keys=True,allow_nan=False)
     if not expected or not any(canonical(binding)==canonical(x) for x in expected):
