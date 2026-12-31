@@ -54,3 +54,16 @@ print("unknown preserved; no repeat across answer channels")
 
 from p2_mixed_test import mixed
 mixed()
+
+def manual(visible):
+    answers=iter(["/form","1","Y","source-one","@","100",visible,"","","OK","/"])
+    return guided(["项背强"],lambda _:next(answers),lambda *_:None)
+entered=manual("100")
+assert entered["stop"]=="quit"
+step,=entered["audit"]
+record,=step["records"]
+assert step["channel"]=="form" and record["id"]=="source-one"
+assert record["visible"]==100 and record["key"]=="taiyang_context"
+late=manual("101")
+assert late["stop"]=="not_submitted" and not late["audit"] and not late["receipts"]
+print("manual record retained; after-cutoff record refused")

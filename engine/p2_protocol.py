@@ -4,6 +4,7 @@ from p2_space import prompt,apply
 from v1_live import start,e,rs,cat,positive_receipts
 from p2_registry import registry
 
+FORM_REQUEST=object()
 WORDS={"Y":("Y","有","是"),"N":("N","无","没有","否"),"U":("U","未记","不清楚","不知道"),"C":("C","冲突")}
 NORMAL={word:k for k,words in WORDS.items() for word in words}
 
@@ -70,7 +71,16 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
             return stop("clarify")
         if not any(r.get("next") for r in frame["results"]):
             return stop("complete",frame)
-        try:ticket,_=prompt(card,frame,seen)
+        try:
+            ticket,_=prompt(card,frame,seen)
+            if form_io is not None:
+                if ticket["key"] not in book:raise ValueError("unregistered question")
+                if len(card["records"])>=120:return stop("limit")
+                data=ask(question(ticket))
+                if data is FORM_REQUEST:
+                    from p2_space import NeedsStructure
+                    raise NeedsStructure("manual record")
+
         except ValueError as err:
             from p2_space import NeedsStructure
             if form_io is not None and isinstance(err,NeedsStructure):
@@ -109,7 +119,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
             verified=replay_current(card,frame,seen,obs,model,archived,pending)
             return dict(stop="pending",audit=audit,receipts=[],proposal=verified,
                         archived=archived,question=ticket["question"])
-        else:data=ask(question(ticket))
+        elif form_io is None:data=ask(question(ticket))
         if data is None:return dict(stop="quit",audit=audit,receipts=[])
         if form_io is not None and NORMAL.get(data["answer"])=="U":
             deferred.add(scope(ticket["key"]))

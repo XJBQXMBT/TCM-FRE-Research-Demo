@@ -309,3 +309,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。首次探针遇冲突停止，保留保护并单列。808个冻结步骤中503表单、179简答编号变化其中167可用时点不同、125问序不同、1需澄清。128会话首差异分别为43记录、17顺序、1澄清，67局部对齐。全部初始卡与默认卡不同，不计端到端通过。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
 公开复现 python -B -X utf8 engine/v1_start.py --check-outlets
+## P2-074
+两库问答回归退出0。简答可用 /form 录入合成原记录，保留编号与可用时点100，101拒收无写入，错限定值手动拒收。保持冲突与模型隔离，未改变默认评估时钟。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-guided
+公开复现 python -B -X utf8 engine/v1_start.py --check-guided
