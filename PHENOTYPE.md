@@ -289,3 +289,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库 --check-guided 退出0。§338同事件Y，另一事件两条记录均录入后实际核对U并追问当前持续情况；取消、未记、EOF、禁止混用模型通过。公开 CI 新增本命令。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-guided
 公开复现 python -B -X utf8 engine/v1_start.py --check-guided
+## P2-069
+两库 --check-guided 退出0。项背强简答U、久利表单U均停止于未记，无记录或回执，不跨模式重复问同一限定组。表单按当前限定跳过已延后项。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-guided
+公开复现 python -B -X utf8 engine/v1_start.py --check-guided

@@ -51,6 +51,11 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
     audit=[]
+    deferred=set()
+    def scope(key):
+        from v1_live import agenda,signature
+        return (key,tuple(sorted(signature(r) for _,owners in agenda(frame)
+                                 for r in owners if r["next"]["key"]==key)))
     def stop(reason,frame=None):
         if len(audit)<len(prefix):raise ValueError("unconsumed prefix")
         receipts=positive_receipts(card,frame) if frame is not None and proposal_only is None else []
@@ -71,12 +76,20 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
             if form_io is not None and isinstance(err,NeedsStructure):
                 from v1_form import enter,options
                 if len(card["records"])>=120:return stop("limit")
-                if not options(frame):return stop("needs_review")
-                try:updated=enter(card,frame,*form_io)
-                except EOFError:return stop("quit")
-                except ValueError as exc:
-                    form_io[1](str(exc))
-                    return stop("unrecorded" if str(exc).startswith("未记") else "not_submitted")
+                while True:
+                    keys=options(frame)
+                    if not keys:return stop("needs_review")
+                    skipped={k for k in keys if scope(k) in deferred}
+                    if len(skipped)==len(keys):return stop("unrecorded",frame)
+                    unknown=[]
+                    try:
+                        updated=enter(card,frame,*form_io,exclude=skipped,defer=unknown.append)
+                        break
+                    except EOFError:return stop("quit")
+                    except ValueError as exc:
+                        form_io[1](str(exc))
+                        if not unknown:return stop("not_submitted")
+                        deferred.add(scope(unknown[0]))
                 added=updated["records"][len(card["records"]):]
                 if len(added)!=1:raise ValueError("form cardinality")
                 audit.append(dict(channel="form",records=added))
@@ -98,6 +111,8 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
                         archived=archived,question=ticket["question"])
         else:data=ask(question(ticket))
         if data is None:return dict(stop="quit",audit=audit,receipts=[])
+        if form_io is not None and NORMAL.get(data["answer"])=="U":
+            deferred.add(scope(ticket["key"]))
         n=len(card["records"])
         card,seen,_=respond(card,frame,seen,data)
         audit.append(dict(ticket=ticket,answer=data["answer"],records=card["records"][n:]))

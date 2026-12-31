@@ -36,3 +36,18 @@ try:session(["久利"],None,proposal_only=(None,None,None),form_io=(input,print)
 except ValueError as err:assert "separate" in str(err)
 else:raise AssertionError("channels mixed")
 print("synthetic guided form: one exit, cancellation, unknown, EOF, wrong event and model isolation")
+
+def unknown_only(words):
+    questions=[]
+    def read(label):
+        questions.append(label)
+        if len(questions)>6:raise AssertionError("repeated unknown")
+        if "选问题" in label:return "1"
+        return "U"
+    result=guided(words,read,lambda *_:None)
+    assert result["stop"]=="unrecorded" and not result["receipts"] and not result.get("literature")
+    assert all(not a["records"] for a in result["audit"])
+    return questions
+assert len(unknown_only(["项背强"]))==1
+assert len(unknown_only(["久利"]))==2
+print("unknown preserved; no repeat across answer channels")

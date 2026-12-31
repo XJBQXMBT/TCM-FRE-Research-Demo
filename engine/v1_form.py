@@ -6,9 +6,9 @@ def options(frame):
     q=clarification(frame)
     return sorted({q["key"]} if q else {r["next"]["key"] for _,rs in agenda(frame) for r in rs})
 
-def enter(card,frame,read=input,show=print):
+def enter(card,frame,read=input,show=print,*,exclude=(),defer=None):
     from v1_live import template,admit_step
-    keys=options(frame)
+    keys=[key for key in options(frame) if key not in exclude]
     def ask(label):
         s=read(label+" > ").strip()
         if s=="/":raise ValueError("已取消，未写入")
@@ -27,7 +27,9 @@ def enter(card,frame,read=input,show=print):
         show(owner["route"],{k:v for k,v in q.items() if k not in ("text","key","witness")})
     if info.get("eligible_event_ids"):show("可引用事件",info["eligible_event_ids"])
     sign=ask("Y 有 / N 无 / U 未记").upper()
-    if sign=="U":raise ValueError("未记，仍待补，未写入")
+    if sign=="U":
+        if defer is not None:defer(key)
+        raise ValueError("未记，仍待补，未写入")
     if sign not in ("Y","N"):raise ValueError("需要 Y、N 或 U")
     f=card["frame"]
     show("本次评估",f["assessment"],"时点",f["at"],"截止",f["cutoff"])
