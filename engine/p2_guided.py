@@ -18,7 +18,7 @@ def literature(card,frame):
                            source=e.source_locator(src),formal=False))
     return result
 
-def guided(words,read=input,show=print):
+def guided(words,read=input,show=print,*,clock=None):
     def ask(q):
         show(q["question"])
         while True:
@@ -28,8 +28,13 @@ def guided(words,read=input,show=print):
             if a=="/form":return FORM_REQUEST
             if a in NORMAL:return dict(token=q["token"],answer=a)
             show("请按提示作答")
-    return session(words,ask,form_io=(read,show))
+    return session(words,ask,form_io=(read,show),clock=clock)
 
 if __name__=="__main__":
     print("合成研究问答，请勿输入患者信息。结构化记录须人工核对。")
-    print(json.dumps(guided(sys.argv[2:]),ensure_ascii=False))
+    args=sys.argv[2:]
+    clock=None
+    if args[:1]==["--frame"]:
+        clock=tuple(map(int,args[1:3]))
+        args=args[3:]
+    print(json.dumps(guided(args,clock=clock),ensure_ascii=False))

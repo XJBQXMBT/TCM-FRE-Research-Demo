@@ -28,7 +28,7 @@ def respond(card,frame,seen,data):
     if not sign:raise ValueError("unsupported answer")
     return apply(card,frame,seen,dict(token=data["token"],state=sign))
 
-def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
+def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=None):
     """Replay operator answers only. Tokens bind context, never authenticate a user."""
     if type(trusted_prefix)!=tuple or (trusted_prefix and proposal_only is None):
         raise ValueError("prefix requires proposal mode")
@@ -47,7 +47,14 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
     missed=[i+1 for i,x in enumerate(inspected) if not x["exact"]]
     if missed:
         return dict(stop="unrecognized_cue",unmatched_positions=missed,audit=[],receipts=[])
-    card=start([x["lookup"] for x in inspected])
+    words=[x["lookup"] for x in inspected]
+    if clock is None:card=start(words)
+    else:
+        if form_io is None or proposal_only is not None or type(clock)!=tuple or len(clock)!=2 or any(type(n)!=int for n in clock):
+            raise ValueError("operator clock only")
+        from v1_live import start_args
+        card=start_args(["--frame",str(clock[0]),str(clock[1]),*words])
+        if clock[0]>clock[1]:raise ValueError("assessment after cutoff")
     book=registry()
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()

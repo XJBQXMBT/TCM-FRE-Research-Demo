@@ -6,6 +6,7 @@ def main(words):
     if not __debug__ or sys.version_info<(3,10):
         raise SystemExit("需要 Python 3.10+ 且不启用 -O")
     seeds=words[3:] if words[:1]==["--frame"] else words[1:] if words[:1] in (["--phenotype"],["--guided"]) else words
+    if words[:2]==["--guided","--frame"]:seeds=words[4:]
     if not 1<=len(seeds)<=3:raise SystemExit("请提供1至3个无方名检索词")
     base=Path(__file__).resolve().parent
     lean=os.getenv("TCM_LEAN") or shutil.which("lean")
@@ -24,10 +25,12 @@ def main(words):
         if hashlib.sha256(raw).hexdigest()!="3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f":
             raise SystemExit("冻结包校验失败")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
+        if words==["--check-clock"]:
+            return run("p2_clock_test.py")
         if words==["--check-guided"]:
             return run("p2_guided_test.py")
         if words[:1]==["--guided"]:
-            return run("p2_guided.py",*seeds)
+            return run("p2_guided.py",*words[1:])
         if words==["--check-cue-replay"]:
             return run("p2_cue_replay.py")
         if words==["--check-cues"] or (len(words)==2 and words[0]=="--inspect-cue"):
