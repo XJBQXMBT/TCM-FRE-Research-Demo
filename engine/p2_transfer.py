@@ -82,3 +82,5 @@ assert blocked==[("prior15.14",4)]
 assert counts==dict(form=503,manual=304,complete=73,**{"still open":54,"clarify":1})
 assert sorted(rows+pending+exits(reference[blocked[0][0]],blocked[0][0]))==expected
 print("pending literary rows (not terminal)",len(pending),"blocked",blocked,"terminal roles",Counter(x[3] for x in rows))
+from p2_operator_replay import verify
+verify(jobs,cards,runs,reference)
