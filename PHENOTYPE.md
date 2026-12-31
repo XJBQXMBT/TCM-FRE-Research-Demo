@@ -405,3 +405,7 @@ Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日�
 双库 --check-space 退出0。修前换来源或同时改问句和值会得到新票据。修后五类替换均拒绝，原12例、四态、第14与31条鉴别保持，历史跨适配器57帧通过。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-space
 公开复现 python -B -X utf8 engine/v1_start.py --check-space
+## P2-098
+双库 --check-current 退出0。第23条问句和提问原因、第311条问句均独立对照。私库历史57帧保留，57个错换问句被拒绝。DSH、DOT 从公开库本提交另开分支，先运行下方公开命令，再用 --check-transfer 验证74结束、54未记、134行。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current

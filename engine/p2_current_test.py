@@ -68,6 +68,10 @@ card=start(["热多寒少"])
 frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 owners=[o for _,group in agenda(frame) for o in group if o["next"]["key"]=="taiyang_context"]
 assert len(owners)==2 and checked(card,owners)
+for field in ("text","reason"):
+    bad=deepcopy(owners)
+    next(o for o in bad if not o["route"].startswith("bulk-"))["next"][field]="other"
+    assert checked(card,bad) is None
 for field in ("selected_day_group","explicit_complete_count","attacks_as_separate_event_ids"):
     forged=deepcopy(owners)
     next(o for o in forged if not o["route"].startswith("bulk-"))["next"]["binding"][field]="other"
@@ -105,3 +109,8 @@ wrong=deepcopy(owners)
 next(o for o in wrong if o["route"].startswith("bulk-"))["next"]["witness"]["start"]+=1
 assert checked(c,wrong) is None
 print("two source substitutions and shifted witness rejected")
+
+changed=deepcopy(owners)
+next(o for o in changed if not o["route"].startswith("bulk-"))["next"]["text"]="other"
+assert checked(c,changed) is None
+print("both temporal question texts and day reason checked")

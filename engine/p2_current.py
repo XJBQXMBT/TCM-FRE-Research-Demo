@@ -58,13 +58,18 @@ def checked(card,owners):
     def same_location(row,expected):
         actual=row.get("source")
         return isinstance(actual,dict) and digest(e.source_locator(actual))==digest(e.source_locator(expected))
-    binding=other["next"]["binding"]
+    q=other["next"]
+    binding=q["binding"]
     if other["route"]=="xu113-011-r23_7-both-readings":
         if not same_location(other,mods["early023"].M["source"]):return None
+        texts=[s["ask"] for s in mods["early023"].M["slots"] if s["key"]==q["key"]]
+        if texts!=[q["text"]] or q["reason"]!="missing":return None
         expected=[mods["early023"].plan(card)[1]["binding"]]
     else:
         plan=mods["last"].prepare_public(card,"XU113-105")
         if not same_location(other,plan["source"]):return None
+        texts=[s[2] for s in mods["last"].D["XU113-105"]["slots"] if s[0]==q["key"]]
+        if texts!=[q["text"]]:return None
         expected=plan["bindings"]
         if len(expected)>1:
             traces=other.get("source_trace")
