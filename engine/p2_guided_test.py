@@ -51,3 +51,6 @@ def unknown_only(words):
 assert len(unknown_only(["项背强"]))==1
 assert len(unknown_only(["久利"]))==2
 print("unknown preserved; no repeat across answer channels")
+
+from p2_mixed_test import mixed
+mixed()
