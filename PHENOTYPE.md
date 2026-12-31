@@ -433,3 +433,7 @@ P2-099 Ubuntu运行52926293233的22项均通过。两库新回放退出0，808�
 双库退出0。111个未解析分为第76条65未见派生回执引用、第233条15仅状态与9同源多行、其余22暂无可核引用。多行不选首条，均不推断肯定或否定。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-105
+两库 --check-identity 退出0。初测待问行无anchors，改按状态与问句或出口精确对齐，已出文献才核锚点。第233条9次同源多行中4有明确文献引用、5无；重排不变，错端点与错回执拒绝。仅外治资料。整组回放待CI。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-identity
+公开复现 python -B -X utf8 engine/v1_start.py --check-identity

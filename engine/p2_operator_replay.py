@@ -36,6 +36,7 @@ def verify(jobs,cards,runs,reference):
     from p2_offer import compare
     audited=Counter()
     linkage=Counter()
+    refs233=Counter()
     gaps_seen=Counter()
     count=0
     for sid,pos,end in jobs:
@@ -109,6 +110,15 @@ def verify(jobs,cards,runs,reference):
                 if item["trace"]=="unresolved":
                     gaps_seen[item["gap"]]+=1
                     if item["gap"]=="ambiguous_row":
+                        from p2_offer import documentary_links
+                        from copy import deepcopy
+                        assert item["documentary_refs"]==documentary_links(matches[::-1],record,cards[j+1])
+                        refs233[len(item["documentary_refs"])]+=1
+                        wrong=deepcopy(matches)
+                        wrong[0]["source_trace"]["outlets"][0]["endpoint_id"]="foreign"
+                        try:documentary_links(wrong,record,cards[j+1])
+                        except ValueError:pass
+                        else:raise AssertionError("foreign endpoint")
                         assert len(matches)>1 and "state" not in item and "next_key" not in item
                     if item["gap"]=="state_only":
                         assert item["route"]=="233" and item["reconstructed_state"] in ("Y","N","U","C")
@@ -159,6 +169,7 @@ def verify(jobs,cards,runs,reference):
         else:assert "pending" not in out
         count+=len(out["literature"])
     print("later trace evidence",linkage)
+    print("233 explicit documentary links per ambiguous question",refs233)
     print("unresolved evidence",gaps_seen)
     assert gaps_seen==dict(ambiguous_row=9,state_only=15,not_in_derived_receipts=65,no_verified_reference=22)
     assert sum(linkage.values())==1079

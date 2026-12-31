@@ -29,3 +29,42 @@ for (route,j,kind,k),f in zip(meta,frames,strict=True):
         errors.append((route,j,kind,k,row["state"]))
 print("replays",len(frames),"discrepancies",errors)
 assert len(frames)==42 and not errors
+
+from v1_cohort import INDICES,sessions
+from v1_live import start_args,e,rs,cat,shutil
+from p2_offer import documentary_links
+from collections import Counter
+from copy import deepcopy
+cards=[]
+for i in INDICES:
+ sid,s=sessions[i]
+ if not any(a and a['key'] in ('honey_text','pig_heading','pig_material') for a in s['answers']):continue
+ for n,a in enumerate(s['answers']):
+  if a:cards.append(dict(s['initial'],records=[b for b in s['answers'][:n+1] if b]))
+runs=e.batch(cards,rs,cat,shutil.which('lean'),True,True,e.old15(),e.temporal_registrations())
+counts=Counter()
+for c,f in zip(cards,runs):
+ rows=[r for r in f['results'] if r['route']=='233']
+ if len(rows)!=2:continue
+ r=c['records'][-1]
+ links=documentary_links(rows,r,c)
+ assert links==documentary_links(rows[::-1],r,c)
+ counts[len(links)]+=1
+ for row in rows:
+  wrong=deepcopy(rows)
+  target=wrong[rows.index(row)]
+  lanes=target['source_trace']['outlets']
+  lanes[0]['endpoint_id']='foreign'
+  try:documentary_links(wrong,r,c)
+  except ValueError:pass
+  else:raise AssertionError('wrong endpoint accepted')
+ if links:
+  wrong=deepcopy(rows)
+  for x in wrong:
+   for lane in x['source_trace']['outlets']:
+    if lane['endpoint_id'] in links:lane['receipt_ids'][r['key']]=['wrong']
+  try:documentary_links(wrong,r,c)
+  except ValueError:pass
+  else:raise AssertionError('wrong receipt accepted')
+assert counts=={0:5,1:4}
+print('documentary multi-row, linked counts',counts)

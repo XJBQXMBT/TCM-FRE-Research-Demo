@@ -22,6 +22,42 @@ def compare(card,frame,record,report):
     if digest(offered(card,frame,[record]))!=digest(report):
         raise ValueError("operator question provenance mismatch")
 
+def documentary_links(rows,record,card):
+    """Return explicit positive documentary receipt links only, never choose an outlet."""
+    from p2_snapshot import states233
+    expected=states233(card)
+    ids={"song233_honey_external":{"honey_text"},
+         "song233_pig_material_appendix":{"pig_material","pig_heading"}}
+    common={"yangming","self_sweat","urine","judgment","hard","urge"}
+    links=[]
+    seen=set()
+    for row in rows:
+        trace=row["source_trace"]
+        if trace["states"]!=expected:raise ValueError("wrong section 233 states")
+        lanes=trace["outlets"]
+        if len(lanes)!=2 or {x["endpoint_id"] for x in lanes}!=set(ids):
+            raise ValueError("ambiguous endpoint identity")
+        lane,=[x for x in lanes if (x["status"],x.get("outlet"),x.get("next"))==
+               (row["status"],row.get("documentary_outlet"),row.get("next"))]
+        if lane["endpoint_id"] in seen:raise ValueError("duplicate endpoint")
+        seen.add(lane["endpoint_id"])
+        if lane["outlet"]!=row["documentary_outlet"] or lane["status"]!=row["status"]:
+            raise ValueError("wrong documentary role")
+        if not lane["outlet"]:continue
+        if lane["anchors"]!=row["source"].get("anchors"):raise ValueError("wrong documentary anchors")
+        ep=lane["endpoint_id"]
+        refs=lane["receipt_ids"]
+        if set(refs)!=common|ids[ep]:raise ValueError("foreign documentary key")
+        for key,values in refs.items():
+            qualified=[x["id"] for x in card["records"] if x["key"]==key and
+                       states233(dict(card,records=[x]))[key]=="Y"]
+            if sorted(values)!=sorted(qualified):raise ValueError("wrong documentary receipt set")
+            if expected[key]!="Y":raise ValueError("unconfirmed documentary key")
+            if record["id"] in values:
+                if key!=record["key"]:raise ValueError("foreign documentary record")
+                links.append(ep)
+    return sorted(links)
+
 def following(card,frame,record,report):
     """Read the subsequent verifier frame. Never infer use from the prompt or a state change."""
     from p2_snapshot import embedded,EVENT,bound_event,bound_raw
@@ -54,6 +90,8 @@ def following(card,frame,record,report):
                             item["trace"]="event_link"
                     elif x["id"]==uid and bound_raw({uid:digest(record)},route,x):
                         item["trace"]="raw_present"
+        if route=="233" and len(rows)>1:
+            item["documentary_refs"]=documentary_links(rows,record,card)
         if item["trace"]=="unresolved":
             # An unavailable or nonunique ID never implies rejection or acceptance.
             if not rows:item["gap"]="no_matching_row"
