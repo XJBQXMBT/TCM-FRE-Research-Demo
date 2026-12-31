@@ -417,3 +417,7 @@ P2-098 Ubuntu运行52920859791读回22/22退出0。修前浮点时点可冒充�
 私有448会话逐步累积，679个同键帧中4帧首问相对初始卡探针改变。797组分为353共问、57双投影、387隔离。公开仅汇总及独立验证入口。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-101
+410个可共答组观察复用实测。878次路线参与，正负各878，冲突1756次记录投影一致，未记410组均无写入。仅适配器检查，非逐例Lean证明。公开同步分账说明。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
+公开复现 python -B -X utf8 engine/v1_start.py --check-current
