@@ -365,3 +365,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库 --check-index 与回放退出0。156个来源逐项核对，37有精确路线说明，119未注明，均不授权临床同义。034与34不混，键级已定位不冒充逐处审核。74/54与134行一致。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-088
+原37/119分组见两库回放。本次私库细查119中原生23、声明53、仅路线和条号9、仅同条32、未匹配2。公开只同步汇总，未重跑私有细查。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
