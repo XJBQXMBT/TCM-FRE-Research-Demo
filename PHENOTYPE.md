@@ -377,3 +377,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 32次同条记录按适配器核实16时序、10第76条、4第29条、2旧元数据。64个改路线或错行反例通过，未变更医学规则。公开只同步汇总。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-091
+两库合成测试退出0，重排保持，五类替换拒绝。限制为检测已固定清单变化，不认证医学含义或审批。
+私库复现 python -B -X utf8 xu_graph/p2_span_gate.py
+公开复现 python -B -X utf8 engine/p2_span_gate.py
