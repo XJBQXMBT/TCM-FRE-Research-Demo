@@ -305,3 +305,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。248个单词入口含82简答与166可用表单，976组组合探针覆盖364种集合，重排核对结构化问题与对应规则，意外异常不再算作相同停止。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
 公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay
+## P2-073
+两库退出0。首次探针遇冲突停止，保留保护并单列。808个冻结步骤中503表单、179简答编号变化其中167可用时点不同、125问序不同、1需澄清。128会话首差异分别为43记录、17顺序、1澄清，67局部对齐。全部初始卡与默认卡不同，不计端到端通过。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

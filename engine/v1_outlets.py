@@ -75,3 +75,5 @@ for sid,pos,answers in jobs:
         shown.append([entry["item"],sid,str(entry["route"]),entry["role"]])
 assert sorted(shown)==sorted(rows)
 print("guided display matches all",len(shown),"literary exits")
+from p2_step_diff import alignment
+alignment(jobs,snapshots,runs)
