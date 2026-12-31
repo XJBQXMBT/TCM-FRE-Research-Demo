@@ -357,3 +357,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 修前仅零宽字符可充程度，列表答复异常为TypeError。两库修后退出0，42个身份及限定反例、10个非字符串状态均明确拒收，保留有效部位和程度。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
 公开复现 python -B -X utf8 engine/v1_start.py --check-source
+## P2-086
+两库合成对照通过。精确匹配不授予同义复用，审核字段缺失或改变需重新核实身份和范围。未取得可新增的全局同义授权。
+私库复现 python -B -X utf8 xu_graph/p2_review_gate.py
+公开复现 python -B -X utf8 engine/p2_review_gate.py
