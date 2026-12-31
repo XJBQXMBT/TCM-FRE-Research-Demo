@@ -353,3 +353,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。修前仅零宽空格也进待审，修后拒收。首测NUL整段被原入口拦截，保留该限制。6种合法混排保持原跨度及摘要。DOT与DS远端头已核，固定UMO仍仅候选，不扩权。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
 公开复现 python -B -X utf8 engine/v1_start.py --check-source
+## P2-085
+修前仅零宽字符可充程度，列表答复异常为TypeError。两库修后退出0，42个身份及限定反例、10个非字符串状态均明确拒收，保留有效部位和程度。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-source
+公开复现 python -B -X utf8 engine/v1_start.py --check-source

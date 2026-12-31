@@ -115,9 +115,9 @@ class Observation:
     def __post_init__(self):
         if not isinstance(self.source,Source):raise ValueError("invalid source")
         for v in (self.case,self.course,self.assessment):
-            if not isinstance(v,str) or not v.strip():raise ValueError("missing identity")
+            if not visible_text(v):raise ValueError("missing identity")
         for v in (self.event,self.dose,self.site,self.degree):
-            if v is not None and (not isinstance(v,str) or not v.strip()):raise ValueError("invalid qualifier")
+            if v is not None and (not visible_text(v)):raise ValueError("invalid qualifier")
         if type(self.at)!=int or type(self.visible)!=int or not 0<=self.at<=self.visible:
             raise ValueError("invalid time")
 
@@ -149,3 +149,14 @@ def replay_current(card,frame,seen,obs,model,archived_response,display):
     if not isinstance(display,dict) or digest(display)!=digest(expected):
         raise ValueError("candidate differs from replay")
     return expected
+
+if __name__=="__main__":
+    obs=Observation(src,"case","course","now",1,2)
+    for field in ("case","course","assessment","event","dose","site","degree"):
+        for bad in (chr(0x200b),chr(0xfeff)," ",[],{},True):
+            reject(lambda:replace(obs,**{field:bad}))
+    assert replace(obs,site="项",degree="轻").degree=="轻"
+    for bad in ([],{},False,0,None):
+        reject(respond,None,None,None,dict(token="bad",answer=bad))
+        reject(candidate,ticket,dict(answer,token=ticket["token"],state=bad,version="v",source="s"),src.text)
+    print("42 invalid observation fields and 10 malformed states rejected")

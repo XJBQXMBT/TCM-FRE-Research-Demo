@@ -14,7 +14,7 @@ def question(ticket):
 def candidate(ticket,proposal,text):
     if not isinstance(proposal,dict) or set(proposal)!={"token","state","version","source","span"}:
         raise ValueError("invalid proposal")
-    if (proposal["token"]!=ticket["token"] or proposal["state"] not in WORDS
+    if (proposal["token"]!=ticket["token"] or type(proposal["state"])!=str or proposal["state"] not in WORDS
         or not all(isinstance(proposal[k],str) and proposal[k].strip() for k in ("version","source"))
         or not isinstance(proposal["span"],list) or len(proposal["span"])!=2
         or not all(type(i)==int for i in proposal["span"]) or not 0<=proposal["span"][0]<proposal["span"][1]<=len(text)):
@@ -24,6 +24,7 @@ def candidate(ticket,proposal,text):
 
 def respond(card,frame,seen,data):
     if not isinstance(data,dict) or set(data)!={"token","answer"}:raise ValueError("trusted answer required")
+    if type(data["answer"])!=str:raise ValueError("invalid answer type")
     sign=NORMAL.get(data["answer"])
     if not sign:raise ValueError("unsupported answer")
     return apply(card,frame,seen,dict(token=data["token"],state=sign))
