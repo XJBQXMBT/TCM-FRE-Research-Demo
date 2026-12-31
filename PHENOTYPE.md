@@ -281,3 +281,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库 --guided 久利 两条合成输入绑定同一事件，返回§338乌梅丸文献出口。首版只返回声明式回执，已改为额外核对并显示 literature，formal=false，不冒充正式证书。与模型模式隔离。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --guided 久利
 公开复现 python -B -X utf8 engine/v1_start.py --guided 久利
+## P2-067
+双库 --check-outlets 重放936帧，统一展示函数134行与冻结母项、会话、路线及角色完全相符，含两外治。是末帧展示验证，不是128次自动选问走通。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-outlets
+公开复现 python -B -X utf8 engine/v1_start.py --check-outlets

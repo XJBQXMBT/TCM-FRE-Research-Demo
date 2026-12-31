@@ -66,3 +66,12 @@ assert len(set((k,r,t,tag) for k,_,r,t,tag in entries))==113
 assert Path(__file__).with_name("P2_LEVELS.md").read_text(encoding="utf8")==render_levels(entries)
 from p2_frame_pin import check as check_frame_history
 check_frame_history(jobs,runs)
+
+from p2_guided import literature
+shown=[]
+for sid,pos,answers in jobs:
+    for entry in literature(snapshots[pos+len(answers)],runs[pos+len(answers)]):
+        assert entry["formal"] is False and entry["source"]
+        shown.append([entry["item"],sid,str(entry["route"]),entry["role"]])
+assert sorted(shown)==sorted(rows)
+print("guided display matches all",len(shown),"literary exits")
