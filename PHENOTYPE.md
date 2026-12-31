@@ -345,3 +345,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 公开5a81ec24a5fd87f6816a3203359462c047448e5c，Ubuntu 24.04，Lean4.24.0 Python3.12.3，运行52904854988日志22项逐条退出0。见P2_REPLAY.md。Windows与Linux停止分布及待补范围相符。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-083
+两库退出0。未记组有6会话9个额外限定，既往下法1、处置前语境2、发汗处置3。逐项确认未获共答，简答未记不写记录，保留限定与各路线出处。74/54停止分布不变。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer

@@ -25,6 +25,8 @@ def verify(jobs,cards,runs,reference):
         keys=[key(p) for p in request]
         used.update(keys)
         return [issued[k] for k in keys]
+    from p2_residual import review,check
+    collisions=Counter()
     pending=Counter()
     stops=Counter()
     unknown=Counter()
@@ -86,6 +88,7 @@ def verify(jobs,cards,runs,reference):
             from v1_scopes import signature
             from v1_live import agenda
             questions=out["pending"]
+            collisions.update(review(cards[end],runs[end],questions))
             assert questions and all(q["state"]=="U" and q["owners"] for q in questions)
             assert len({q["scope"] for q in questions})==len(questions)
             actual=Counter((q["key"],q["scope"],r["route"],digest(r["source"])) for q in questions for r in q["owners"])
@@ -103,6 +106,7 @@ def verify(jobs,cards,runs,reference):
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
+    check(collisions)
     print("pending by session",pending)
     assert used==set(issued) and used
     print("distinct Lean packets verified",len(used))
