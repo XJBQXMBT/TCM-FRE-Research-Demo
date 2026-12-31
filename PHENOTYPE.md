@@ -317,3 +317,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。128个合成初始卡的114组时钟可构造。人工问答3157评估，3184可用保留、3185拒收，模型不可指定时钟。尚非128全程验收。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-clock
 公开复现 python -B -X utf8 engine/v1_start.py --check-clock
+## P2-076
+两库退出0。离线按既有答案次序录入807步，503结构化、304人工切表，127会话文献定位与原终帧相符。73无待答，77条终点覆盖71母项，75具名行与2外治行。54仍有待问、56行未作终点。prior15.14第4步后澄清。非自由问答或临床验证。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
