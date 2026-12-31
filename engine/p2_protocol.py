@@ -68,6 +68,8 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
     def pending_questions():
         from v1_live import agenda,signature
         from p2_space import digest
+        from p2_index import catalogue,gaps,scope_note
+        index=catalogue(gaps())
         grouped={}
         for _,owners in agenda(frame):
             for row in owners:
@@ -78,7 +80,8 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                 group=grouped.setdefault((k,signature(row)),dict(key=k,question=q.get("text",k),
                     qualifiers=qualifiers,assessment_frame=card["frame"].copy(),
                     scope=digest([card["frame"],signature(row)]),state="U",owners=[]))
-                group["owners"].append(dict(route=row["route"],source=e.source_locator(row["source"])))
+                group["owners"].append(dict(route=row["route"],source=e.source_locator(row["source"]),
+                    review=scope_note(index,k,row["route"])))
         return list(grouped.values())
     def stop(reason,frame=None):
         if len(audit)<len(prefix):raise ValueError("unconsumed prefix")

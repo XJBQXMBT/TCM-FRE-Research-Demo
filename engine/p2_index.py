@@ -33,6 +33,13 @@ def catalogue(lines):
         row["route_roles"]=roles
     return out
 
+def scope_note(index,key,route):
+    """Aggregate key coverage is not review of any particular occurrence."""
+    row=index[key]
+    return dict(key_status=row["status"],scope_policy=row["policy"],
+                route_note=row["route_roles"].get(route),
+                clinical_alias_authorized=False)
+
 if __name__=="__main__":
     lines=gaps()
     book=catalogue(lines)
@@ -47,6 +54,14 @@ if __name__=="__main__":
         assert book["dry_retching"]["status"]=="baseline"
         assert book["dry_retching"]["route_roles"]=={"034":"§12 前评→§34，局部草稿"}
         assert book["self_sweat"]["status"]=="pending" and set(book["self_sweat"]["gap_routes"])=={"034","233"}
+        assert scope_note(book,"dry_retching","034")["key_status"]=="baseline"
+        assert scope_note(book,"dry_retching","034")["route_note"]=="§12 前评→§34，局部草稿"
+        assert scope_note(book,"self_sweat","233")["route_note"]=="位置待审"
+        assert scope_note(book,"self_sweat","034")["route_note"]!="位置待审"
+        assert scope_note(book,"self_sweat","34")["route_note"] is None
+        for k,row in book.items():
+            assert scope_note(book,k,"")["route_note"] is None
+            assert not scope_note(book,k,"")["clinical_alias_authorized"]
         assert all(not row["clinical_alias_authorized"] for row in book.values())
         for bad in (lines[1:],lines+[lines[0]],lines[:-1]+[lines[0]],[lines[0].replace("104","105")]+lines[1:]):
             try:catalogue(bad)

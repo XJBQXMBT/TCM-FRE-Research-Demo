@@ -27,6 +27,9 @@ def verify(jobs,cards,runs,reference):
         return [issued[k] for k in keys]
     from p2_residual import review,check
     collisions=Counter()
+    from p2_index import catalogue,gaps
+    index=catalogue(gaps())
+    labels=Counter()
     pending=Counter()
     stops=Counter()
     unknown=Counter()
@@ -95,6 +98,14 @@ def verify(jobs,cards,runs,reference):
             wanted=Counter((r["next"]["key"],digest([f,signature(r)]),r["route"],digest(e.source_locator(r["source"])))
                            for _,owners in agenda(runs[end]) for r in owners)
             assert actual==wanted
+            for question in questions:
+                row=index[question["key"]]
+                for owner in question["owners"]:
+                    note=owner["review"]
+                    assert note["clinical_alias_authorized"] is False
+                    assert note["key_status"]==row["status"] and note["scope_policy"]==row["policy"]
+                    assert note["route_note"]==row["route_roles"].get(owner["route"])
+                    labels["annotated" if note["route_note"] else "unspecified"]+=1
             for _,owners in agenda(runs[end]):
                 for r in owners:
                     group,=[q for q in questions if q["scope"]==digest([f,signature(r)])]
@@ -106,6 +117,8 @@ def verify(jobs,cards,runs,reference):
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
+    print("route notes",labels)
+    assert sum(labels.values())==156
     check(collisions)
     print("pending by session",pending)
     assert used==set(issued) and used

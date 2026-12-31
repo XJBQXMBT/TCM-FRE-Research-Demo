@@ -361,3 +361,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库合成对照通过。精确匹配不授予同义复用，审核字段缺失或改变需重新核实身份和范围。未取得可新增的全局同义授权。
 私库复现 python -B -X utf8 xu_graph/p2_review_gate.py
 公开复现 python -B -X utf8 engine/p2_review_gate.py
+## P2-087
+两库 --check-index 与回放退出0。156个来源逐项核对，37有精确路线说明，119未注明，均不授权临床同义。034与34不混，键级已定位不冒充逐处审核。74/54与134行一致。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
