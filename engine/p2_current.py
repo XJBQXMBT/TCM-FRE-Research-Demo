@@ -14,10 +14,10 @@ def pair(card,owners):
     if routes==("bulk-xu113-013-r27_3","xu113-011-r23_7-both-readings"):
         if k not in {"taiyang_context","actual_fever","actual_cold_aversion","more_heat_than_cold"}:return None
         if set(b)!=set("binding key text phase reason".split()) or b["phase"]!="CURRENT":return None
-        if set(b["binding"])!={"selected_day_group","explicit_complete_count","attacks_as_separate_event_ids"}:return None
+        if type(b["binding"]) is not dict or set(b["binding"])!={"selected_day_group","explicit_complete_count","attacks_as_separate_event_ids"}:return None
     elif routes==("bulk-xu113-103-song-313-scope-v1","XU113-105-historical-adapter-v1"):
         if k not in {"independent_shaoyin_context","throat_pain_now"}:return None
-        if set(b)!={"binding","key","text"} or set(b["binding"])!={"assessment","historical_event"}:return None
+        if set(b)!={"binding","key","text"} or type(b["binding"]) is not dict or set(b["binding"])!={"assessment","historical_event"}:return None
         if b["binding"]["assessment"]!=f["assessment"]:return None
     else:return None
     return r
@@ -50,6 +50,18 @@ def checked(card,owners):
     r=pair(card,owners)
     if not r:return None
     mods={name:m for name,_,m in e.temporal_registrations()}
+    # Shape alone cannot establish that this is the binding for the supplied card.
+    import json
+    other=next(o for o in owners if o is not r)
+    binding=other["next"]["binding"]
+    if other["route"]=="xu113-011-r23_7-both-readings":
+        expected=[mods["early023"].plan(card)[1]["binding"]]
+    else:
+        expected=mods["last"].prepare_public(card,"XU113-105")["bindings"]
+    def canonical(x):
+        return json.dumps(x,sort_keys=True,allow_nan=False)
+    if not expected or not any(canonical(binding)==canonical(x) for x in expected):
+        return None
     for sign in ("Y","N"):
         updated=reply(card,r,sign)
         obs=updated["records"][-1]

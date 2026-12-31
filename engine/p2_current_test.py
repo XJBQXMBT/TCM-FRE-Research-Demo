@@ -59,3 +59,17 @@ try:resume(prefix,lambda _:pending["archived"])
 except ValueError:pass
 else:raise AssertionError("stale proposal")
 print("second turn bound, 4 invalid replays rejected")
+
+# A different daily episode cannot be justified by structurally identical fields.
+from copy import deepcopy
+from p2_current import checked
+from v1_live import agenda
+card=start(["热多寒少"])
+frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
+owners=[o for _,group in agenda(frame) for o in group if o["next"]["key"]=="taiyang_context"]
+assert len(owners)==2 and checked(card,owners)
+for field in ("selected_day_group","explicit_complete_count","attacks_as_separate_event_ids"):
+    forged=deepcopy(owners)
+    next(o for o in forged if not o["route"].startswith("bulk-"))["next"]["binding"][field]="other"
+    assert checked(card,forged) is None
+print("three substituted day bindings rejected")
