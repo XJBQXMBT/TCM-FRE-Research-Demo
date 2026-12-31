@@ -381,3 +381,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库合成测试退出0，重排保持，五类替换拒绝。限制为检测已固定清单变化，不认证医学含义或审批。
 私库复现 python -B -X utf8 xu_graph/p2_span_gate.py
 公开复现 python -B -X utf8 engine/p2_span_gate.py
+## P2-092
+两库 --check-index 退出0，固定清单合成替换、候选审批漂移、478键分账同一命令执行。公开不含私有定位。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
+公开复现 python -B -X utf8 engine/v1_start.py --check-index

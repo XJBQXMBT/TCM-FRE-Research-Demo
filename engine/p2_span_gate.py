@@ -12,7 +12,7 @@ def checked(rows,expected):
         raise ValueError("pending key/route/position snapshot changed")
     return frozen
 
-if __name__=="__main__":
+def controls():
     if not __debug__:raise SystemExit("assertions required")
     a=["a","001",1,"test",0,1,"x"]
     b=["b","001",1,"test",2,3,"y"]
@@ -23,3 +23,6 @@ if __name__=="__main__":
         except ValueError:continue
         raise AssertionError("unchecked replacement")
     print("reorder preserved; five set and cross-key changes rejected")
+
+if __name__=="__main__":
+    controls()

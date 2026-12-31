@@ -48,6 +48,10 @@ if __name__=="__main__":
         if k not in book:raise SystemExit("未登记条件键")
         print(json.dumps(book[k],ensure_ascii=False))
     else:
+        from p2_review_gate import controls as review_controls
+        from p2_span_gate import controls as span_controls
+        review_controls()
+        span_controls()
         assert catalogue(lines[::-1])==book
         assert book["fever"]["status"]=="prior"
         assert book["self_sweat"]["route_roles"]=={"034":"§12 前评→§34，局部草稿","233":"位置待审"}
