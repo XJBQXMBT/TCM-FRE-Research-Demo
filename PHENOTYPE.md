@@ -385,3 +385,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库 --check-index 退出0，固定清单合成替换、候选审批漂移、478键分账同一命令执行。公开不含私有定位。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
 公开复现 python -B -X utf8 engine/v1_start.py --check-index
+## P2-093
+Ubuntu运行52915096041，公开3a4dda5a04d63fa0df911188a8f31c743e3daad0。日志22项逐条退出0，含两个新增合成对照，74结束54未记、134行一致。私库198替换对照不计为公开复现。未核得全局同义审批，未进入三期。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-index
+公开复现 python -B -X utf8 engine/v1_start.py --check-index
