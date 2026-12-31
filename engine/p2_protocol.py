@@ -64,6 +64,19 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
         from v1_live import agenda,signature
         return (key,tuple(sorted(signature(r) for _,owners in agenda(frame)
                                  for r in owners if r["next"]["key"]==key)))
+    def pending_questions():
+        from v1_live import agenda,signature
+        from p2_space import digest
+        grouped={}
+        for _,owners in agenda(frame):
+            for row in owners:
+                q=row["next"]
+                k=q["key"]
+                if scope(k) not in deferred:continue
+                group=grouped.setdefault((k,signature(row)),dict(key=k,question=q.get("text",k),
+                    scope=digest([card["frame"],signature(row)]),state="U",owners=[]))
+                group["owners"].append(dict(route=row["route"],source=e.source_locator(row["source"])))
+        return list(grouped.values())
     def stop(reason,frame=None):
         if len(audit)<len(prefix):raise ValueError("unconsumed prefix")
         receipts=positive_receipts(card,frame) if frame is not None and proposal_only is None else []
@@ -71,6 +84,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
         if form_io is not None and frame is not None:
             from p2_guided import literature
             result["literature"]=literature(card,frame)
+            if reason=="unrecorded":result["pending"]=pending_questions()
         return result
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)

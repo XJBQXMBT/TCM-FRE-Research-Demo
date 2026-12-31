@@ -329,3 +329,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。保留旧严格停止对照，prior15.14仅同次下法复核有效，未记、错下法、错复核停止且无回执。真实冲突仍停。74结束、54未记、134行定位，46份不同声明式包。P2-077逐次编译对照已退出0。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-079
+两库退出0。54未记会话内累计138键、147限定组、156来源，逐组核对待问范围和来源。公开CLI项背强未记保留第14和31条出处。未记仍不产生否定记录。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer

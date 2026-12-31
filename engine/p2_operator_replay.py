@@ -25,6 +25,7 @@ def verify(jobs,cards,runs,reference):
         keys=[key(p) for p in request]
         used.update(keys)
         return [issued[k] for k in keys]
+    pending=Counter()
     stops=Counter()
     unknown=Counter()
     count=0
@@ -81,7 +82,20 @@ def verify(jobs,cards,runs,reference):
             assert out["audit"][-1]["channel"]=="clarification"
         assert history[-1]==end and out["stop"] in ("complete","unrecorded"),(sid,out["stop"])
         assert sorted(out["literature"],key=digest)==sorted(reference[sid],key=digest)
+        if out["stop"]=="unrecorded":
+            from v1_scopes import signature
+            from v1_live import agenda
+            questions=out["pending"]
+            assert questions and all(q["state"]=="U" and q["owners"] for q in questions)
+            assert len({q["scope"] for q in questions})==len(questions)
+            actual=Counter((q["key"],q["scope"],r["route"],digest(r["source"])) for q in questions for r in q["owners"])
+            wanted=Counter((r["next"]["key"],digest([f,signature(r)]),r["route"],digest(e.source_locator(r["source"])))
+                           for _,owners in agenda(runs[end]) for r in owners)
+            assert actual==wanted
+            pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
+        else:assert "pending" not in out
         count+=len(out["literature"])
+    print("pending by session",pending)
     assert used==set(issued) and used
     print("distinct Lean packets verified",len(used))
     print("guided stops",stops,"unknown",unknown,"literary rows",count,flush=True)
