@@ -54,5 +54,19 @@ def following(card,frame,record,report):
                             item["trace"]="event_link"
                     elif x["id"]==uid and bound_raw({uid:digest(record)},route,x):
                         item["trace"]="raw_present"
+        if item["trace"]=="unresolved":
+            # An unavailable or nonunique ID never implies rejection or acceptance.
+            if not rows:item["gap"]="no_matching_row"
+            elif len(rows)>1:item["gap"]="ambiguous_row"
+            elif route=="233":
+                from p2_snapshot import states233
+                states=states233(card)
+                if states!=(rows[0].get("source_trace") or rows[0])["states"]:
+                    raise ValueError("state reconstruction mismatch")
+                item["gap"]="state_only"
+                item["reconstructed_state"]=states.get(record["key"])
+            elif route in ("r76_5","r76_7","r76_8"):
+                item["gap"]="not_in_derived_receipts"
+            else:item["gap"]="no_verified_reference"
         result.append(item)
     return result

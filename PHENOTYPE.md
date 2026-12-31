@@ -429,3 +429,7 @@ P2-099 Ubuntu运行52926293233的22项均通过。两库新回放退出0，808�
 双库退出0。1079个提问来源在后继帧分为218有符号槽、221归属引用、161事件链、368原记录可见、111尚未解析。原记录可见不代表已采用。74/54和134行保持。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-104
+双库退出0。111个未解析分为第76条65未见派生回执引用、第233条15仅状态与9同源多行、其余22暂无可核引用。多行不选首条，均不推断肯定或否定。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer

@@ -36,6 +36,7 @@ def verify(jobs,cards,runs,reference):
     from p2_offer import compare
     audited=Counter()
     linkage=Counter()
+    gaps_seen=Counter()
     count=0
     for sid,pos,end in jobs:
         first=cards[pos]
@@ -105,6 +106,16 @@ def verify(jobs,cards,runs,reference):
                 assert len(matches)==item["match_count"]
                 if len(matches)==1:assert matches[0]["state"]==item["state"]
                 linkage[item["trace"]]+=1
+                if item["trace"]=="unresolved":
+                    gaps_seen[item["gap"]]+=1
+                    if item["gap"]=="ambiguous_row":
+                        assert len(matches)>1 and "state" not in item and "next_key" not in item
+                    if item["gap"]=="state_only":
+                        assert item["route"]=="233" and item["reconstructed_state"] in ("Y","N","U","C")
+                    if item["gap"]=="not_in_derived_receipts":
+                        trace=matches[0]["source_trace"]
+                        assert all(record["id"] not in x["raw_ids"] for x in trace["derived_receipts"].values())
+                else:assert "gap" not in item
             audited["records"]+=1
             audited["offers"]+=sum(expected.values())
             audited["multiple"]+=sum(expected.values())>1
@@ -148,6 +159,8 @@ def verify(jobs,cards,runs,reference):
         else:assert "pending" not in out
         count+=len(out["literature"])
     print("later trace evidence",linkage)
+    print("unresolved evidence",gaps_seen)
+    assert gaps_seen==dict(ambiguous_row=9,state_only=15,not_in_derived_receipts=65,no_verified_reference=22)
     assert sum(linkage.values())==1079
     print("operator provenance",audited)
     assert audited["records"]==808 and audited["refused"]==2424
