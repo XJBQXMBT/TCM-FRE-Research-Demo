@@ -33,6 +33,8 @@ def verify(jobs,cards,runs,reference):
     pending=Counter()
     stops=Counter()
     unknown=Counter()
+    from p2_offer import compare
+    audited=Counter()
     count=0
     for sid,pos,end in jobs:
         first=cards[pos]
@@ -83,6 +85,24 @@ def verify(jobs,cards,runs,reference):
         stops[out["stop"]]+=1
         written=[r for step in out["audit"] for r in step["records"]]
         assert written==cards[history[-1]]["records"]
+        j=pos
+        for step in out["audit"]:
+            if not step["records"]:continue
+            record,=step["records"]
+            actual=step["offered"]
+            assert record==cards[j+1]["records"][-1]
+            compare(cards[j],runs[j],record,actual)
+            expected=Counter((r["route"],digest(e.source_locator(r["source"])))
+                for r in runs[j]["results"] if (r.get("next") or {}).get("key")==record["key"])
+            assert expected==Counter((x["route"],digest(x["source"])) for x in actual["questions"])
+            audited["records"]+=1
+            audited["offers"]+=sum(expected.values())
+            audited["multiple"]+=sum(expected.values())>1
+            for bad in (dict(actual,questions=[]),dict(actual,record_id=""),dict(actual,record_digest="")):
+                try:compare(cards[j],runs[j],record,bad)
+                except ValueError:audited["refused"]+=1
+                else:raise AssertionError("altered question offer")
+            j+=1
         if sid=="prior15.14":
             assert out["audit"][-1]["channel"]=="clarification"
         assert history[-1]==end and out["stop"] in ("complete","unrecorded"),(sid,out["stop"])
@@ -117,6 +137,8 @@ def verify(jobs,cards,runs,reference):
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
+    print("operator provenance",audited)
+    assert audited["records"]==808 and audited["refused"]==2424
     print("route notes",labels)
     assert sum(labels.values())==156
     check(collisions)

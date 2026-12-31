@@ -421,3 +421,7 @@ P2-098 Ubuntu运行52920859791读回22/22退出0。修前浮点时点可冒充�
 410个可共答组观察复用实测。878次路线参与，正负各878，冲突1756次记录投影一致，未记410组均无写入。仅适配器检查，非逐例Lean证明。公开同步分账说明。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-current
 公开复现 python -B -X utf8 engine/v1_start.py --check-current
+## P2-102
+P2-099 Ubuntu运行52926293233的22项均通过。两库新回放退出0，808次记录关联1079次提问，其中208次多来源。2424个删来源、改编号或改摘要反例拒绝。offered仅表示提出问题，不证明路线采用。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer

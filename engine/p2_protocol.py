@@ -59,6 +59,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
     book=registry()
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
+    from p2_offer import offered
     audit=[]
     deferred=set()
     def scope(key):
@@ -106,7 +107,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                 return stop("clarify")
             added=updated["records"][len(card["records"]):]
             if len(added)!=1:raise ValueError("clarification cardinality")
-            audit.append(dict(channel="clarification",records=added))
+            audit.append(dict(channel="clarification",records=added,offered=offered(card,frame,added)))
             card=updated
             continue
         if not any(r.get("next") for r in frame["results"]):
@@ -142,7 +143,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                         deferred.add(scope(unknown[0]))
                 added=updated["records"][len(card["records"]):]
                 if len(added)!=1:raise ValueError("form cardinality")
-                audit.append(dict(channel="form",records=added))
+                audit.append(dict(channel="form",records=added,offered=offered(card,frame,added)))
                 card=updated
                 continue
             return stop(str(err),frame)
