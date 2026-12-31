@@ -333,3 +333,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 两库退出0。54未记会话内累计138键、147限定组、156来源，逐组核对待问范围和来源。公开CLI项背强未记保留第14和31条出处。未记仍不产生否定记录。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
 公开复现 python -B -X utf8 engine/v1_start.py --check-transfer
+## P2-080
+两库退出0。147组逐项核对评估帧、阶段、评估、事件绑定及限定值字段的存在与内容。表单未记整体暂缓同键，不推导否定。操作说明见GUIDED.md。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-transfer
+公开复现 python -B -X utf8 engine/v1_start.py --check-transfer

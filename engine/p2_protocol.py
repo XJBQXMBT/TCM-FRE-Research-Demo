@@ -73,7 +73,9 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                 q=row["next"]
                 k=q["key"]
                 if scope(k) not in deferred:continue
+                qualifiers={field:q[field] for field in ("phase","assessment","binding","value","exact_value","permitted_values") if field in q}
                 group=grouped.setdefault((k,signature(row)),dict(key=k,question=q.get("text",k),
+                    qualifiers=qualifiers,assessment_frame=card["frame"].copy(),
                     scope=digest([card["frame"],signature(row)]),state="U",owners=[]))
                 group["owners"].append(dict(route=row["route"],source=e.source_locator(row["source"])))
         return list(grouped.values())

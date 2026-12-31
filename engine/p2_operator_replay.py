@@ -92,6 +92,14 @@ def verify(jobs,cards,runs,reference):
             wanted=Counter((r["next"]["key"],digest([f,signature(r)]),r["route"],digest(e.source_locator(r["source"])))
                            for _,owners in agenda(runs[end]) for r in owners)
             assert actual==wanted
+            for _,owners in agenda(runs[end]):
+                for r in owners:
+                    group,=[q for q in questions if q["scope"]==digest([f,signature(r)])]
+                    assert group["assessment_frame"]==f
+                    assert "witness" not in group["qualifiers"]
+                    for field in ("phase","assessment","binding","value","exact_value","permitted_values"):
+                        assert (field in r["next"])==(field in group["qualifiers"])
+                        assert digest(group["qualifiers"].get(field))==digest(r["next"].get(field))
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
