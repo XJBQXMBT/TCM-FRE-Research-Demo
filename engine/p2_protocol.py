@@ -59,7 +59,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
     book=registry()
     seen=set()
     prior,t=e.old15(),e.temporal_registrations()
-    from p2_offer import offered
+    from p2_offer import offered,following
     audit=[]
     deferred=set()
     def scope(key):
@@ -95,6 +95,9 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
         return result
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)
+        if audit and "offered" in audit[-1] and "following" not in audit[-1]:
+            step=audit[-1]
+            step["following"]=following(card,frame,step["records"][0],step["offered"])
         if any(r["state"] in ("C","X") for r in frame["results"]):
             from v1_live import clarification
             if form_io is None or not clarification(frame):return stop("clarify")

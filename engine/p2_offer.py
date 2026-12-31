@@ -21,3 +21,38 @@ def offered(card,frame,records):
 def compare(card,frame,record,report):
     if digest(offered(card,frame,[record]))!=digest(report):
         raise ValueError("operator question provenance mismatch")
+
+def following(card,frame,record,report):
+    """Read the subsequent verifier frame. Never infer use from the prompt or a state change."""
+    from p2_snapshot import embedded,EVENT,bound_event,bound_raw
+    from p2_scoped_refs import references
+    if report["record_digest"]!=digest(record) or report["record_id"]!=record["id"]:
+        raise ValueError("wrong offered observation")
+    if digest(card["frame"])!=digest(report["assessment_frame"]):raise ValueError("wrong assessment")
+    match=[x for x in card["records"] if x["id"]==record["id"]]
+    if len(match)!=1 or digest(match[0])!=digest(record):raise ValueError("unbound observation")
+    result=[]
+    for question in report["questions"]:
+        route=question["route"]
+        rows=[r for r in frame["results"] if r["route"]==route and
+              digest(e.source_locator(r["source"]))==digest(question["source"])]
+        item=dict(route=route,scope=question["scope"],match_count=len(rows),trace="unresolved")
+        if len(rows)==1:
+            row=rows[0]
+            item.update(state=row["state"],next_key=(row.get("next") or {}).get("key"))
+            uid=record["id"]
+            if route.startswith("bulk-"):
+                field={"Y":"positiveIds","N":"negativeIds"}[record["state"]]
+                if any(s["key"]==record["key"] and uid in s[field] for s in row["slots"]):
+                    item["trace"]="signed_slot"
+            elif uid in references(row):
+                item["trace"]="owner_reference"
+            else:
+                for x in embedded(row.get("source_trace")):
+                    if set(x)==EVENT:
+                        if route in ("r29_2","r29_4") and x["uid"]==uid and bound_event(x,card,e.old15().external_modules()["029"]):
+                            item["trace"]="event_link"
+                    elif x["id"]==uid and bound_raw({uid:digest(record)},route,x):
+                        item["trace"]="raw_present"
+        result.append(item)
+    return result

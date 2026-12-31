@@ -35,6 +35,7 @@ def verify(jobs,cards,runs,reference):
     unknown=Counter()
     from p2_offer import compare
     audited=Counter()
+    linkage=Counter()
     count=0
     for sid,pos,end in jobs:
         first=cards[pos]
@@ -95,6 +96,15 @@ def verify(jobs,cards,runs,reference):
             expected=Counter((r["route"],digest(e.source_locator(r["source"])))
                 for r in runs[j]["results"] if (r.get("next") or {}).get("key")==record["key"])
             assert expected==Counter((x["route"],digest(x["source"])) for x in actual["questions"])
+            follow=step["following"]
+            assert len(follow)==sum(expected.values())
+            for ref,item in zip(actual["questions"],follow,strict=True):
+                assert item["scope"]==ref["scope"] and item["route"]==ref["route"]
+                matches=[r for r in runs[j+1]["results"] if r["route"]==item["route"]
+                         and e.source_locator(r["source"])==ref["source"]]
+                assert len(matches)==item["match_count"]
+                if len(matches)==1:assert matches[0]["state"]==item["state"]
+                linkage[item["trace"]]+=1
             audited["records"]+=1
             audited["offers"]+=sum(expected.values())
             audited["multiple"]+=sum(expected.values())>1
@@ -137,6 +147,8 @@ def verify(jobs,cards,runs,reference):
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
+    print("later trace evidence",linkage)
+    assert sum(linkage.values())==1079
     print("operator provenance",audited)
     assert audited["records"]==808 and audited["refused"]==2424
     print("route notes",labels)
