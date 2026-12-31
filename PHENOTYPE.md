@@ -277,3 +277,7 @@ P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不�
 双库248词首帧实际可直接四态问答82，需结构化166，166均有可生成模板的选项。仅证明首问存在，未证明自由输入终点。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
 公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay
+## P2-066
+两库 --guided 久利 两条合成输入绑定同一事件，返回§338乌梅丸文献出口。首版只返回声明式回执，已改为额外核对并显示 literature，formal=false，不冒充正式证书。与模型模式隔离。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --guided 久利
+公开复现 python -B -X utf8 engine/v1_start.py --guided 久利

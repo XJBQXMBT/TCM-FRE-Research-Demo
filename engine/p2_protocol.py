@@ -27,7 +27,7 @@ def respond(card,frame,seen,data):
     if not sign:raise ValueError("unsupported answer")
     return apply(card,frame,seen,dict(token=data["token"],state=sign))
 
-def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
+def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None):
     """Replay operator answers only. Tokens bind context, never authenticate a user."""
     if type(trusted_prefix)!=tuple or (trusted_prefix and proposal_only is None):
         raise ValueError("prefix requires proposal mode")
@@ -37,7 +37,7 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
             type(item["token"])!=str or type(item["answer"])!=str or item["answer"] not in NORMAL):
             raise ValueError("invalid prefix answer")
         prefix.append(item.copy())
-    if proposal_only is not None and ask is not None:
+    if proposal_only is not None and (ask is not None or form_io is not None):
         raise ValueError("proposal and answer channels must be separate")
     from p2_cues import vocabulary,inspect_cue
     if not isinstance(seeds,(list,tuple)) or not 1<=len(seeds)<=3:raise ValueError("seed count")
@@ -54,7 +54,11 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
     def stop(reason,frame=None):
         if len(audit)<len(prefix):raise ValueError("unconsumed prefix")
         receipts=positive_receipts(card,frame) if frame is not None and proposal_only is None else []
-        return dict(stop=reason,audit=audit,receipts=receipts)
+        result=dict(stop=reason,audit=audit,receipts=receipts)
+        if form_io is not None and frame is not None:
+            from p2_guided import literature
+            result["literature"]=literature(card,frame)
+        return result
     while True:
         frame,=e.batch([card],rs,cat,shutil.which("lean"),True,True,prior,t)
         if any(r["state"] in ("C","X") for r in frame["results"]):
@@ -63,6 +67,21 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=()):
             return stop("complete",frame)
         try:ticket,_=prompt(card,frame,seen)
         except ValueError as err:
+            from p2_space import NeedsStructure
+            if form_io is not None and isinstance(err,NeedsStructure):
+                from v1_form import enter,options
+                if len(card["records"])>=120:return stop("limit")
+                if not options(frame):return stop("needs_review")
+                try:updated=enter(card,frame,*form_io)
+                except EOFError:return stop("quit")
+                except ValueError as exc:
+                    form_io[1](str(exc))
+                    return stop("unrecorded" if str(exc).startswith("未记") else "not_submitted")
+                added=updated["records"][len(card["records"]):]
+                if len(added)!=1:raise ValueError("form cardinality")
+                audit.append(dict(channel="form",records=added))
+                card=updated
+                continue
             return stop(str(err),frame)
         if ticket["key"] not in book:raise ValueError("unregistered question")
         if len(card["records"])>=120:return stop("limit")
