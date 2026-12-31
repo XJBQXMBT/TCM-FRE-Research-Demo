@@ -269,3 +269,7 @@ P2-059 CI 52858044250 成功。私库 p2_archive_frames.py 生成独立档案摘
 修正P2-062检查顺序：此前实际会话比查询更早拒绝空白；现两库带首尾空白的项背强到达真实首问，未知与混合输入显式停下。公开 CI 新增 --check-cues 与 --check-cue-replay，远端结果待核。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
 公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay
+## P2-064
+P2-063 CI 52865236517 成功。双库248单词加976组组合实跑，364种不同词集。各路线问题及状态与单词并集一致，顺序与重复未改变首问或停止结果。非全组合穷举，未授权词面等价。
+私库复现 python -B -X utf8 xu_graph/v1_start.py --check-cue-replay
+公开复现 python -B -X utf8 engine/v1_start.py --check-cue-replay

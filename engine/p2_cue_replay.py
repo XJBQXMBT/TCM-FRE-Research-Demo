@@ -2,7 +2,12 @@ from p2_cues import vocabulary,start,e,cat,rs,Counter
 import shutil
 book=vocabulary()
 cards=[start([w]) for w in sorted(book)]
-runs=e.batch(cards,rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
+from p2_cue_merge import design,audit
+combos=design(book)
+print("combined probes",len(combos),flush=True)
+batch=e.batch(cards+[start(list(x)) for x in combos],rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
+runs=batch[:len(cards)]
+audit(book,dict(zip(sorted(book),runs,strict=True)),combos,batch[len(cards):])
 print(Counter(len(f["results"]) for f in runs))
 print(Counter(r["state"] for f in runs for r in f["results"]))
 by={}
