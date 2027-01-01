@@ -101,3 +101,24 @@ for c,f in zip(cards,runs):
    else:raise AssertionError((key,field))
 assert len(checked)==9
 print('pending selector and role challenges refused',sum(checked.values()))
+
+from p2_offer import pending233
+singles=Counter()
+for c,f in zip(cards,runs):
+ rows=[r for r in f['results'] if r['route']=='233']
+ if len(rows)!=1:continue
+ row,=rows
+ assert pending233(row,c)[row['next']['key']]=='U'
+ for case in ('premature','selector','answered','changed','negative','conflict'):
+  wrong=deepcopy(row)
+  trace=wrong['source_trace']
+  if case=='premature':wrong['documentary_outlet']='foreign'
+  if case=='selector':trace['next']=wrong['next']=dict(row['next'],key='pig_heading')
+  if case=='answered':trace['next']=wrong['next']=dict(row['next'],key='yangming')
+  if case=='changed':wrong['next']=dict(row['next'],text='foreign')
+  if case in ('negative','conflict'):trace['states'][row['next']['key']]='N' if case=='negative' else 'C'
+  try:pending233(wrong,c)
+  except ValueError:singles[case]+=1
+  else:raise AssertionError(case)
+assert len(singles)==6 and set(singles.values())=={15}
+print('common pending 233 controls',singles)

@@ -22,13 +22,34 @@ def compare(card,frame,record,report):
     if digest(offered(card,frame,[record]))!=digest(report):
         raise ValueError("operator question provenance mismatch")
 
+COMMON233=frozenset(("yangming","self_sweat","urine","judgment","hard","urge"))
+
+def pending233(row,card):
+    """Common questions precede documentary selection. No per-record receipt here."""
+    from p2_snapshot import states233
+    trace=row["source_trace"]
+    states=states233(card)
+    if states!=trace["states"]:raise ValueError("state reconstruction mismatch")
+    if trace["section"]!="233" or trace["outlets"]!=[] or trace["formal"] is not False:
+        raise ValueError("unexpected documentary selection")
+    if any(x is not None for x in (trace["formula_candidate"],trace["candidate"],
+                                  row["candidate"],row["documentary_outlet"])):
+        raise ValueError("premature documentary claim")
+    question=row["next"]
+    if row["status"]!="ask" or trace["status"]!="ask" or trace["next"]!=question or not question:
+        raise ValueError("wrong pending question")
+    key=question["key"]
+    if key not in COMMON233 or states[key]!="U" or row["state"]!="U":
+        raise ValueError("not an unanswered common observation")
+    return states
+
 def documentary_links(rows,record,card):
     """Return explicit positive documentary receipt links only, never choose an outlet."""
     from p2_snapshot import states233,SELECTORS233
     expected=states233(card)
     ids={"song233_honey_external":{"honey_text"},
          "song233_pig_material_appendix":{"pig_material","pig_heading"}}
-    common={"yangming","self_sweat","urine","judgment","hard","urge"}
+    common=COMMON233
     links=[]
     seen=set()
     for row in rows:
@@ -109,6 +130,8 @@ def following(card,frame,record,report):
             elif route=="233":
                 from p2_snapshot import states233
                 states=states233(card)
+                if rows[0].get("status")=="ask" and not rows[0]["source_trace"]["outlets"]:
+                    states=pending233(rows[0],card)
                 if states!=(rows[0].get("source_trace") or rows[0])["states"]:
                     raise ValueError("state reconstruction mismatch")
                 item["gap"]="state_only"
