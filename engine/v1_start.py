@@ -5,7 +5,7 @@ from pathlib import Path
 def main(words):
     if not __debug__ or sys.version_info<(3,10):
         raise SystemExit("需要 Python 3.10+ 且不启用 -O")
-    seeds=words[3:] if words[:1]==["--frame"] else words[1:] if words[:1] in (["--phenotype"],["--guided"]) else words
+    seeds=words[3:] if words[:1]==["--frame"] else words[1:] if words[:1] in (["--phenotype"],["--guided"],["--question-map"]) else words
     if words[:2]==["--guided","--frame"]:seeds=words[4:]
     if not 1<=len(seeds)<=3:raise SystemExit("请提供1至3个无方名检索词")
     base=Path(__file__).resolve().parent
@@ -25,6 +25,8 @@ def main(words):
         if hashlib.sha256(raw).hexdigest()!="3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f":
             raise SystemExit("冻结包校验失败")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
+        if words[:1]==["--question-map"]:
+            return run("p3_map.py",*words[1:])
         if words==["--check-transfer"]:
             return run("p2_transfer.py")
         if words==["--check-clock"]:
