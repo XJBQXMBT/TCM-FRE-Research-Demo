@@ -24,9 +24,13 @@ def guard_text(text):
     if not e.token(text):raise ValueError("single short synthetic fragment required")
     compact="".join(c for c in unicodedata.normalize("NFKC",text)
                     if not c.isspace() and unicodedata.category(c)!="Cf")
-    if (not e.safe_seed(compact,cat) or
-        re.search(r"XU113|bulk-|r[0-9]+[_-]|(?:答案|金标|金標|正确选项|正確選項|gold|target|route|formula)[:=]",compact,re.I)):
-        raise ValueError("withheld: possible answer or route identifier")
+    # Filter a second view only. Never send this view to the model or use it for offsets.
+    plain="".join(c for c in unicodedata.normalize("NFKD",compact)
+                  if not unicodedata.category(c).startswith("M"))
+    for checked in {compact,unicodedata.normalize("NFKC",plain)}:
+        if (not e.safe_seed(checked,cat) or
+        re.search(r"XU113|bulk-|r[0-9]+[_-]|(?:答案|金标|金標|正确选项|正確選項|gold|target|route|formula)[:=]",checked,re.I)):
+            raise ValueError("withheld: possible answer or route identifier")
 
 def request(ticket,src,model):
     guard_text(src.text)
@@ -96,6 +100,17 @@ if __name__=="__main__":
         reject(request,dict(ticket,question="核对"+" ".join(name)),src,model)
     for text in ("记录 XU113-001","查询 r14_1","金标：A","答案=B","记录桂枝\u200b汤"):
         reject(request,ticket,replace(src,text=text),model)
+    for mark in (chr(0xfe0f),chr(0x301),chr(0xe0100)):
+        for term in cat.values():
+            masked=mark.join(term["name"])
+            reject(request,ticket,replace(src,text=masked),model)
+            reject(request,dict(ticket,question=masked),src,model)
+        reject(request,ticket,replace(src,text="rou"+mark+"te=A"),model)
+        marked=replace(src,text="未"+mark+"记")
+        req2=request(ticket,marked,model)
+        assert req2["text"]==marked.text
+        assert review(ticket,marked,model,dict(answer,token=req2["token"],span=[2,3]))["raw"]=="记"
+    print("678 marked names and 3 route markers blocked, 3 original spans preserved")
     print("113 names blocked in source and question, 5 control leaks blocked")
 
 @dataclass(frozen=True)
