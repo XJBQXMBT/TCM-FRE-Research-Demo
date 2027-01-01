@@ -33,6 +33,9 @@ with tempfile.TemporaryDirectory() as tmp:
     for mod in mods:
         run("-DwarningAsError=true","-o",str(Path(tmp)/(mod+".olean")),mod+".lean")
     print(run("-DwarningAsError=true","P2Polarity.lean"))
+    proof=run("-DwarningAsError=true","P3Known.lean")
+    assert "sorryAx" not in proof and all("P3Known."+name in proof for name in ("known_iff","missing","guarded"))
+    print(proof)
     text="".join("import "+m+"\n" for m in mods)
     text+="".join(f"#check {n}\n#print axioms {n}\n" for _,n,_ in obligations if n)
     text+="#check V1Live.finiteProgress\n#print axioms V1Live.finiteProgress\n"
