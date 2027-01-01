@@ -37,6 +37,7 @@ def verify(jobs,cards,runs,reference):
     audited=Counter()
     linkage=Counter()
     refs233=Counter()
+    local76=Counter()
     gaps_seen=Counter()
     count=0
     for sid,pos,end in jobs:
@@ -124,6 +125,21 @@ def verify(jobs,cards,runs,reference):
                         assert item["route"]=="233" and item["reconstructed_state"] in ("Y","N","U","C")
                     if item["gap"]=="not_in_derived_receipts":
                         trace=matches[0]["source_trace"]
+                        evidence=item["local_condition"]
+                        if evidence is None:
+                            local_key={"observed_short_qi":"short_qi","actual_vomiting":"vomiting"}[record["key"]]
+                            condition=trace["conditions"][local_key]
+                            f76=cards[j+1]["frame"]
+                            assert record["assessment"]!=f76["assessment"] and record["at"]==f76["at"]
+                            assert condition["state"]=="U" and condition["refIds"]=={"Y":[],"N":[]}
+                            local76[local_key]+=1
+                        else:
+                            condition=trace["conditions"][evidence["condition"]]
+                            local76[evidence["kind"]]+=1
+                            assert evidence["kind"]=="event_without_relation"
+                            assert evidence["state"]==condition["state"]=="U"
+                            assert condition["events"][record["id"]]=={"Y":[],"N":[]}
+                            assert not any(record["id"] in group for groups in condition["refIds"].values() for group in groups)
                         assert all(record["id"] not in x["raw_ids"] for x in trace["derived_receipts"].values())
                 else:assert "gap" not in item
             audited["records"]+=1
@@ -168,6 +184,8 @@ def verify(jobs,cards,runs,reference):
             pending.update(keys=len({q["key"] for q in questions}),scopes=len(questions),owners=sum(actual.values()))
         else:assert "pending" not in out
         count+=len(out["literature"])
+    print("76 local evidence on offered questions",local76)
+    assert local76==dict(event_without_relation=63,short_qi=1,vomiting=1)
     print("later trace evidence",linkage)
     print("233 explicit documentary links per ambiguous question",refs233)
     print("unresolved evidence",gaps_seen)
