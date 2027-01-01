@@ -58,3 +58,27 @@ for idx,aux in [(424,("same_dose_feet_warm","same_dose_hands_still_cold")),
             assert card==saved
 assert refused==6
 print("two offered records replayed; six unoffered auxiliary replacements refused")
+
+# P3Known.guarded applies only to this frozen shape. Conflict belongs to the outer guard.
+from copy import deepcopy
+rule,=[r for r in rs if r["id"]=="xu042-song215-r215_3"]
+keys=["yangming_present_context","observed_delirious_speech","observed_tidal_fever","explicit_capacity_to_eat"]
+a,b,c,d=["atom:"+k for k in keys]
+assert rule["guard"]==[a,b,"and",c,"and",d,d,"not","or","and"]
+example=dict(sessions)["wave1.37"]
+answers=[r for r in example["answers"] if r]
+assert [r["key"] for r in answers]==keys and all(r["state"]=="Y" for r in answers[:3])
+cases=[]
+expected215=[]
+for omitted in (None,0,1,2):
+    for sign in ("Y","N","U","C"):
+        prefix=[a for i,a in enumerate(answers[:3]) if i!=omitted]
+        extra=[dict(answers[-1],id="probe-"+s,state=s)
+               for s in {"U":"","C":"YN","N":"N","Y":"Y"}[sign]]
+        cases.append(dict(example["initial"],records=prefix+extra))
+        expected215.append("C" if sign=="C" else "U" if sign=="U" or omitted is not None else "Y")
+frames=e.batch(deepcopy(cases),rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
+for f,want in zip(frames,expected215,strict=True):
+    r,=[r for r in f["results"] if r["route"]=="bulk-"+rule["id"]]
+    assert r["state"]==want and bool(r.get("candidate"))==(want=="Y")
+print("215 known gate Y/N/U/C, full then each context omitted","".join(expected215))

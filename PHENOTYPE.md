@@ -553,3 +553,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 双库 --proofs 严格编译退出0。P3Known.known_iff、missing 无公理依赖，guarded 仅 propext。三值内核中 A 或非A 仅明确正负时成立，未记仍U，与外层条件合取仍需外层为Y。冲突由外部守卫处理，未证明医学含义或所有Python路径。原12项通过。
 公开复现 python -B -X utf8 engine/v1_start.py --proofs
 下一步 针对冻结第215条实跑四态和三个必要前提删除，核对Lean已证表达式与执行规则一致。
+## P3-011
+双库退出0。核对215冻结后缀式含同一原子与其否定的析取。能食按有无未记冲突排序，前提全时YYUC，分别删阳明语境、谵语、潮热均UUUC。16个状态及候选字段符合预期；仅模型内解释，不改旧规则。
+公开复现 python -B -X utf8 engine/v1_start.py --check-aux
+下一步 给预览增加可复核的鉴别分类，区分反向关闭、同向筛选、单路补证、仅需明确与待澄清。
