@@ -2,7 +2,7 @@
 
 研究者按固定版本回放合成问答，核对问题、记录、证据范围及文献出口。自由病历归一、临床同义裁定、疗效和盲测均在本次结论之外。
 
-**复现版本**　[公开 P2-120](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/commit/5e8f7d9d1365ed1d066063c619fb36b58136ec6e) 已在 Windows 本地通过下表对应的增量验证。完整独立运行查 [Ubuntu 任务](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/53079897196)，核查时仍在运行。较早的 [P2-117 运行](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/53075778263/job/164353702264) 已逐项读回 22 条退出 0，不代替新提交。
+**复现版本**　[公开 P2-120](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/commit/5e8f7d9d1365ed1d066063c619fb36b58136ec6e) 已在 Windows 本地通过下表对应的增量验证。完整独立运行查 [Ubuntu 任务](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/53079897196)，[作业日志](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/53079897196/job/164366891477) 已读回 22 项退出 0。较早的 [P2-117 运行](https://github.com/XJBQXMBT/TCM-FRE-Research-Demo/actions/runs/53075778263/job/164353702264) 已逐项读回 22 条退出 0，不代替新提交。
 
 **运行**　公开仓库根目录执行 `python -B -X utf8 engine/v1_start.py` 并每次追加下表一个参数。私库使用 xu_graph 目录。Python 3.10+、Lean 4.24.0。只传合成记录。[问答步骤](GUIDED.md) 与 [复用范围](P2_SCOPE.md) 可独立阅读。
 
@@ -28,3 +28,7 @@
 ## P2-122 策略对照前的口径修正
 
 304 步为可提出一个简答问题的帧。脚本依然按表单录入原始合成记录。逐条比较当帧首问和下一份表单，125 次问键不同，167 次同键但可用时点不同，12 次除编号外字段一致。即使这 12 次也不可丢弃编号，后续记录可能回指它。3952 次答词测试只验证受控构造。禁止以简答记录替换原始表单计算策略收益，也不能根据这三组数字宣称减少了问数。另有 503 次结构化输入和 1 次澄清，共 808 次。
+
+## 工程交付边界
+
+二期按上述固定提交完成受控输入、范围隔离和原路径回归的工程核查。该结论不授予未审临床别名，不代表外部医学审批。P2-122 与 P2-123 的回答分账和快照另记，不能用 P2-120 的 CI 代签。第三阶段只在隔离试验中比较追问策略，默认入口与证据要求保持不变。
