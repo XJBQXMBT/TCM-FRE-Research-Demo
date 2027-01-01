@@ -533,3 +533,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 初测测试脚本缺json导入，已补。两库 --check-map 退出0。--guided 简答处 /map 可预览。两条已有观察不变，上一问未记不会再次提出，无额外事实或回执。
 公开复现 python -B -X utf8 engine/v1_start.py --check-map
 下一步 核对P3公开CI，在不暴露参考答案下显示每一问分支的中文去向与需补信息。
+## P3-006
+两库退出0。/map 从模拟后路线读取待核问题。汗出有关闭31，无关闭14，余下路线均待核恶风；冲突先澄清，未记不代否。核实旧卡不变。
+公开复现 python -B -X utf8 engine/v1_start.py --check-map
+下一步 把 --check-map 纳入公开独立验收，对全部可换问前缀核对影响路线与未知保护。

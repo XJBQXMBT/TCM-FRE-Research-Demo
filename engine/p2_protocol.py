@@ -123,11 +123,12 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                 if len(card["records"])>=120:return stop("limit")
                 data=ask(question(ticket))
                 if data is MAP_REQUEST:
-                    from p3_map import explore
+                    from p3_map import explore,explain
                     if len(card["records"])>=119:
                         form_io[1]("剩余空间不足以安全预览冲突。")
                         continue
                     preview=explore(card,frame,seen)
+                    form_io[1](explain(preview))
                     form_io[1]("仅合成预览，未写入。Y 有、N 无、U 未记、C 冲突。",
                                json.dumps(preview,ensure_ascii=False))
                     continue

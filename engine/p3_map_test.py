@@ -49,3 +49,10 @@ assert again==preview and sum(len(a["records"]) for a in result["audit"])==2
 result,remaining=guided_preview(["心下痞满","项背强"],["未记"])
 assert remaining["questions"]==[second] and not result["audit"][0]["records"]
 print("guided map preserves prior observations and deferrals")
+
+from p3_map import explain
+assert set(preview["questions"][0]["outcomes"]["Y"]["pending"])=={a}
+assert set(preview["questions"][0]["outcomes"]["N"]["pending"])=={b}
+lines=explain(preview)
+assert lines.count("待核 ")==2 and lines.count("该路关闭")==2 and "先澄清" in lines
+print(lines)
