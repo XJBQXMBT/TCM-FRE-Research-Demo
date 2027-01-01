@@ -30,21 +30,34 @@ def check(jobs,cards,runs):
     assert len(plans)==28
     stats=Counter()
     changed_sessions=set()
+    simultaneous=Counter()
     for sid,pos,end in jobs:
         for i in range(pos,end+1):
             if i not in plans:continue
             changed_sessions.add(sid)
             remaining=cards[end]["records"][i-pos:]
             pair=[]
+            from v1_live import agenda
+            pending={r["next"]["key"] for _,group in agenda(runs[i]) for r in group}
+            first,other=plans[i]
+            assert first["key"]!=other["key"] and {first["key"],other["key"]}<=pending
+            accepted=[]
             for t in plans[i]:
                 reason,updated=lookup(cards[i],runs[i],t,remaining)
                 pair.append(reason)
                 if updated:
                     a=updated["records"][-1]
+                    accepted.append((t["key"],a["id"]))
                     for change in (dict(course="foreign"),dict(assessment="foreign"),
                                    dict(visible=cards[i]["frame"]["cutoff"]+1)):
                         assert not lookup(cards[i],runs[i],t,[dict(a,**change)])[1]
                     assert lookup(cards[i],runs[i],t,[a,a])[0]=="multiple"
             stats[tuple(pair)]+=1
+            if len(accepted)==2:
+                assert accepted[0][1]!=accepted[1][1]
+                simultaneous[sid]+=1
+                print("paired input IDs",sid,i-pos,accepted)
+    print("both recorded and admitted from identical state",simultaneous,
+          "default token alternatives still require deferral")
     print("changed first, sessions",len(changed_sessions),"fixed vs shared availability",stats)
     assert sum(stats.values())==28

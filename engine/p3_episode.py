@@ -156,10 +156,27 @@ def experiment(jobs,cards,runs):
                 packet,trace=e.declared(rule,card)
                 work.append((sid,label,rule,packet,trace,row))
     receipts={label:Counter() for label in ("fixed","shared")}
+    consumed=Counter()
     assert work
     for (sid,label,rule,packet,trace,row),cert in zip(work,issue([w[3] for w in work]),strict=True):
         fresh=verify(rule,packet,trace,row,cert)
+        records=finals[sid,label][-1]["records"]
+        by_id={r["id"]:r for r in records}
+        assert len(by_id)==len(records)
+        used=[]
+        for slot in fresh["slots"]:
+            for field,sign in (("positiveIds","Y"),("negativeIds","N")):
+                for rid in slot[field]:
+                    r=by_id[rid]
+                    assert (r["key"],r["state"])==(slot["key"],sign)
+                    used.append(rid)
+        assert used and Counter(used)==Counter(r["id"] for r in fresh["source_trace"])
+        assert all(by_id[r["id"]]==r for r in fresh["source_trace"])
+        consumed[label]+=len(used)
+        if label=="fixed":
+            print("slot IDs",sid,row["route"],used)
         receipts[label][sid,row["route"],digest([fresh,cert])]+=1
     print("declared receipt counts",[(k,sum(v.values())) for k,v in receipts.items()],flush=True)
     assert receipts["fixed"]==receipts["shared"]
+    print("consumed slot links",consumed)
     print("identical verified declared receipts",digest(sorted(receipts["fixed"].items())))
