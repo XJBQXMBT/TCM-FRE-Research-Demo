@@ -2,8 +2,22 @@
 from collections import Counter
 from v1_live import declared_positives,e
 from v1_receipt import rules,verify
+from copy import deepcopy
+
+def check_separation(out):
+    pending={o["route"] for q in out.get("pending",[]) for o in q["owners"]}
+    if bool(pending)!=(out["stop"]=="unrecorded"):
+        raise ValueError("stop disagrees with outstanding questions")
+    for receipt in out["receipts"]:
+        route=receipt["route"]
+        if route in pending:raise ValueError("pending route issued")
+        views=[x for x in out["literature"] if x["route"]==route]
+        if len(views)!=1 or views[0]["source"]!=receipt["source"] or views[0]["name"]!=receipt["candidate"]:
+            raise ValueError("display lost its anchor")
+    return pending
 
 def inspect_display(sid,out,card,frame):
+    pending=check_separation(out)
     observations=[r for turn in out["audit"] for r in turn["records"]]
     assert observations==card["records"],sid
     by_id={r["id"]:r for r in observations}
@@ -11,6 +25,20 @@ def inspect_display(sid,out,card,frame):
     declared=declared_positives(frame)
     assert Counter(x["route"] for x in out["receipts"])==Counter(x["route"] for x in declared)
     counts=Counter()
+    if declared and pending:
+        counts["mixed_sessions"]+=1
+        counts["pending_routes_in_mixed"]+=len(pending)
+        for fault in ("false_complete","borrow","wrong_source","duplicate"):
+            bad=deepcopy(out)
+            receipt=bad["receipts"][0]
+            view,=[v for v in bad["literature"] if v["route"]==receipt["route"]]
+            if fault=="false_complete":bad["stop"]="complete"
+            if fault=="borrow":receipt["route"]=view["route"]=sorted(pending)[0]
+            if fault=="wrong_source":view["source"]=None
+            if fault=="duplicate":bad["literature"].append(view)
+            try:check_separation(bad)
+            except ValueError:counts["denied"]+=1
+            else:raise AssertionError((sid,fault))
     for row in declared:
         route=row["route"]
         view,=[x for x in out["literature"] if x["route"]==route]

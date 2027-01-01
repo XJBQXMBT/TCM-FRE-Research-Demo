@@ -728,3 +728,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 使用本轮新算Lean帧缓存和实际guided输入输出。wave1.1 第13条五个ID全齐，其他路线仍缺。只认证声明式链路，其他88出口未计。
 下一步 验证未记混合会话中待问与已命中路线严格分离，检查错位反例。
 python -B -X utf8 engine/v1_start.py --check-transfer
+## P4-023
+双库退出0，18个混合会话含48个待问路线位置，均未冒充已签发路线，72个构造替换拒绝。
+合成引导回放。false_complete、borrow、wrong_source、duplicate在离线检查器中各拒绝18例，未修改默认入口。仅凭展示与回执相等不能排除两者同时被换。
+下一步 检查展示与回执同时替换、整组遗漏能否被独立重建识别。
+python -B -X utf8 engine/v1_start.py --check-transfer
