@@ -45,6 +45,23 @@ def exits(items,sid):
 reference={sid:literature(c,f) for (sid,_,_),c,f in zip(jobs,original,ends,strict=True)}
 expected=sorted(row for sid,items in reference.items() for row in exits(items,sid))
 assert hashlib.sha256(json.dumps(expected).encode()).hexdigest()==DIGEST
+from p2_protocol import respond,NORMAL
+from v1_live import reply,signature
+# Pin the operator vocabulary independently of the runtime lookup. No clinical synonym grant.
+operator_words={"Y":"Y 有 是","N":"N 无 没有 否","U":"U 未记 不清楚 不知道","C":"C 冲突"}
+assert NORMAL=={word:state for state,terms in operator_words.items() for word in terms.split()}
+word_checks=Counter()
+manual_keys=set()
+def check_operator(card,frame,ticket,owner):
+    manual_keys.add(ticket["key"])
+    for state,terms in operator_words.items():
+        expected=reply(card,owner,state)
+        for word in terms.split():
+            updated,seen,proof=respond(card,frame,set(),dict(token=ticket["token"],answer=word))
+            assert updated==expected and proof==ticket and seen=={signature(owner)}
+            assert (updated==card)==(state=="U")
+            word_checks[state]+=1
+
 rows=[]
 pending=[]
 blocked=[]
@@ -69,13 +86,17 @@ for sid,pos,end in jobs:
             counts["complete"]+=1
             continue
         a=cards[j+1]["records"][-1]
-        try:t,_=prompt(card,frame,set())
+        try:t,owner=prompt(card,frame,set())
         except NeedsStructure:channel="form"
-        else:channel="manual"
+        else:
+            channel="manual"
+            check_operator(card,frame,t,owner)
         assert a["key"] in options(frame)
         card=replay(card,frame,a)
         assert card==cards[j+1]
         counts[channel]+=1
+print("controlled operator answers",word_checks,"keys",len(manual_keys))
+assert word_checks==dict(Y=912,N=1216,U=1216,C=608)
 print("replayed prefix",counts,"outputs",len(rows),"items",len({x[0] for x in rows}))
 
 assert blocked==[("prior15.14",4)]
