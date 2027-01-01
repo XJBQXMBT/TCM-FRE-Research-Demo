@@ -7,6 +7,8 @@ from v1_form import options
 from p2_space import digest
 
 def verify(jobs,cards,runs,reference):
+    from p4_display import inspect_display
+    display=Counter()
     from v1_live import declared_positives
     import v1_receipt
     import json
@@ -170,6 +172,7 @@ def verify(jobs,cards,runs,reference):
             assert out["audit"][-1]["channel"]=="clarification"
         assert history[-1]==end and out["stop"] in ("complete","unrecorded"),(sid,out["stop"])
         assert sorted(out["literature"],key=digest)==sorted(reference[sid],key=digest)
+        display.update(inspect_display(sid,out,cards[end],runs[end]))
         if out["stop"]=="unrecorded":
             from v1_scopes import signature
             from v1_live import agenda
@@ -219,5 +222,6 @@ def verify(jobs,cards,runs,reference):
     print("pending by session",pending)
     assert used==set(issued) and used
     print("distinct Lean packets verified",len(used))
+    print("display audit",display)
     print("guided stops",stops,"unknown",unknown,"literary rows",count,flush=True)
     assert stops==dict(complete=74,unrecorded=54) and count==134

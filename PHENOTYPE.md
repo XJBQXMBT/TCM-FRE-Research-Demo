@@ -723,3 +723,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 第二问未记沿用第一问后待补包，不造未知记录。三组§215允许两种明确回答。仅声明式包重放，不是在线交互验收。
 下一步 将验证结果接回问答解释，检查问题来源与具名出口的消费信息。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-022
+双库 --check-transfer 退出0，128次引导回放134出口，46声明式回执186证据关联；28处会话完成、18处仍有未记。
+使用本轮新算Lean帧缓存和实际guided输入输出。wave1.1 第13条五个ID全齐，其他路线仍缺。只认证声明式链路，其他88出口未计。
+下一步 验证未记混合会话中待问与已命中路线严格分离，检查错位反例。
+python -B -X utf8 engine/v1_start.py --check-transfer
