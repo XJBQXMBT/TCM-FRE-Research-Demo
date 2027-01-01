@@ -27,7 +27,8 @@ def collect(rows,lines):
             if lines[i].startswith(("蔚按","张按","按。","按曰")):add(title,"note",i,i)
     return set(roles.values())
 
-def check(rows,lines):
+def check(rows,lines,edition="fixture"):
+    import json
     entries=collect(rows,lines)
     print("roles",Counter(k for _,k,_,_ in entries))
     rejected=0
@@ -37,6 +38,20 @@ def check(rows,lines):
             if (t,other,a,b) in entries:raise AssertionError("role collision")
             rejected+=1
     print("rejected role swaps",rejected)
+    import subprocess
+    source=Path(__file__).with_name("P4Citations.lean").read_text(encoding="utf-8-sig")
+    rows=",\n".join(f'⟨{json.dumps(edition)}, {t}, .{k}, {a}, {b}⟩' for t,k,a,b in sorted(entries))
+    program=source+"\nopen P4Citations\ndef catalogue : List Anchor := [\n"+rows+"]\n"+"""
+#eval show IO Unit from do
+  for ref in catalogue do
+    if cite catalogue ref.heading ref.role ref != some ref then throw (IO.userError "missing")
+    for k in [Role.preface,.verse,.modification,.note] do
+      if k != ref.role && (cite catalogue ref.heading k ref).isSome then throw (IO.userError "role")
+    if (cite catalogue (ref.heading+1) ref.role ref).isSome then throw (IO.userError "heading")
+    if (cite catalogue ref.heading ref.role {ref with edition := "other"}).isSome then throw (IO.userError "edition")
+  IO.println catalogue.length
+"""
+    subprocess.run(["lean","-DwarningAsError=true","--stdin"],input=program,text=True,encoding="utf8",check=True)
     return entries
 
 sample=["","<篇名>A","属性：A","歌曰A","加减歌曰A","蔚按A","<篇名>B","属性：B"]
@@ -53,7 +68,7 @@ if sys.argv[1:]==["--local"]:
     rows=headers["header_rows"]
     assert len(set(r["title_line"] for r in rows))==len(rows)==110
     assert Counter(len(r["song_lines"]) for r in rows)=={0:6,1:98,2:6}
-    entries=check(rows,lines)
+    entries=check(rows,lines,headers["source_sha256"])
     assert {(462,"note",469,469),(462,"preface",464,464)}<=entries
     # Pointers for review only. Never change the owner of a registered song.
     hints={846:(862,"气羸","生姜"),1528:(1544,"本方","加味"),
