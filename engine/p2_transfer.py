@@ -42,6 +42,8 @@ import sys
 if sys.argv[2:]==["--policy"]:
     from p3_compare import check
     check(jobs,cards,runs)
+    from p3_episode import experiment
+    experiment(jobs,cards,runs)
     raise SystemExit(0)
 if sys.argv[2:]==["--alternatives"]:
     from p3_alternatives import check
