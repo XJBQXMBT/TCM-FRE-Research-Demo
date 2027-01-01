@@ -633,3 +633,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 核对五段原有定位。两库Lean严格编译退出0，四定理无公理依赖。条号单独不足，§323不能从方名补出治法部位。
 公开复现 lean -DwarningAsError=true engine/P4Segments.lean
 下一步 用私库定位对照公开片段，验证错位和跨段替换不能通过。
+## P4-002
+双库核对五行Lean命题通过。仅私库核底稿5处，拒绝20次替换与5次偏移。
+公开复现 python -B -X utf8 engine/p4_check.py
+下一步 区分方歌前文、按语与正文，检查同方说明能否借给其他分段。
