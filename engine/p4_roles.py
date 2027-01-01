@@ -54,40 +54,41 @@ def check(rows,lines,edition="fixture"):
     subprocess.run(["lean","-DwarningAsError=true","--stdin"],input=program,text=True,encoding="utf8",check=True)
     return entries
 
-sample=["","<篇名>A","属性：A","歌曰A","加减歌曰A","蔚按A","<篇名>B","属性：B"]
-row=dict(title_line=1,attribute_line=2,song_lines=[[3,3],[4,4]])
-assert len(check([row],sample))==4
-for bad in ([[3,5]],[[3,3],[3,3]],[[3,6]],[[5,5]]):
-    try:collect([dict(row,song_lines=bad)],sample)
-    except ValueError:continue
-    raise AssertionError("bad range")
+if __name__=="__main__":
+    sample=["","<篇名>A","属性：A","歌曰A","加减歌曰A","蔚按A","<篇名>B","属性：B"]
+    row=dict(title_line=1,attribute_line=2,song_lines=[[3,3],[4,4]])
+    assert len(check([row],sample))==4
+    for bad in ([[3,5]],[[3,3],[3,3]],[[3,6]],[[5,5]]):
+        try:collect([dict(row,song_lines=bad)],sample)
+        except ValueError:continue
+        raise AssertionError("bad range")
 
-if sys.argv[1:]==["--local"]:
-    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"fangge"/"dual"))
-    from layer_index import headers,lines
-    rows=headers["header_rows"]
-    assert len(set(r["title_line"] for r in rows))==len(rows)==110
-    assert Counter(len(r["song_lines"]) for r in rows)=={0:6,1:98,2:6}
-    entries=check(rows,lines,headers["source_sha256"])
-    assert {(462,"note",469,469),(462,"preface",464,464)}<=entries
-    # Pointers for review only. Never change the owner of a registered song.
-    hints={846:(862,"气羸","生姜"),1528:(1544,"本方","加味"),
-           1747:(1764,"蜜煎","胆汁"),1899:(1913,"倍芍","大实痛"),
-           2126:(2142,"白通汤","干呕")}
-    missing={r["title_line"] for r in rows if not r["song_lines"]}
-    assert missing==set(hints)|{1857}
-    for t in sorted(missing):
-        end=next(i for i in range(t+1,len(lines)) if lines[i].startswith(("<篇名>","<目录>")))
-        assert not any("歌曰" in s for s in lines[t+1:end])
-        if t==1857:
-            assert lines[t]==lines[945]+"方"
-            assert "重见" in next(r["note"] for r in rows if r["title_line"]==t)
-            continue
-        n,left,right=hints[t]
-        neighbor=next(i for i in range(end,len(lines)) if lines[i].startswith("<篇名>"))
-        assert any(owner==neighbor and role=="verse" and lo==n for owner,role,lo,hi in entries)
-        assert 0<lines[n].index(left)<lines[n].index(right)
-        assert not any(owner==t and lo==n for owner,_,lo,_ in entries)
-    print("6 unregistered sections: 5 adjacent review pointers, 1 repeated heading, 0 transferred")
-elif sys.argv[1:]:raise SystemExit("optional --local")
-else:print("synthetic only")
+    if sys.argv[1:]==["--local"]:
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"fangge"/"dual"))
+        from layer_index import headers,lines
+        rows=headers["header_rows"]
+        assert len(set(r["title_line"] for r in rows))==len(rows)==110
+        assert Counter(len(r["song_lines"]) for r in rows)=={0:6,1:98,2:6}
+        entries=check(rows,lines,headers["source_sha256"])
+        assert {(462,"note",469,469),(462,"preface",464,464)}<=entries
+        # Pointers for review only. Never change the owner of a registered song.
+        hints={846:(862,"气羸","生姜"),1528:(1544,"本方","加味"),
+               1747:(1764,"蜜煎","胆汁"),1899:(1913,"倍芍","大实痛"),
+               2126:(2142,"白通汤","干呕")}
+        missing={r["title_line"] for r in rows if not r["song_lines"]}
+        assert missing==set(hints)|{1857}
+        for t in sorted(missing):
+            end=next(i for i in range(t+1,len(lines)) if lines[i].startswith(("<篇名>","<目录>")))
+            assert not any("歌曰" in s for s in lines[t+1:end])
+            if t==1857:
+                assert lines[t]==lines[945]+"方"
+                assert "重见" in next(r["note"] for r in rows if r["title_line"]==t)
+                continue
+            n,left,right=hints[t]
+            neighbor=next(i for i in range(end,len(lines)) if lines[i].startswith("<篇名>"))
+            assert any(owner==neighbor and role=="verse" and lo==n for owner,role,lo,hi in entries)
+            assert 0<lines[n].index(left)<lines[n].index(right)
+            assert not any(owner==t and lo==n for owner,_,lo,_ in entries)
+        print("6 unregistered sections: 5 adjacent review pointers, 1 repeated heading, 0 transferred")
+    elif sys.argv[1:]:raise SystemExit("optional --local")
+    else:print("synthetic only")
