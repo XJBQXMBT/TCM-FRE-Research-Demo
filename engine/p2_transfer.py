@@ -36,6 +36,31 @@ for i in INDICES:
 print("hypothetical prefix frames",len(cards),flush=True)
 runs=e.batch(copy.deepcopy(cards),rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 assert len(runs)==len(cards)
+def coverage():
+    """Frozen prefix inventory. A displayed key is not evidence of acceptance."""
+    from p2_index import catalogue,gaps
+    from p2_space import digest
+    book=catalogue(gaps())
+    asked=Counter()
+    submitted=Counter()
+    for sid,pos,end in jobs:
+        for i in range(pos,end+1):
+            questions={row["next"]["key"] for row in runs[i]["results"] if row.get("next")}
+            asked.update(questions)
+            if i<end:
+                key=cards[i+1]["records"][-1]["key"]
+                assert key in questions,(sid,i-pos,key)
+                submitted[key]+=1
+    aux={"same_dose_feet_warm","same_dose_hands_still_cold","same_assessment_neck_stiffness"}
+    assert set(asked)==set(submitted)==set(book)-aux
+    assert sum(submitted.values())==808 and len(submitted)==475
+    assert digest(sorted(asked))=="9e7eb479d61fa227c838174a6f08c939f556da719c9a58cbf1aab663235d33c5"
+    assert all(not row["clinical_alias_authorized"] for row in book.values())
+    print("prefix questions and submitted keys",len(asked),len(submitted),"auxiliary",len(aux))
+    print("submitted key location status",Counter(book[k]["status"] for k in submitted))
+    return set(submitted)
+submitted_keys=coverage()
+
 from v1_cohort import DIGEST
 import hashlib,json
 original=[dict(sessions[i][1]["initial"],records=[a for a in sessions[i][1]["answers"] if a is not None]) for i in INDICES]
@@ -124,6 +149,7 @@ def deferred_control():
             assert audit==second and seen2==seen|{signature(owner)}
             assert updated==reply(before,owner,state)
             assert all(x["key"]==second["key"] for x in updated["records"][len(before["records"]):])
+    assert manual_keys|{second["key"]} <= submitted_keys
     assert digest(sorted(manual_keys|{second["key"]}))=="c2c30927533928be8dffb96cd682c0fd235f8f8d3b5511b0feb0b82a06f83eff"
     print("separate unknown continuation: 13 answers, stale answer refused, 125-key union")
 deferred_control()
