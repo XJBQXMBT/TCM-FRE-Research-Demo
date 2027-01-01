@@ -94,6 +94,7 @@ def check(cards,runs,jobs):
     from p3_map import collateral,affected_effect
     counts=Counter()
     contrasts=Counter()
+    full_order={}
     for k,(i,_,ticket) in enumerate(tasks):
         changes={}
         for j,sign in enumerate("YNC"):
@@ -118,6 +119,17 @@ def check(cards,runs,jobs):
         assert affected_effect(changes)==expected
         primary=effect([y[r]+n[r] for r in owners])
         if primary!=expected:contrasts[primary,expected]+=1
+        full_order.setdefault(i,[]).append((ticket["key"],expected))
+    assert len(full_order)==328
+    reordered=0
+    for i,sequence in full_order.items():
+        ranked=sorted(sequence,key=lambda q:q[1]!="opposite")
+        reordered+=ranked!=sequence
+        for rank,(key,role) in enumerate(sequence):
+            if role=="opposite":
+                sid,pos,_=next(job for job in jobs if job[1]<=i<=job[2])
+                print("opposite location",sid,i-pos,key,rank,len(sequence))
+    print("affected opposite reorders",reordered)
     print("including other affected routes",contrasts)
     assert counts=={("C","U","C"):107,("N","U","N"):106,("C","N","C"):3,("Y","U","N"):1}
     print("non-owner changes",counts)

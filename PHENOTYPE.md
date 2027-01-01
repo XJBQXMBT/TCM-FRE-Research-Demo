@@ -617,3 +617,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 双库 --check-map 和 --check-alternatives 退出0。569问中66问扩展影响范围后分类不同，55共同筛选、10混合、1反向。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 复核新增反向问在当前顺序中的位置，判断能否改善已测策略。
+## P3-027
+两库 --check-alternatives 退出0。7处反向关闭均已首问，328帧零重排。
+公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
+下一步 检查固定与共享策略最终可追溯回执是否逐字段一致，明确验收界限。
