@@ -103,6 +103,18 @@ print("declared end frames",len(seen),stats)
 print("step frames",len(tasks),prefixes,"transitions",transitions)
 summary=Counter()
 changes=Counter()
+directions={}
+def required_answers(rule,key):
+    # All other slots known and satisfied. Keep both answers for a known-only guard.
+    hits=[]
+    expr=rule["guardExpr"]
+    for i,op in enumerate(expr):
+        if op=="atom:"+key:
+            hits.append("N" if expr[i+1:i+2]==["not"] else "Y")
+    if len(hits)==2:
+        assert expr[-5:]==["atom:"+key,"atom:"+key,"not","or","and"]
+    else:assert len(hits)==1
+    return "".join(hits)
 for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in controls]),strict=True):
     state,used,key=audit(probe,result)
     if label in ("omit","reverse"):
@@ -110,9 +122,17 @@ for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in 
         assert opposite["id"].removeprefix("counter-") not in used
         if label=="omit":
             assert state=="U" and key==opposite["slot"]
+            rule,=probe["rules"]
+            allowed=required_answers(rule,key)
+            index=(rule["id"],key)
+            assert directions.setdefault(index,allowed)==allowed
+            prior,=[s for s in original["reply"]["rows"][0]["slots"] if s["key"]==key]
+            assert prior["state"] in allowed
+            print("required",*index,allowed,prior["positiveIds"]+prior["negativeIds"])
         else:
             assert opposite["id"] in used
-            assert state==("Y" if opposite["slot"]=="explicit_capacity_to_eat" else "N")
+            allowed=directions[result["rule"],opposite["slot"]]
+            assert state==("Y" if opposite["state"] in allowed else "N")
             if state=="Y":
                 assert result["clause"]==215
                 print("known-only",result["rule"],opposite["id"],opposite["state"])
@@ -124,6 +144,8 @@ for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in 
     summary[label]+=1
 assert summary==dict(same=186,foreign=186,late=186,omit=186,reverse=186)
 print("controls",summary,changes)
+assert len({r for r,k in directions})==43
+print("directions",len(directions),Counter(directions.values()))
 # Specialize the existing proof to the exact RPN expression of the observed packet.
 def check_guard(rule):
     import os,subprocess,tempfile

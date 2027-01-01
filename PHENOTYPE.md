@@ -693,3 +693,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 从实跑包后缀式生成Lean表达式，应用P3Known.guarded。阳明语境、谵语、潮热三项合取成立且能食记录明确有或无，恰为该表达式成立条件。冲突在三值求值前拦截，仅有实跑覆盖。未证明Python转换器或医学读法。
 下一步 复核其余规则的正负前件和下一问是否一致，保留独立盲测边界。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-016
+双库退出0，43规则178个规则内槽位，169需肯定、8需否定、1需已知。
+按规则ID和槽位键去重，未合并不同范围的同词。186次删证后必问被删项，反转结果符合实际式中要求。命令逐项打印required及原始记录ID。
+下一步 用实际包生成Lean充要条件，验证全部槽位极性。
+python -B -X utf8 engine/v1_start.py --check-declared
