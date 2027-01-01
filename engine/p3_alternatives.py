@@ -63,3 +63,30 @@ def check(cards,runs):
     roles=Counter(effect([v[:2] for _,v in owners]) for _,_,_,owners in ledger)
     print("owner effects",roles)
     assert roles==dict(single=448,joint=114,opposite=6,known_only=1)
+
+    # Input is restricted to the current question and its simulated owner states.
+    # Never look at stored responses, final outputs or future frames to rank.
+    groups={}
+    for i,j,key,owners in ledger:
+        groups.setdefault(i,[]).append((j,key,tuple(s[:2] for _,s in owners)))
+    def prefer(rows):
+        return sorted(rows,key=lambda row:effect(row[2])!="opposite")
+    def joint(rows):
+        return sorted(rows,key=lambda row:-len(row[2]))
+    test=[(0,"a",("UN",)),(1,"b",("UN","UN")),(2,"c",("UN","NU"))]
+    assert prefer(test)==[test[2],test[0],test[1]]
+    assert joint(test)==[test[1],test[2],test[0]]
+    changes=Counter()
+    for rows in groups.values():
+        assert [r[0] for r in rows]==list(range(len(rows)))
+        ordered=prefer(rows)
+        wide=joint(rows)
+        assert sorted(ordered)==sorted(wide)==rows
+        changes["opposite first"]+=effect(rows[0][2])=="opposite"
+        changes["alternative exists"]+=len(rows)>1
+        changes["opposite reorder"]+=ordered!=rows
+        changes["joint reorder"]+=wide!=rows
+        changes["joint new first"]+=wide[0]!=rows[0]
+    assert changes["opposite first"]==6 and changes["opposite reorder"]==0
+    assert changes["alternative exists"]==104
+    print("isolated question order, fresh prefixes only",changes)
