@@ -437,3 +437,7 @@ P2-099 Ubuntu运行52926293233的22项均通过。两库新回放退出0，808�
 两库 --check-identity 退出0。初测待问行无anchors，改按状态与问句或出口精确对齐，已出文献才核锚点。第233条9次同源多行中4有明确文献引用、5无；重排不变，错端点与错回执拒绝。仅外治资料。整组回放待CI。
 私库复现 python -B -X utf8 xu_graph/v1_start.py --check-identity
 公开复现 python -B -X utf8 engine/v1_start.py --check-identity
+## P2-106
+P2-105 Ubuntu 52958352051 的22项命令全过，整组74完成、54未记、134行。新增反例先按共享列表去重并断言变更，旧版两项待问 honey_text 与 pig_material 的合法编号互换漏过，公开对照退出1。限定专属问题所属出口后，两库退出0，42次回放无偏差、9次双行交换均拒绝。仅核外治资料，不裁定用方。
+公开复现 python -B -X utf8 engine/v1_start.py --check-identity
+下一步 对第233条待问行检查正反问题与选择器是否绑定，保留未记和冲突。

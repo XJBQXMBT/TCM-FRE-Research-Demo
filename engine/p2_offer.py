@@ -37,6 +37,10 @@ def documentary_links(rows,record,card):
         lanes=trace["outlets"]
         if len(lanes)!=2 or {x["endpoint_id"] for x in lanes}!=set(ids):
             raise ValueError("ambiguous endpoint identity")
+        for candidate in lanes:
+            question=candidate.get("next")
+            if question and question["key"] not in common|ids[candidate["endpoint_id"]]:
+                raise ValueError("foreign documentary question")
         lane,=[x for x in lanes if (x["status"],x.get("outlet"),x.get("next"))==
                (row["status"],row.get("documentary_outlet"),row.get("next"))]
         if lane["endpoint_id"] in seen:raise ValueError("duplicate endpoint")

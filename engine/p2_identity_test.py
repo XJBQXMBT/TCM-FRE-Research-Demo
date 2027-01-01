@@ -68,3 +68,15 @@ for c,f in zip(cards,runs):
   else:raise AssertionError('wrong receipt accepted')
 assert counts=={0:5,1:4}
 print('documentary multi-row, linked counts',counts)
+
+for c,f in zip(cards,runs):
+ rows=[r for r in f['results'] if r['route']=='233']
+ if len(rows)!=2:continue
+ wrong=deepcopy(rows)
+ for row in {id(x["source_trace"]["outlets"]): x for x in wrong}.values():
+  a,b=row['source_trace']['outlets']
+  a['endpoint_id'],b['endpoint_id']=b['endpoint_id'],a['endpoint_id']
+ assert wrong!=rows
+ try:documentary_links(wrong,c['records'][-1],c)
+ except ValueError:continue
+ raise AssertionError(('swapped identity accepted', [(r['status'],(r.get('next') or {}).get('key')) for r in wrong]))
