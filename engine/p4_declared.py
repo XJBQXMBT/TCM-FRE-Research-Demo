@@ -35,7 +35,7 @@ def audit(p,cert):
         y,n=accepted["Y"],accepted["N"]
         used.extend(y+n)
         state="C" if y and n else "Y" if y else "N" if n else "U"
-        assert slot==dict(key=key,state=state,positiveIds=y,negativeIds=n+[]),key
+        assert slot==dict(key=key,state=state,positiveIds=y,negativeIds=n),key
         assert key not in values
         values[key]="NUYC".index(state)
     expr=rule["guardExpr"]
@@ -53,19 +53,38 @@ def audit(p,cert):
 tasks=[]
 for index in INDICES:
     sid,s=sessions[index]
-    card=dict(s["initial"],records=[a for a in s["answers"] if a])
+    answers=[a for a in s["answers"] if a]
     for rule in rules.values():
-        if set(rule["cues"]).intersection(card["seed"]):
+        if not set(rule["cues"]).intersection(s["initial"]["seed"]):continue
+        for depth in range(len(answers)+1):
+            card=dict(s["initial"],records=answers[:depth])
             packet,_=e.declared(rule,card)
-            tasks.append((sid,rule,packet))
+            tasks.append((sid,rule,packet,depth,answers))
 stats=Counter()
+prefixes=Counter()
+transitions=Counter()
 seen=set()
-for (sid,rule,p),cert in zip(tasks,issue([p for _,_,p in tasks]),strict=True):
+for (sid,rule,p,d,answers),cert in zip(tasks,issue([t[2] for t in tasks]),strict=True):
     state,used,key=audit(p,cert)
     if state=="Y":assert cert["reply"]["rows"][0]["candidate"]==rule["target"]["name"]
+    assert set(used)<={a["id"] for a in answers[:d]}
+    current=Counter(used)
+    if d==0:
+        assert not used and state=="U"
+    else:
+        assert previous<=current
+        assert set(current-previous)<={answers[d-1]["id"]}
+        if current==previous:assert (state,key)==last
+        transitions[last[0]+state]+=1
+    previous,last=current,(state,key)
+    prefixes[state]+=1
+    print("step",sid,rule["id"],d,state,key,used)
+    if d!=len(answers):continue
     seen.add(rule["id"])
     stats[state]+=1
     stats["links"]+=len(used)
     stats["pending_without_single_change"]+=state=="U" and key is None
     print("consumption",sid,rule["id"],state,key,used)
-print("declared end frames",len(tasks),len(seen),stats)
+assert len(seen)==43 and stats==dict(Y=46,N=7,U=53,links=223,pending_without_single_change=0)
+print("declared end frames",len(seen),stats)
+print("step frames",len(tasks),prefixes,"transitions",transitions)
