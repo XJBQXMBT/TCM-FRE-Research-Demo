@@ -29,6 +29,8 @@ def main(words):
             return run("p2_transfer.py",*words)
         if words==["--check-pairs"]:
             return run("p2_transfer.py","--pairs")
+        if words==["--check-declared"]:
+            return run("p4_declared.py")
         if words==["--check-consumption"]:
             return run("p4_consumption.py")
         if words==["--check-policy"]:

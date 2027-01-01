@@ -669,3 +669,7 @@ P4-004公开CI 22项成功。新增双库逐字段对照71例均通过，Y6 N5 U
 双库71项对照及六个保持方名的替换拒绝均通过。同步文件仅保留自己一行，历史已核存HANDOFF。
 公开复现 python -B -X utf8 engine/v1_start.py --check-consumption
 下一步 不造排序答案。下一项按现有声明式包逐规则核对证据消费和停止依据，§156留DSH。
+## P4-011
+两库 --check-declared 通过。128组合成输入，43规则106个终帧结果，Y46 N7 U53，223槽位关联。
+公开复现 python -B -X utf8 engine/v1_start.py --check-declared
+下一步 扩至逐步前缀，重点核对未记、冲突和证据首次出现时点。
