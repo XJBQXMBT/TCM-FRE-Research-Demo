@@ -72,11 +72,13 @@ expected=sorted(row for sid,items in reference.items() for row in exits(items,si
 assert hashlib.sha256(json.dumps(expected).encode()).hexdigest()==DIGEST
 from p2_protocol import respond,NORMAL
 from v1_live import reply,signature
+from p2_space import digest as digest_field
 # Pin the operator vocabulary independently of the runtime lookup. No clinical synonym grant.
 operator_words={"Y":"Y 有 是","N":"N 无 没有 否","U":"U 未记 不清楚 不知道","C":"C 冲突"}
 assert NORMAL=={word:state for state,terms in operator_words.items() for word in terms.split()}
 word_checks=Counter()
 manual_keys=set()
+answer_alignment=Counter()
 def check_operator(card,frame,ticket,owner):
     manual_keys.add(ticket["key"])
     for state,terms in operator_words.items():
@@ -116,10 +118,22 @@ for sid,pos,end in jobs:
         else:
             channel="manual"
             check_operator(card,frame,t,owner)
+            # A simple question being available does not mean that the archived
+            # respondent answered it. Never substitute even a same-key record.
+            if a["key"]!=t["key"]:
+                answer_alignment["different_question"]+=1
+            else:
+                hypothetical=reply(card,owner,a["state"])["records"][-1]
+                assert set(hypothetical)==set(a)
+                changed={k for k in a if k!="id" and digest_field(a[k])!=digest_field(hypothetical[k])}
+                assert changed in (set(),{"visible"}),changed
+                answer_alignment["different_visibility" if changed else "same_except_id"]+=1
         assert a["key"] in options(frame)
         card=replay(card,frame,a)
         assert card==cards[j+1]
         counts[channel]+=1
+print("offered simple vs archived form",answer_alignment)
+assert answer_alignment==dict(different_question=125,different_visibility=167,same_except_id=12)
 print("controlled operator answers",word_checks,"keys",len(manual_keys))
 assert word_checks==dict(Y=912,N=1216,U=1216,C=608)
 print("replayed prefix",counts,"outputs",len(rows),"items",len({x[0] for x in rows}))
