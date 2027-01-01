@@ -40,7 +40,13 @@ def matrix(jobs,cards,runs):
 def extensions(jobs,cards,runs,tasks,outcomes):
     pairs,ids=matrix(jobs,cards,runs)
     found={}
-    by_question=defaultdict(set)
+    by_question=defaultdict(dict)
+    frames=defaultdict(lambda:defaultdict(dict))
+    for i,run in enumerate(runs):
+        active={ids[x["route"]]:x["state"] for x in run["results"] if x["route"]!="233"}
+        for a,b in combinations(sorted(active),2):
+            state=active[a]+active[b]
+            if state in ("YN","NY"):frames[a,b][i][state]="observed"
     import sys,json
     query=sys.argv[3:] if sys.argv[2:3]==["--pair"] else []
     if query and (len(query)!=2 or tuple(sorted(query)) not in pairs):
@@ -55,7 +61,8 @@ def extensions(jobs,cards,runs,tasks,outcomes):
             for a,b in combinations(sorted(active),2):
                 state=active[a]+active[b]
                 if state not in ("YN","NY"):continue
-                by_question[a,b,i,depth,ticket["key"]].add(state)
+                by_question[a,b,i,depth,ticket["key"]][sign]=state
+                frames[a,b][i].setdefault(state,(depth,ticket["key"],sign))
                 if state in pairs[a,b]:continue
                 assert original[a]+original[b]!=state and pairs[a,b]
                 found.setdefault((a,b,state),(i,depth,ticket["key"],sign))
@@ -70,7 +77,9 @@ def extensions(jobs,cards,runs,tasks,outcomes):
     assert digest(sorted(found.items()))=="bf4c77bc6aadfae9c38148871357511abb0c68d8b2a429f1ce527a7965fb2862"
     direct=defaultdict(list)
     for (a,b,i,d,k),states in by_question.items():
-        if len(states)==2:direct[a,b].append((i,d,k))
+        if set(states.values())=={"YN","NY"}:
+            before={ids[r["route"]]:r["state"] for r in runs[i]["results"] if r["route"]!="233"}
+            direct[a,b].append((i,d,k,before[a]+before[b],states))
     print("same prefix and question, opposite full outcomes",sorted(direct))
     locations={i:(sid,i-pos) for sid,pos,end in jobs for i in range(pos,end+1)}
     def describe(pair):
@@ -84,13 +93,15 @@ def extensions(jobs,cards,runs,tasks,outcomes):
             extra[state]=dict(prefix=locations[i],unknown_before=depth,key=key,answer=sign,
                               routes=[refs[a],refs[b]])
         return dict(order=[a,b],observed=witnesses,additional=extra,
-                    same_question=[(locations[i],d,k) for i,d,k in direct.get(pair,[])])
+                    same_question=[(locations[i],d,k,pre,states) for i,d,k,pre,states in direct.get(pair,[])],
+                    shared_prefix=[(locations[i],states) for i,states in frames.get(pair,{}).items() if len(states)==2])
     levels=Counter()
     for pair in sorted(pairs):
         record=describe(pair)
         n=len(set(record["observed"])&{"YN","NY"})+len(record["additional"])
         level=("no_joint" if not record["observed"] else ("open","one","two")[n])
         levels[level]+=1
+        if n==2:print("dual",pair,record["same_question"][:1],record["shared_prefix"][:1],list(record["additional"]))
         if query and pair==tuple(sorted(query)):
             print("PAIR",json.dumps(dict(record,level=level),sort_keys=True))
     assert levels==dict(no_joint=5756,open=283,one=61,two=5)
