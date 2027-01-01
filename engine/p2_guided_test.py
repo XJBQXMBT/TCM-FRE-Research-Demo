@@ -67,3 +67,8 @@ assert record["visible"]==100 and record["key"]=="taiyang_context"
 late=manual("101")
 assert late["stop"]=="not_submitted" and not late["audit"] and not late["receipts"]
 print("manual record retained; after-cutoff record refused")
+
+# Public Linux replay already exercises this operator entry. Include its read-only map command.
+import runpy
+from pathlib import Path
+runpy.run_path(str(Path(__file__).with_name("p3_map_test.py")),run_name="__main__")

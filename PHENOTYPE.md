@@ -537,3 +537,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 两库退出0。/map 从模拟后路线读取待核问题。汗出有关闭31，无关闭14，余下路线均待核恶风；冲突先澄清，未记不代否。核实旧卡不变。
 公开复现 python -B -X utf8 engine/v1_start.py --check-map
 下一步 把 --check-map 纳入公开独立验收，对全部可换问前缀核对影响路线与未知保护。
+## P3-007
+本地两库 --check-guided 全组退出0，包含原表单、错事件、迟到保护与 --check-map 实测。现有公开工作流通过 --check-guided 运行地图测试，未改权限。新远端运行待核。
+公开复现 python -B -X utf8 engine/v1_start.py --check-guided
+下一步 在104个首问未记仍可换问的合成前缀上批量验证替代问题实际影响。
