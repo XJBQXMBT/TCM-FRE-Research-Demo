@@ -609,3 +609,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 初版字典不可哈希，改按路线索引逐项核定位。两库 --check-map 和 --check-alternatives 均退出0，217次来源外状态变化全部核对。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 复核答有却关闭非提问路线的唯一实例及三个已关闭转冲突实例。
+## P3-025
+两库 --check-alternatives 退出0，核实§13汗出影响§35及三处恶风冲突改变已关闭路线，未新增接纳。
+公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
+下一步 对照原问题来源与所有变化路线判断鉴别标签是否需限定，保留默认策略。

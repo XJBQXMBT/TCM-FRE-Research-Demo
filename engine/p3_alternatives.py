@@ -104,6 +104,10 @@ def check(cards,runs,jobs):
             for r,loc,x,y in extra:
                 assert (x,y)==(before[r],after[r])
                 counts[sign,x,y]+=1
+                if sign=="Y" or x=="N":
+                    sid,pos,end=next(job for job in jobs if job[1]<=i<=job[2])
+                    print("exceptional change",sid,i-pos,ticket["key"],sorted(owners),sign,r,loc,x,y)
+    assert counts=={("C","U","C"):107,("N","U","N"):106,("C","N","C"):3,("Y","U","N"):1}
     print("non-owner changes",counts)
     from p3_pairs import extensions
     extensions(jobs,cards,runs,tasks,outcomes)
