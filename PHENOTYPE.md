@@ -713,3 +713,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 pendingGuard0至42断言未违反又未充分满足时待补。354组双有向，3组有向加已知。有限测试未改默认选问或推断最优。
 下一步 直接复算双缺证首问的正反回答并检验停止和继续依据。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-020
+双库714分支全过，357继续问另一项、357关闭，未提前命中。
+344组答有继续、答无关闭；13组答有关闭、答无继续。follow逐行打印首问ID、回答、结果和下一问。同一规则下反事实复算，不比较策略优劣。
+下一步 复核第二问四态和第一问冲突，验证实际用证及澄清键。
+python -B -X utf8 engine/v1_start.py --check-declared

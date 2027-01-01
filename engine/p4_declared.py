@@ -269,10 +269,29 @@ for sid,p,ids in matched:
         rest=[x for x in p["evidence"] if x["id"] not in (a["id"],b["id"])]
         pairs.append((sid,dict(p,evidence=rest),a,b))
 split=Counter()
+follow=[]
 for (sid,p,a,b),cert in zip(pairs,issue([p for _,p,_,_ in pairs]),strict=True):
     state,used,key=audit(p,cert)
     assert state=="U" and key in (a["slot"],b["slot"])
     assert a["id"] not in used and b["id"] not in used
     assert directions[cert["rule"],key]!="YN"
+    first,other=(a,b) if a["slot"]==key else (b,a)
+    for sign in "YN":
+        record=dict(first,state=sign)
+        if sign!=first["state"]:record["id"]="counter-"+first["id"]
+        next_packet=dict(p,evidence=p["evidence"]+[record])
+        follow.append((sid,next_packet,record,other))
     split["known plus signed" if any(directions[cert["rule"],x["slot"]]=="YN" for x in (a,b)) else "two signed"]+=1
 print("double omission",len(pairs),split)
+branches=Counter()
+for (sid,p,record,other),cert in zip(follow,issue([p for _,p,_,_ in follow]),strict=True):
+    state,used,key=audit(p,cert)
+    assert record["id"] in used and other["id"] not in used
+    assert cert["reply"]["rows"][0]["target"] is None
+    allowed=directions[cert["rule"],record["slot"]]
+    expected=("U",other["slot"]) if record["state"]==allowed else ("N",None)
+    assert (state,key)==expected
+    branches[record["state"],state]+=1
+    print("follow",sid,cert["rule"],record["slot"],record["id"],record["state"],state,key)
+assert len(pairs)==357 and sum(branches.values())==714
+print("follow outcomes",branches)
