@@ -86,6 +86,9 @@ for (sid,rule,p,d,answers),cert in zip(tasks,issue([t[2] for t in tasks]),strict
             if ev["id"] not in used:continue
             opposite=dict(ev,id="counter-"+ev["id"],state={"Y":"N","N":"Y"}[ev["state"]])
             assert opposite["id"] not in used
+            rest=[x for x in p["evidence"] if x["id"]!=ev["id"]]
+            controls.append(("omit",dict(p,evidence=rest),opposite,cert))
+            controls.append(("reverse",dict(p,evidence=rest+[opposite]),opposite,cert))
             for label,change in [("same",{}),("foreign",dict(episode="other-course")),
                                  ("late",dict(visible=p["scope"]["cutoff"]+1))]:
                 probe=dict(p,evidence=p["evidence"]+[dict(opposite,**change)])
@@ -99,13 +102,25 @@ assert len(seen)==43 and stats==dict(Y=46,N=7,U=53,links=223,pending_without_sin
 print("declared end frames",len(seen),stats)
 print("step frames",len(tasks),prefixes,"transitions",transitions)
 summary=Counter()
+changes=Counter()
 for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in controls]),strict=True):
     state,used,key=audit(probe,result)
-    if label=="same":
+    if label in ("omit","reverse"):
+        changes[label,state]+=1
+        assert opposite["id"].removeprefix("counter-") not in used
+        if label=="omit":
+            assert state=="U" and key==opposite["slot"]
+        else:
+            assert opposite["id"] in used
+            assert state==("Y" if opposite["slot"]=="explicit_capacity_to_eat" else "N")
+            if state=="Y":
+                assert result["clause"]==215
+                print("known-only",result["rule"],opposite["id"],opposite["state"])
+    elif label=="same":
         assert state=="C" and key==opposite["slot"] and opposite["id"] in used
         assert result["reply"]["rows"][0]["target"] is None
     else:
         assert result==original and opposite["id"] not in used
     summary[label]+=1
-assert summary==dict(same=186,foreign=186,late=186)
-print("controls",summary)
+assert summary==dict(same=186,foreign=186,late=186,omit=186,reverse=186)
+print("controls",summary,changes)

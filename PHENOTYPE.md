@@ -683,3 +683,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 从46个合成命中包中逐个对已用ID构造相反极性的新ID。核对原槽位、撤下目标、澄清键和整张回执。仅重算给定包，未验证交互缓存撤回。
 下一步 逐个删证及翻转，检验实际消费与必要性差异。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-014
+两库退出0，186次删证都退回待问，186次反转中185关闭，§215能食记录1次仍命中。
+bulk-xu042-song215-r215_3 的 oriel-42-note-4 从明确无改成明确有仍命中，删除回到未知，追加反证冲突。这里要求明确记录，不可泛化到其他规则。930个单字段干预含前批558个，不重复累计。
+下一步 将§215四态分叉与既有Lean局部证明及实际回执对照。
+python -B -X utf8 engine/v1_start.py --check-declared
