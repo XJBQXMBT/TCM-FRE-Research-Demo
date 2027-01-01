@@ -103,6 +103,25 @@ for sign in "YNUC":
         raise AssertionError(field)
 print("4 archived proposal replays, 56 display substitutions rejected")
 
+# The same two characters occur before and during assessment. Never recover offsets by first match.
+dual=replace(o,source=Source("fragment","v1","先前汗出，当前汗出未记"))
+packet=ask_current(c,f,seen,dual,"stub")
+past=dict(token=packet["token"],state="U",span=[2,4])
+now=dict(past,span=[7,9])
+def render_span(msg):
+    return review_current(c,f,seen,dual,"stub",msg)
+a,b=map(render_span,(past,now))
+assert a["raw"]==b["raw"]=="汗出" and a["span"]!=b["span"]
+for msg,display,other in ((past,a,b),(now,b,a)):
+    assert replay_current(c,f,seen,dual,"stub",msg,display)==display
+    assert display["review"]=="pending"
+    for source,shown in ((dual,other),(replace(dual,source=replace(dual.source,version="v2")),display),
+                         (replace(dual,source=replace(dual.source,text="先前汗出，当前汗出明确")),display)):
+        try:replay_current(c,f,seen,source,"stub",msg,shown)
+        except ValueError:continue
+        raise AssertionError("unbound repeated text")
+print("2 identical-text offsets replayed; 6 crossed displays or snapshots refused; pending only")
+
 # Record constructor boundary only. Padding is not passed to the Lean engine.
 from v1_live import reply
 base=start(["项背强"])
