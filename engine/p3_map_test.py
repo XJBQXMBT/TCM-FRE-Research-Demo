@@ -83,3 +83,12 @@ mock=deepcopy(preview)
 mock["questions"][0]["outcomes"]["N"]["other_changes"]=[delta]
 assert delta[0] in explain(mock) and explain(mock)!=explain(preview)
 print("collateral visibility, wrong locator, duplicate and missing routes checked")
+
+from p3_map import affected_effect
+toy={"Y":dict(owners=[("a","U")],other_changes=[["b",{}, "U","N"]],clarify=False),
+     "N":dict(owners=[("a","N")],other_changes=[],clarify=False)}
+assert affected_effect(toy)=="opposite"
+toy["N"]["clarify"]=True
+assert affected_effect(toy)=="clarify"
+assert q["affected_effect"]==q["effect"]=="opposite"
+print("owner and affected scopes independently checked")

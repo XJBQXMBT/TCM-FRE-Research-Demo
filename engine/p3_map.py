@@ -44,6 +44,20 @@ def collateral(frame,updated,ticket):
     return [[route,loc,old,last[route][1]] for route,(loc,old) in first.items()
             if route not in owners and old!=last[route][1]]
 
+def affected_effect(changes):
+    if any(changes[s]["clarify"] for s in "YN"):return "clarify"
+    baseline={}
+    sides=[]
+    for s in "YN":
+        side=dict(changes[s]["owners"])
+        for route,_,before,after in changes[s]["other_changes"]:
+            if route in side or baseline.setdefault(route,before)!=before:
+                raise ValueError("inconsistent comparison")
+            side[route]=after
+        sides.append(side)
+    y,n=sides
+    return effect([y.get(r,baseline.get(r,""))+n.get(r,baseline.get(r,"")) for r in sorted(y.keys()|n.keys())])
+
 def explore(card,frame,prior=()):
     snapshot=digest([card,frame])
     questions,stop=walk_unknown(card,frame,prior)
@@ -79,7 +93,8 @@ def explore(card,frame,prior=()):
             if a!=b:raise ValueError("misaligned owners")
             pairs.append(y+n)
         role="clarify" if any(changes[k]["clarify"] for k in "YN") else effect(pairs)
-        result.append(dict(key=t["key"],question=t["question"],outcomes=changes,effect=role))
+        result.append(dict(key=t["key"],question=t["question"],outcomes=changes,effect=role,
+                           affected_effect=affected_effect(changes)))
     if digest([card,frame])!=snapshot:raise ValueError("input changed")
     return dict(simulation_only=True,after_all_unknown=stop,questions=result)
 
@@ -90,7 +105,9 @@ def explain(preview):
     questions=preview["questions"]
     for i,q in enumerate(questions):
         out.append(("当前可问" if not i else "前面各问均未记时可问")+"　"+q["question"])
-        out.append("  "+LABELS[q["effect"]])
+        out.append("  提问来源范围　"+LABELS[q["effect"]])
+        if q.get("affected_effect",q["effect"])!=q["effect"]:
+            out.append("  计入其他受影响路线后　"+LABELS[q["affected_effect"]])
         for sign,word in (("Y","有"),("N","无"),("C","冲突")):
             branch=q["outcomes"][sign]
             out.append("  "+word+("（先澄清）" if branch["clarify"] else ""))

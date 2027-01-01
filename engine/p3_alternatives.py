@@ -91,15 +91,19 @@ def check(cards,runs,jobs):
     assert changes["alternative exists"]==104
     print("isolated question order, fresh prefixes only",changes)
 
-    from p3_map import collateral
+    from p3_map import collateral,affected_effect
     counts=Counter()
+    contrasts=Counter()
     for k,(i,_,ticket) in enumerate(tasks):
+        changes={}
         for j,sign in enumerate("YNC"):
             result=outcomes[3*k+j]
             extra=collateral(runs[i],result,ticket)
             before={r["route"]:r["state"] for r in runs[i]["results"]}
             after={r["route"]:r["state"] for r in result["results"]}
             owners={r for r,_,_ in ticket["sources"]}
+            changes[sign]=dict(owners=[(r,after[r]) for r in owners],other_changes=extra,
+                               clarify=any(s in ("C","X") for s in after.values()))
             assert {r for r,_,_,_ in extra}=={r for r in before if before[r]!=after[r]}-owners
             for r,loc,x,y in extra:
                 assert (x,y)==(before[r],after[r])
@@ -107,6 +111,14 @@ def check(cards,runs,jobs):
                 if sign=="Y" or x=="N":
                     sid,pos,end=next(job for job in jobs if job[1]<=i<=job[2])
                     print("exceptional change",sid,i-pos,ticket["key"],sorted(owners),sign,r,loc,x,y)
+        y,n=({r["route"]:r["state"] for r in f["results"]} for f in outcomes[3*k:3*k+2])
+        affected=owners|{r for r in before if before[r]!=y[r] or before[r]!=n[r]}
+        expected=effect([y[r]+n[r] for r in affected])
+        if any(changes[s]["clarify"] for s in "YN"):expected="clarify"
+        assert affected_effect(changes)==expected
+        primary=effect([y[r]+n[r] for r in owners])
+        if primary!=expected:contrasts[primary,expected]+=1
+    print("including other affected routes",contrasts)
     assert counts=={("C","U","C"):107,("N","U","N"):106,("C","N","C"):3,("Y","U","N"):1}
     print("non-owner changes",counts)
     from p3_pairs import extensions
