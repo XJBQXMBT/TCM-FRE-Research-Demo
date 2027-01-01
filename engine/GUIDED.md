@@ -40,3 +40,26 @@ python -B -X utf8 engine/v1_start.py --check-guided
 当 stop 为 unrecorded，pending 中每项给出问题、条件键、评估范围 assessment_frame、限定 qualifiers 和各自的规则及来源 owners。同名键可以有多个范围。scope 仅用于同一轮内核对分组。限定值是待核条件，不能作为患者已有事实写回。表单 U 表示本次对所列同键问题整体暂缓，不生成观察。若其中仅一项有依据，应先录入该项的具体绑定，再按新一帧补问。证据冲突仍需澄清。单一读法分歧仅允许原内核已指定的鉴别事实。
 
 复核用 --check-transfer。该命令按原答序模拟人工操作，逐步比对本次重算的 Lean 输入帧，并用原签发器批处理匹配的声明式输入。旧对照在第149条停住，交互回放可继续补同次下法的复核。仍缺证时即使显示其他路径的文献，也不要把它视为整组结论。
+## DSH 与 DOT 从追问回查输入
+
+从研究分支根目录运行。接手前记下 git rev-parse HEAD，另开自己的分支。私库替换目录名，勿迁移本机归档。
+
+```sh
+python -B -X utf8 engine/v1_start.py --check-index
+python -B -X utf8 engine/v1_start.py --check-identity
+python -B -X utf8 engine/v1_start.py --check-transfer
+```
+
+1. 用 --check-index 核对条件键范围。词面相同、条文相同或检索命中都不授予同义。已记录的限定和原规则保持有效。
+2. 对有实际输入的表单或澄清步骤，查看 p2_protocol.py 返回的 audit。先查 offered.record_id 和 record_digest，再看 questions 中的 route、source、scope 和 qualifiers。这些字段只说明谁在问。简单问答另走原票据入口。
+3. 同一步 following 对应下一帧。signed_slot 指正负槽，owner_reference 指适配器列出的引用，event_link 指已核对的事件连接，raw_present 只表示能找到原始记录。上述任一项单独都不能证明整条路径成立。是否有文献结果和声明式证书还需分别核对 literature 和 receipts。
+4. unresolved 不能算阴性或已采纳。P2-112 在 1079 个追问归属中有 111 个此类结果，以下按归属计数，同一回答可重复服务多问。
+
+|gap|次数|接手时检查|
+|---|---:|---|
+|not_in_derived_receipts|65|第76条中 63 次有事件但先后关系未记。另 2 次观察同刻异评，保持未知。|
+|state_only|15|第233条共同问题尚无出口，只能复算状态。|
+|ambiguous_row|9|第233条两行共用来源，4 次能回查单独的 documentary_refs，5 次没有。不得按顺序选取或当作具名内服方。|
+|no_verified_reference|22|逐条核对事件、评估、剂次与截止。第29条的仅开立与异剂复查都不能补全该路线。|
+
+整组预期 74 次完成、54 次未记、134 行文献输出（含未结束时可见行）、46 组不同的声明式 Lean 输入包。只用于合成回归，不能把 46 组外推为全部路径的 Lean 证明。
