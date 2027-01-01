@@ -115,6 +115,19 @@ def experiment(jobs,cards,runs):
             timing[title+" shared minus fixed"]+=after-before
         a=finals[sid,"fixed"][1]
         b=finals[sid,"shared"][1]
+        if times[0]!=times[1]:
+            print("delay witness",sid,times,flush=True)
+            for label,seq in [("fixed",a),("shared",b)]:
+                print(label,[(key,"unrecorded" if rid=="U" else "recorded") for key,rid in seq],flush=True)
+            assert [x for x in a if x[1]!="U"]==[x for x in b if x[1]!="U"]
+            assert times[1]==tuple(n+1 for n in times[0])
+            # Removing just one unanswered prompt restores the original first-output prefix.
+            prefix=a[:times[0][0]]
+            delayed=b[:times[1][0]]
+            drops=[j for j,(_,rid) in enumerate(delayed)
+                   if rid=="U" and delayed[:j]+delayed[j+1:]==prefix]
+            assert len(drops)==1
+            print("single extra unknown",delayed[drops[0]][0],"position",drops[0]+1)
         totals["changed"]+=a!=b
         totals["shorter"]+=len(b)<len(a)
         totals["longer"]+=len(b)>len(a)
@@ -126,3 +139,8 @@ def experiment(jobs,cards,runs):
         assert totals[label+" questions"]==946 and totals[label+" U"]==138
         assert totals[label+" added"]==totals[label+" missing"]==0
     assert totals["shorter"]==totals["longer"]==0
+
+    assert timing["first same"]==timing["stable same"]==127
+    assert timing["first later"]==timing["stable later"]==1
+    for label in ("fixed","shared"):
+        assert not timing[label+" extra intermediate frames"] and not timing[label+" withdrawn"]
