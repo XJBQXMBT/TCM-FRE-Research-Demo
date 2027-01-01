@@ -270,12 +270,16 @@ for sid,p,ids in matched:
         pairs.append((sid,dict(p,evidence=rest),a,b))
 split=Counter()
 follow=[]
+terminal=[]
+def answers_for(x):
+    return [x,dict(x,id="counter-"+x["id"],state={"Y":"N","N":"Y"}[x["state"]])]
 for (sid,p,a,b),cert in zip(pairs,issue([p for _,p,_,_ in pairs]),strict=True):
     state,used,key=audit(p,cert)
     assert state=="U" and key in (a["slot"],b["slot"])
     assert a["id"] not in used and b["id"] not in used
     assert directions[cert["rule"],key]!="YN"
     first,other=(a,b) if a["slot"]==key else (b,a)
+    terminal.append(("first-conflict",dict(p,evidence=p["evidence"]+answers_for(first)),first))
     for sign in "YN":
         record=dict(first,state=sign)
         if sign!=first["state"]:record["id"]="counter-"+first["id"]
@@ -291,7 +295,28 @@ for (sid,p,record,other),cert in zip(follow,issue([p for _,p,_,_ in follow]),str
     allowed=directions[cert["rule"],record["slot"]]
     expected=("U",other["slot"]) if record["state"]==allowed else ("N",None)
     assert (state,key)==expected
+    if state=="U":
+        # This receipt already covers an unrecorded second answer.
+        for answer in answers_for(other):
+            terminal.append((answer["state"],dict(p,evidence=p["evidence"]+[answer]),other))
+        terminal.append(("second-conflict",dict(p,evidence=p["evidence"]+answers_for(other)),other))
     branches[record["state"],state]+=1
     print("follow",sid,cert["rule"],record["slot"],record["id"],record["state"],state,key)
 assert len(pairs)==357 and sum(branches.values())==714
 print("follow outcomes",branches)
+finish=Counter()
+for (label,p,focus),cert in zip(terminal,issue([p for _,p,_ in terminal]),strict=True):
+    state,used,key=audit(p,cert)
+    row,=cert["reply"]["rows"]
+    if label.endswith("conflict"):
+        assert (state,key)==("C",focus["slot"]) and row["target"] is None
+        assert all(x["id"] in used for x in answers_for(focus))
+    else:
+        expect="Y" if label in directions[cert["rule"],focus["slot"]] else "N"
+        assert (state,key)==(expect,None)
+        assert Counter(used)==Counter(x["id"] for x in p["evidence"])
+        assert (row["target"] is not None)==(expect=="Y")
+    finish[label,state]+=1
+    print("finish",cert["rule"],label,state,key,used)
+assert len(terminal)==1428
+print("terminal outcomes",finish)
