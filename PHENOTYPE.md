@@ -597,3 +597,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 两库 --pair XU113-068 XU113-071 实跑退出0，含全量 alternatives。五对双向中仅五苓散与茯苓甘草汤四处同前缀一问翻转 UU 至 YN 或 NY。其余四对只见跨位置。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 细分283对同帧未分离的追问缺口。
+## P3-022
+两库 --check-alternatives 退出0，283对未分离中并列命中1，命中与待补80，待补与关闭147，仅见双待补等55。
+公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
+下一步 逐对检查可问的相关事实和实际改变状态的回答。

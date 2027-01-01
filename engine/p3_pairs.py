@@ -40,6 +40,11 @@ def matrix(jobs,cards,runs):
 def extensions(jobs,cards,runs,tasks,outcomes):
     pairs,ids=matrix(jobs,cards,runs)
     found={}
+    probes=defaultdict(dict)
+    for i,run in enumerate(runs):
+        states={ids[x["route"]]:x["state"] for x in run["results"] if x["route"]!="233"}
+        for a,b in combinations(sorted(states),2):
+            probes[a,b].setdefault(states[a]+states[b],(i,None,None,None))
     by_question=defaultdict(dict)
     frames=defaultdict(lambda:defaultdict(dict))
     for i,run in enumerate(runs):
@@ -60,6 +65,7 @@ def extensions(jobs,cards,runs,tasks,outcomes):
             assert set(original)==set(active)
             for a,b in combinations(sorted(active),2):
                 state=active[a]+active[b]
+                probes[a,b].setdefault(state,(i,depth,ticket["key"],sign))
                 if state not in ("YN","NY"):continue
                 by_question[a,b,i,depth,ticket["key"]][sign]=state
                 frames[a,b][i].setdefault(state,(depth,ticket["key"],sign))
@@ -95,15 +101,27 @@ def extensions(jobs,cards,runs,tasks,outcomes):
         return dict(order=[a,b],observed=witnesses,additional=extra,
                     same_question=[(locations[i],d,k,pre,states) for i,d,k,pre,states in direct.get(pair,[])],
                     shared_prefix=[(locations[i],states) for i,states in frames.get(pair,{}).items() if len(states)==2])
+    gaps=Counter()
     levels=Counter()
     for pair in sorted(pairs):
         record=describe(pair)
         n=len(set(record["observed"])&{"YN","NY"})+len(record["additional"])
         level=("no_joint" if not record["observed"] else ("open","one","two")[n])
         levels[level]+=1
+        if level=="open":
+            seen=probes[pair]
+            assert not ({"YN","NY"} & seen.keys())
+            gap=next((label for group,label in [
+                (("YY",),"joint_yes"),(("YU","UY"),"yes_pending"),
+                (("UN","NU"),"pending_closed"),(("UU",),"both_pending"),
+                (("NN",),"both_closed")] if any(x in seen for x in group)),"other")
+            gaps[gap]+=1
+            record["gap"]=gap
+            record["examples"]={state:(locations[i],depth,key,sign) for state,(i,depth,key,sign) in seen.items()}
         if n==2:print("dual",pair,record["same_question"][:1],record["shared_prefix"][:1],list(record["additional"]))
         if query and pair==tuple(sorted(query)):
             print("PAIR",json.dumps(dict(record,level=level),sort_keys=True))
     assert levels==dict(no_joint=5756,open=283,one=61,two=5)
-    print("post-probe levels",levels)
+    assert sum(gaps.values())==283
+    print("post-probe levels",levels,"open by strongest observed states",gaps)
     return found
