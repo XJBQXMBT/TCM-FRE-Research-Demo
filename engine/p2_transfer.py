@@ -38,6 +38,12 @@ verify_bank({sid:cards[end] for sid,_,end in jobs})
 print("hypothetical prefix frames",len(cards),flush=True)
 runs=e.batch(copy.deepcopy(cards),rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 assert len(runs)==len(cards)
+import sys
+if sys.argv[2:]==["--alternatives"]:
+    from p3_alternatives import check
+    check(cards,runs)
+    raise SystemExit(0)
+
 def coverage():
     """Frozen prefix inventory. A displayed key is not evidence of acceptance."""
     from p2_index import catalogue,gaps
