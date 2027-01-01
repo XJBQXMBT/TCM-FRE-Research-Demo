@@ -80,3 +80,24 @@ for c,f in zip(cards,runs):
  try:documentary_links(wrong,c['records'][-1],c)
  except ValueError:continue
  raise AssertionError(('swapped identity accepted', [(r['status'],(r.get('next') or {}).get('key')) for r in wrong]))
+
+from p2_snapshot import SELECTORS233
+checked=Counter()
+for c,f in zip(cards,runs):
+ rows=[r for r in f['results'] if r['route']=='233']
+ if len(rows)!=2:continue
+ for lane in rows[0]['source_trace']['outlets']:
+  if not lane.get('next'):continue
+  key=lane['next']['key']
+  for field in ('anchors','treated','named_formula'):
+   wrong=deepcopy(rows)
+   target,=[x for x in wrong[0]['source_trace']['outlets'] if x['endpoint_id']==lane['endpoint_id']]
+   if field=='anchors':
+    target[field]=[a for a in target[field] if a['location']!=SELECTORS233[key]]
+   else:target[field]=True
+   assert wrong!=rows
+   try:documentary_links(wrong,c['records'][-1],c)
+   except ValueError:checked[key,field]+=1
+   else:raise AssertionError((key,field))
+assert len(checked)==9
+print('pending selector and role challenges refused',sum(checked.values()))

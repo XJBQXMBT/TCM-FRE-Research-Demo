@@ -24,7 +24,7 @@ def compare(card,frame,record,report):
 
 def documentary_links(rows,record,card):
     """Return explicit positive documentary receipt links only, never choose an outlet."""
-    from p2_snapshot import states233
+    from p2_snapshot import states233,SELECTORS233
     expected=states233(card)
     ids={"song233_honey_external":{"honey_text"},
          "song233_pig_material_appendix":{"pig_material","pig_heading"}}
@@ -38,6 +38,12 @@ def documentary_links(rows,record,card):
         if len(lanes)!=2 or {x["endpoint_id"] for x in lanes}!=set(ids):
             raise ValueError("ambiguous endpoint identity")
         for candidate in lanes:
+            if candidate["treated"] is not False or candidate["named_formula"] is not False:
+                raise ValueError("non-documentary use")
+            anchors=[a["location"] for a in candidate["anchors"]]
+            for selector,location in SELECTORS233.items():
+                if anchors.count(location)!=int(selector in ids[candidate["endpoint_id"]]):
+                    raise ValueError("wrong documentary selector")
             question=candidate.get("next")
             if question and question["key"] not in common|ids[candidate["endpoint_id"]]:
                 raise ValueError("foreign documentary question")

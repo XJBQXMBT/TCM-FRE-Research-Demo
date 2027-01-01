@@ -153,10 +153,12 @@ def owners_audit(cards,runs):
     refs[0]=refs[-1]
     assert digest(altered)!=pin
 
+SELECTORS233=dict(honey_text="Song:C3:L234[39,46)",pig_material="Song:C3:L234[52,56)",
+                   pig_heading="Song:C4:L234[108,112)")
+
 def states233(card):
     f=card["frame"]
-    selectors=dict(honey_text="Song:C3:L234[39,46)",pig_material="Song:C3:L234[52,56)",
-                   pig_heading="Song:C4:L234[108,112)")
+    selectors=SELECTORS233
     keys=set("yangming self_sweat urine judgment hard urge".split())|set(selectors)
     seen={k:set() for k in keys}
     for x in card["records"]:
