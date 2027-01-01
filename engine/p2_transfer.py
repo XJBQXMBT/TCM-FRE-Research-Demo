@@ -99,6 +99,35 @@ print("controlled operator answers",word_checks,"keys",len(manual_keys))
 assert word_checks==dict(Y=912,N=1216,U=1216,C=608)
 print("replayed prefix",counts,"outputs",len(rows),"items",len({x[0] for x in rows}))
 
+# Separate public control. Derive the alternate question from a real unknown answer.
+from p2_space import digest
+assert digest(sorted(manual_keys))=="beda810c86092f5201be07cf11ed84a63bcf7c24f8a8ec00f7a4847fa4801306"
+def deferred_control():
+    _,pos,end=next(job for job in jobs if job[0]=="wave2.5")
+    assert pos+1<end
+    card=cards[pos+1]
+    before=copy.deepcopy(card)
+    frame=runs[pos+1]
+    first,_=prompt(card,frame,set())
+    assert first["key"]=="epigastric_pi_soft_on_exam"
+    after,seen,_=respond(card,frame,set(),dict(token=first["token"],answer="未记"))
+    assert after==before==card
+    second,owner=prompt(after,frame,seen)
+    assert second["key"]=="chills_at_selected_review" and second["key"] not in manual_keys
+    assert second["token"]!=first["token"]
+    try:respond(after,frame,seen,dict(token=first["token"],answer="有"))
+    except ValueError:pass
+    else:raise AssertionError("stale answer transferred to another question")
+    for state,terms in operator_words.items():
+        for word in terms.split():
+            updated,seen2,audit=respond(after,frame,seen,dict(token=second["token"],answer=word))
+            assert audit==second and seen2==seen|{signature(owner)}
+            assert updated==reply(before,owner,state)
+            assert all(x["key"]==second["key"] for x in updated["records"][len(before["records"]):])
+    assert digest(sorted(manual_keys|{second["key"]}))=="c2c30927533928be8dffb96cd682c0fd235f8f8d3b5511b0feb0b82a06f83eff"
+    print("separate unknown continuation: 13 answers, stale answer refused, 125-key union")
+deferred_control()
+
 assert blocked==[("prior15.14",4)]
 assert counts==dict(form=503,manual=304,complete=73,**{"still open":54,"clarify":1})
 assert sorted(rows+pending+exits(reference[blocked[0][0]],blocked[0][0]))==expected
