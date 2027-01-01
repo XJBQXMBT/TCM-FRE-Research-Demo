@@ -601,3 +601,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 两库 --check-alternatives 退出0，283对未分离中并列命中1，命中与待补80，待补与关闭147，仅见双待补等55。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 逐对检查可问的相关事实和实际改变状态的回答。
+## P3-023
+两库 --check-alternatives 退出0，283对中42对存在来源外影响、158对有直接改变、83对无相关简答。
+公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
+下一步 核查42对的实际受影响路线和证据绑定，区分提问来源及回答影响。
