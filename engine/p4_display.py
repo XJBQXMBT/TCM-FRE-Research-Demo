@@ -16,8 +16,22 @@ def check_separation(out):
             raise ValueError("display lost its anchor")
     return pending
 
+def anchored(out,frame):
+    expected=declared_positives(frame)
+    if Counter(x["route"] for x in expected)!=Counter(x["route"] for x in out["receipts"]):
+        raise ValueError("receipt inventory")
+    for row in expected:
+        route=row["route"]
+        view,=[x for x in out["literature"] if x["route"]==route]
+        receipt,=[x for x in out["receipts"] if x["route"]==route]
+        if (view["source"]!=e.source_locator(row["source"]) or view["name"]!=row["candidate"]
+            or view["item"]!=row["catalogue"] or view["role"]!="named" or view["formal"] is not False
+            or receipt["rule_sha256"]!=row["rule_sha256"]):
+            raise ValueError("changed documentary identity")
+
 def inspect_display(sid,out,card,frame):
     pending=check_separation(out)
+    anchored(out,frame)
     observations=[r for turn in out["audit"] for r in turn["records"]]
     assert observations==card["records"],sid
     by_id={r["id"]:r for r in observations}
@@ -41,6 +55,22 @@ def inspect_display(sid,out,card,frame):
             else:raise AssertionError((sid,fault))
     for row in declared:
         route=row["route"]
+        for fault in ("omit","paired_source","paired_name","false_approval","role","version"):
+            bad=deepcopy(out)
+            v,=[x for x in bad["literature"] if x["route"]==route]
+            r,=[x for x in bad["receipts"] if x["route"]==route]
+            if fault=="omit":
+                bad["literature"].remove(v)
+                bad["receipts"].remove(r)
+            if fault=="paired_source":v["source"]=r["source"]=dict(v["source"],start=v["source"]["start"]+1)
+            if fault=="paired_name":v["name"]=r["candidate"]="synthetic-substitution"
+            if fault=="false_approval":v["formal"]=True
+            if fault=="role":v["role"]="external"
+            if fault=="version":r["rule_sha256"]="0"*64
+            check_separation(bad)
+            try:anchored(bad,frame)
+            except ValueError:counts["anchor_denied"]+=1
+            else:raise AssertionError((sid,route,fault))
         view,=[x for x in out["literature"] if x["route"]==route]
         receipt,=[x for x in out["receipts"] if x["route"]==route]
         rule=rules[row["catalogue"]]

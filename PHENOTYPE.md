@@ -733,3 +733,8 @@ python -B -X utf8 engine/v1_start.py --check-transfer
 合成引导回放。false_complete、borrow、wrong_source、duplicate在离线检查器中各拒绝18例，未修改默认入口。仅凭展示与回执相等不能排除两者同时被换。
 下一步 检查展示与回执同时替换、整组遗漏能否被独立重建识别。
 python -B -X utf8 engine/v1_start.py --check-transfer
+## P4-024
+双库128会话通过。46张声明式回执各6个联合替换均能通过表面一致检查，回查求值帧拒绝276次。
+整组遗漏、双改出处、双改名称、伪造审定、角色替换和版本替换。离线核查依赖本次重算帧，未声称认证外部事实。
+下一步 按来源适配器区分剩余88个非声明式出口，明确实际用证可核边界。
+python -B -X utf8 engine/v1_start.py --check-transfer
