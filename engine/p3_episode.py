@@ -144,3 +144,22 @@ def experiment(jobs,cards,runs):
     assert timing["first later"]==timing["stable later"]==1
     for label in ("fixed","shared"):
         assert not timing[label+" extra intermediate frames"] and not timing[label+" withdrawn"]
+    from v1_live import declared_positives
+    from v1_receipt import rules,issue,verify
+    work=[]
+    for sid,_,end in jobs:
+        assert finals[sid,"fixed"][0]==finals[sid,"shared"][0]
+        for label in ("fixed","shared"):
+            _,_,frame,_,card=finals[sid,label]
+            for row in declared_positives(frame):
+                rule=rules[row["catalogue"]]
+                packet,trace=e.declared(rule,card)
+                work.append((sid,label,rule,packet,trace,row))
+    receipts={label:Counter() for label in ("fixed","shared")}
+    assert work
+    for (sid,label,rule,packet,trace,row),cert in zip(work,issue([w[3] for w in work]),strict=True):
+        fresh=verify(rule,packet,trace,row,cert)
+        receipts[label][sid,row["route"],digest([fresh,cert])]+=1
+    print("declared receipt counts",[(k,sum(v.values())) for k,v in receipts.items()],flush=True)
+    assert receipts["fixed"]==receipts["shared"]
+    print("identical verified declared receipts",digest(sorted(receipts["fixed"].items())))

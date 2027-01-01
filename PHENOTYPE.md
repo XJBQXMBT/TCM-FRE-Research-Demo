@@ -621,3 +621,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 两库 --check-alternatives 退出0。7处反向关闭均已首问，328帧零重排。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 检查固定与共享策略最终可追溯回执是否逐字段一致，明确验收界限。
+## P3-028
+两库 --check-policy 退出0，固定与共享各46条声明式肯定回执一致，128次停止逐次一致，无新增漏失或多发。
+公开复现 python -B -X utf8 engine/v1_start.py --check-policy
+下一步 对照路线图收口第三阶段并核对阶段交接。
