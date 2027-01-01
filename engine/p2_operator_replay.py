@@ -38,6 +38,7 @@ def verify(jobs,cards,runs,reference):
     linkage=Counter()
     refs233=Counter()
     local76=Counter()
+    unresolved_scope=Counter()
     gaps_seen=Counter()
     count=0
     for sid,pos,end in jobs:
@@ -110,6 +111,21 @@ def verify(jobs,cards,runs,reference):
                 linkage[item["trace"]]+=1
                 if item["trace"]=="unresolved":
                     gaps_seen[item["gap"]]+=1
+                    if item["gap"]=="no_verified_reference":
+                        # Same clock is not same assessment. A ref may name an event, not an input ID.
+                        f0=cards[j+1]["frame"]
+                        assert item["state"]=="U" and record["visible"]<=f0["cutoff"]
+                        scope=(record["assessment"]==f0["assessment"],record["at"]==f0["at"],
+                               bool(record["ref"]))
+                        unresolved_scope[scope]+=1
+                        if item["route"]=="r29_4":
+                            if record["key"]=="gancao_ginger_actually_administered":
+                                assert record["value"]=="OnlyOrdered"
+                            else:
+                                assert record["key"]=="same_dose_full_limb_cold_resolved"
+                                doses=[a["assessment"] for a in cards[j]["records"]
+                                       if a["key"]=="gancao_ginger_actually_administered"]
+                                assert doses and record["ref"] not in doses
                     if item["gap"]=="ambiguous_row":
                         from p2_offer import documentary_links
                         from copy import deepcopy
@@ -186,6 +202,10 @@ def verify(jobs,cards,runs,reference):
         count+=len(out["literature"])
     print("76 local evidence on offered questions",local76)
     assert local76==dict(event_without_relation=63,short_qi=1,vomiting=1)
+    print("unverified scope (same assessment, same time, has ref)",unresolved_scope)
+    assert unresolved_scope=={(False,False,False):12,(True,False,True):3,
+                              (False,False,True):2,(True,True,True):1,
+                              (True,False,False):3,(True,True,False):1}
     print("later trace evidence",linkage)
     print("233 explicit documentary links per ambiguous question",refs233)
     print("unresolved evidence",gaps_seen)
