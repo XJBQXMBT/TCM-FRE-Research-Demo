@@ -28,8 +28,13 @@ def reply(card,r,answer):
     frame=card["frame"]
     recs=list(card["records"])
     if len(recs)+(2 if answer=="C" else 1)>120:raise ValueError("记录上限")
+    # A form may already use a generated name or refer to it as an event.
+    reserved={r.get(k) for r in recs for k in ("id","ref") if isinstance(r.get(k),str)}
+    n=len(recs)+1
     for sign in ("YN" if answer=="C" else answer):
-        recs.append(dict(id=f"live-{len(recs)+1}",key=q["key"],state=sign,
+        while f"live-{n}" in reserved:n+=1
+        reserved.add(f"live-{n}")
+        recs.append(dict(id=f"live-{n}",key=q["key"],state=sign,
                          value=q["value"],ref=None,visible=frame["at"],
                          **{k:frame[k] for k in ("case","course","assessment","at")}))
     return dict(card,records=recs)

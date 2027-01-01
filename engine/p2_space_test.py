@@ -171,3 +171,16 @@ print("Lean vs reply: 484/484 capacity outcomes")
 
 import runpy
 runpy.run_path(str(Path(__file__).with_name("p2_polarity.py")),run_name="__main__")
+
+# A prior operator entry can collide with either half of an automated conflict pair.
+for previous,ref,want in (("custom",None,["live-2","live-3"]),
+                          ("live-2","live-3",["live-4","live-5"]),
+                          ("live-3","live-4",["live-2","live-5"])):
+    card=dict(base,records=[dict(id=previous,ref=ref)])
+    before=deepcopy(card)
+    for sign in "YNUC":
+        result=reply(card,owner,sign)
+        fresh=result["records"][1:]
+        assert [x["id"] for x in fresh]==want[:{"Y":1,"N":1,"U":0,"C":2}[sign]]
+        assert result["records"][:1]==before["records"] and card==before
+print("12 record identity probes: reserved ids and references preserved")
