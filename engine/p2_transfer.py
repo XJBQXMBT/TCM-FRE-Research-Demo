@@ -176,3 +176,5 @@ assert sorted(rows+pending+exits(reference[blocked[0][0]],blocked[0][0]))==expec
 print("pending literary rows (not terminal)",len(pending),"blocked",blocked,"terminal roles",Counter(x[3] for x in rows))
 from p2_operator_replay import verify
 verify(jobs,cards,runs,reference)
+from p3_questions import baseline
+baseline(cards,runs)
