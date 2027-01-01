@@ -33,3 +33,28 @@ for (idx,label),frame,want in zip(labels,runs,expected,strict=True):
     if idx==424:
         assert next(r for r in frame["results"] if r["route"]=="r29_2")["state"]=="Y"
 print("auxiliary and scope checks",len(expected))
+
+# Engine fixtures may contain auxiliary evidence. Only current questions are writable.
+from v1_live import admit_step,json
+from v1_form import options
+from v1_form_test import replay
+from copy import deepcopy
+refused=0
+for idx,aux in [(424,("same_dose_feet_warm","same_dose_hands_still_cold")),
+                (441,("same_assessment_neck_stiffness",))]:
+    pos=labels.index((idx,"omit"))
+    card=cards[pos]
+    frame=runs[pos]
+    saved=deepcopy(card)
+    actual=cards[labels.index((idx,"full"))]["records"][-1]
+    assert actual["key"] in options(frame)
+    assert replay(card,frame,actual)==cards[labels.index((idx,"full"))]
+    for key in aux:
+        assert key not in options(frame)
+        for state in ("Y","N"):
+            try:admit_step(card,frame,json.dumps(dict(actual,key=key,state=state)))
+            except ValueError:refused+=1
+            else:raise AssertionError("unoffered auxiliary accepted")
+            assert card==saved
+assert refused==6
+print("two offered records replayed; six unoffered auxiliary replacements refused")
