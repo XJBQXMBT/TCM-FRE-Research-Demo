@@ -698,3 +698,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 按规则ID和槽位键去重，未合并不同范围的同词。186次删证后必问被删项，反转结果符合实际式中要求。命令逐项打印required及原始记录ID。
 下一步 用实际包生成Lean充要条件，验证全部槽位极性。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-017
+两库严格编译退出0，signedGuard0至42逐项检查公理输出，无sorryAx。
+首次因未使用化简参数被严格拒绝，按需局部化简通过。proof行映射定理编号与槽序。对任意三值赋值证明Python从实包重建的43个表达式肯定当且仅当对应条件表满足。不证明转换器、临床真实性或冲突层。
+下一步 复核每个槽位单独缺失时的下一问和关闭充分条件。
+python -B -X utf8 engine/v1_start.py --check-declared

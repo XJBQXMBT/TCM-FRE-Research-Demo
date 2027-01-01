@@ -147,14 +147,9 @@ print("controls",summary,changes)
 assert len({r for r,k in directions})==43
 print("directions",len(directions),Counter(directions.values()))
 # Specialize the existing proof to the exact RPN expression of the observed packet.
-def check_guard(rule):
-    import os,subprocess,tempfile
-    from pathlib import Path
-    from v1_build import build
-    from plan_data import D
+def expression(rule):
     slots=[s["id"] for s in rule["slots"]]
-    assert len(slots)==len(set(slots))==4 and rule["clause"]==215
-    index=slots.index("explicit_capacity_to_eat")
+    assert len(slots)==len(set(slots))
     terms=[]
     for op in rule["guardExpr"]:
         if op.startswith("atom:"):terms.append(f"(.atom {slots.index(op[5:])})")
@@ -164,6 +159,16 @@ def check_guard(rule):
             b,a=terms.pop(),terms.pop()
             terms.append(f"(.{op} {a} {b})")
     term,=terms
+    return slots,term
+
+def check_guard(rule):
+    import os,subprocess,tempfile
+    from pathlib import Path
+    from v1_build import build
+    from plan_data import D
+    slots,term=expression(rule)
+    assert len(slots)==4 and rule["clause"]==215
+    index=slots.index("explicit_capacity_to_eat")
     guard=Path(__file__).with_name("P3Known.lean").read_text(encoding="utf-8-sig")
     guard+=f"""
 def actual215 : FTIR.Expr := {term}
@@ -175,11 +180,50 @@ theorem actual215Known (v : Nat → FTIR.Ev) :
   exact P3Known.guarded _ {index} v
 #print axioms actual215Known
 """
+    guard+="""
+open FTIR
+theorem bothY (a b : Expr) (v : Nat → Ev) :
+    eval (.and a b) v = .y ↔ eval a v = .y ∧ eval b v = .y := by
+  change meet (eval a v) (eval b v) = .y ↔ _
+  cases eval a v <;> cases eval b v <;> decide
+theorem negY (i : Nat) (v : Nat → Ev) :
+    eval (.neg (.atom i)) v = .y ↔ v i = .n := by
+  change neg (v i) = .y ↔ _
+  cases v i <;> decide
+theorem atomY (i : Nat) (v : Nat → Ev) :
+    eval (.atom i) v = .y ↔ v i = .y := Iff.rfl
+theorem eitherY (i : Nat) (v : Nat → Ev) :
+    eval (.or (.atom i) (.neg (.atom i))) v = .y ↔ v i = .y ∨ v i = .n :=
+  P3Known.known_iff i v
+attribute [local simp] bothY negY atomY eitherY and_assoc and_comm and_left_comm
+"""
+    unique={p["rules"][0]["id"]:p["rules"][0] for _,_,p,_,_ in tasks}
+    assert len(unique)==43
+    for n,(rid,r) in enumerate(sorted(unique.items())):
+        keys,term=expression(r)
+        clauses=[]
+        for i,k in enumerate(keys):
+            states=directions[rid,k]
+            clauses.append("("+" ∨ ".join(f"v {i} = .{s.lower()}" for s in states)+")")
+        rhs=" ∧ ".join(clauses)
+        guard+=f"""
+theorem signedGuard{n} (v : Nat → Ev) :
+    eval {term} v = .y ↔ {rhs} := by
+  simp
+#print axioms signedGuard{n}
+"""
+        print("proof",n,rid,keys)
+    import sys
+    sys.stdout.flush()
     with tempfile.TemporaryDirectory() as tmp:
         lean=os.environ["TCM_LEAN"]
         build(D,tmp,lean)
-        subprocess.run([lean,"-DwarningAsError=true","--stdin"],input=guard,encoding="utf8",
-                       cwd=tmp,env=dict(os.environ,LEAN_PATH=tmp),check=True)
+        output=subprocess.run([lean,"-DwarningAsError=true","--stdin"],input=guard,encoding="utf8",
+                       cwd=tmp,env=dict(os.environ,LEAN_PATH=tmp),stdout=subprocess.PIPE)
+        print(output.stdout)
+        output.check_returncode()
+        assert "sorryAx" not in output.stdout
+        assert all(f"'signedGuard{i}' " in output.stdout for i in range(43))
 
 selected=[p["rules"][0] for label,p,ev,_ in controls if label=="reverse" and ev["slot"]=="explicit_capacity_to_eat"]
 entry,=selected
