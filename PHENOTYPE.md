@@ -708,3 +708,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 closedGuard0至42逐式核对。关闭当且仅当存在明确违反极性的槽位；单纯未记不能充当违反项。已知条件不单独导致关闭。限三值表达式，不含外部冲突处理。
 下一步 验证三值待补的精确刻画及不能单问区分的条件。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-019
+43条三值分类共129个生成定理通过。357个双缺证包全待补，下一问均为缺失且有方向的条件。
+pendingGuard0至42断言未违反又未充分满足时待补。354组双有向，3组有向加已知。有限测试未改默认选问或推断最优。
+下一步 直接复算双缺证首问的正反回答并检验停止和继续依据。
+python -B -X utf8 engine/v1_start.py --check-declared

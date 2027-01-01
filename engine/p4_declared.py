@@ -62,6 +62,7 @@ for index in INDICES:
             tasks.append((sid,rule,packet,depth,answers))
 stats=Counter()
 controls=[]
+matched=[]
 prefixes=Counter()
 transitions=Counter()
 seen=set()
@@ -82,6 +83,7 @@ for (sid,rule,p,d,answers),cert in zip(tasks,issue([t[2] for t in tasks]),strict
     print("step",sid,rule["id"],d,state,key,used)
     if d!=len(answers):continue
     if state=="Y":
+        matched.append((sid,p,set(used)))
         for ev in p["evidence"]:
             if ev["id"] not in used:continue
             opposite=dict(ev,id="counter-"+ev["id"],state={"Y":"N","N":"Y"}[ev["state"]])
@@ -211,6 +213,8 @@ theorem eitherN (i : Nat) (v : Nat → Ev) :
   change join (v i) (neg (v i)) ≠ .n
   cases v i <;> decide
 attribute [local simp] bothN negN atomN eitherN or_assoc or_comm or_left_comm
+theorem undecided (x : Ev) : x = .u ↔ ¬ x = .n ∧ ¬ x = .y := by
+  cases x <;> decide
 """
     unique={p["rules"][0]["id"]:p["rules"][0] for _,_,p,_,_ in tasks}
     assert len(unique)==43
@@ -232,6 +236,10 @@ theorem closedGuard{n} (v : Nat → Ev) :
     eval {term} v = .n ↔ {failures} := by
   simp
 #print axioms closedGuard{n}
+theorem pendingGuard{n} (v : Nat → Ev) :
+    eval {term} v = .u ↔ ¬ ({failures}) ∧ ¬ ({rhs}) := by
+  rw [undecided, closedGuard{n}, signedGuard{n}]
+#print axioms pendingGuard{n}
 """
         print("proof",n,rid,keys)
     import sys
@@ -246,7 +254,25 @@ theorem closedGuard{n} (v : Nat → Ev) :
         assert "sorryAx" not in output.stdout
         assert all(f"'signedGuard{i}' " in output.stdout for i in range(43))
         assert all(f"'closedGuard{i}' " in output.stdout for i in range(43))
+        assert all(f"'pendingGuard{i}' " in output.stdout for i in range(43))
 
 selected=[p["rules"][0] for label,p,ev,_ in controls if label=="reverse" and ev["slot"]=="explicit_capacity_to_eat"]
 entry,=selected
 check_guard(entry)
+
+# Pair omissions. Each one-answer restoration already occurs in the single deletion ledger.
+from itertools import combinations
+pairs=[]
+assert len(matched)==46
+for sid,p,ids in matched:
+    for a,b in combinations([x for x in p["evidence"] if x["id"] in ids],2):
+        rest=[x for x in p["evidence"] if x["id"] not in (a["id"],b["id"])]
+        pairs.append((sid,dict(p,evidence=rest),a,b))
+split=Counter()
+for (sid,p,a,b),cert in zip(pairs,issue([p for _,p,_,_ in pairs]),strict=True):
+    state,used,key=audit(p,cert)
+    assert state=="U" and key in (a["slot"],b["slot"])
+    assert a["id"] not in used and b["id"] not in used
+    assert directions[cert["rule"],key]!="YN"
+    split["known plus signed" if any(directions[cert["rule"],x["slot"]]=="YN" for x in (a,b)) else "two signed"]+=1
+print("double omission",len(pairs),split)
