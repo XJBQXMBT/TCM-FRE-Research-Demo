@@ -122,3 +122,23 @@ for c,f in zip(cards,runs):
   else:raise AssertionError(case)
 assert len(singles)==6 and set(singles.values())=={15}
 print('common pending 233 controls',singles)
+
+from p2_offer import following,digest
+guards=Counter()
+for c,f in zip(cards,runs):
+ rows=[r for r in f['results'] if r['route']=='233']
+ if len(rows)!=1:continue
+ row,=rows
+ rec=c['records'][-1]
+ report=dict(record_digest=digest(rec),record_id=rec['id'],assessment_frame=c['frame'],
+             questions=[dict(route='233',source=e.source_locator(row['source']),scope='probe')])
+ assert following(c,f,rec,report)[0]['gap']=='state_only'
+ for case in ('outlets','duplicate','status'):
+  wrong=deepcopy(row)
+  if case=='outlets':wrong['source_trace']['outlets']=[dict(endpoint_id='foreign')]
+  if case=='status':wrong['status']='complete'
+  try:following(c,dict(results=[wrong]*(2 if case=='duplicate' else 1)),rec,report)
+  except ValueError:guards[case]+=1
+  else:raise AssertionError(case)
+assert guards==dict(outlets=15,duplicate=15,status=15)
+print('following 233 guards',guards)

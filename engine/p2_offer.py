@@ -104,6 +104,13 @@ def following(card,frame,record,report):
         rows=[r for r in frame["results"] if r["route"]==route and
               digest(e.source_locator(r["source"]))==digest(question["source"])]
         item=dict(route=route,scope=question["scope"],match_count=len(rows),trace="unresolved")
+        common_states=None
+        if route=="233" and rows:
+            from p2_snapshot import states233
+            values={v for k,v in states233(card).items() if k in COMMON233}
+            if values=={"U"} or values=={"Y","U"}:
+                if len(rows)!=1:raise ValueError("premature documentary branching")
+                common_states=pending233(rows[0],card)
         if len(rows)==1:
             row=rows[0]
             item.update(state=row["state"],next_key=(row.get("next") or {}).get("key"))
@@ -129,9 +136,7 @@ def following(card,frame,record,report):
             elif len(rows)>1:item["gap"]="ambiguous_row"
             elif route=="233":
                 from p2_snapshot import states233
-                states=states233(card)
-                if rows[0].get("status")=="ask" and not rows[0]["source_trace"]["outlets"]:
-                    states=pending233(rows[0],card)
+                states=common_states or states233(card)
                 if states!=(rows[0].get("source_trace") or rows[0])["states"]:
                     raise ValueError("state reconstruction mismatch")
                 item["gap"]="state_only"
