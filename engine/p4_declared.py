@@ -61,6 +61,7 @@ for index in INDICES:
             packet,_=e.declared(rule,card)
             tasks.append((sid,rule,packet,depth,answers))
 stats=Counter()
+controls=[]
 prefixes=Counter()
 transitions=Counter()
 seen=set()
@@ -80,6 +81,15 @@ for (sid,rule,p,d,answers),cert in zip(tasks,issue([t[2] for t in tasks]),strict
     prefixes[state]+=1
     print("step",sid,rule["id"],d,state,key,used)
     if d!=len(answers):continue
+    if state=="Y":
+        for ev in p["evidence"]:
+            if ev["id"] not in used:continue
+            opposite=dict(ev,id="counter-"+ev["id"],state={"Y":"N","N":"Y"}[ev["state"]])
+            assert opposite["id"] not in used
+            for label,change in [("same",{}),("foreign",dict(episode="other-course")),
+                                 ("late",dict(visible=p["scope"]["cutoff"]+1))]:
+                probe=dict(p,evidence=p["evidence"]+[dict(opposite,**change)])
+                controls.append((label,probe,opposite,cert))
     seen.add(rule["id"])
     stats[state]+=1
     stats["links"]+=len(used)
@@ -88,3 +98,14 @@ for (sid,rule,p,d,answers),cert in zip(tasks,issue([t[2] for t in tasks]),strict
 assert len(seen)==43 and stats==dict(Y=46,N=7,U=53,links=223,pending_without_single_change=0)
 print("declared end frames",len(seen),stats)
 print("step frames",len(tasks),prefixes,"transitions",transitions)
+summary=Counter()
+for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in controls]),strict=True):
+    state,used,key=audit(probe,result)
+    if label=="same":
+        assert state=="C" and key==opposite["slot"] and opposite["id"] in used
+        assert result["reply"]["rows"][0]["target"] is None
+    else:
+        assert result==original and opposite["id"] not in used
+    summary[label]+=1
+assert summary==dict(same=186,foreign=186,late=186)
+print("controls",summary)
