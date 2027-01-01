@@ -196,6 +196,21 @@ theorem eitherY (i : Nat) (v : Nat → Ev) :
     eval (.or (.atom i) (.neg (.atom i))) v = .y ↔ v i = .y ∨ v i = .n :=
   P3Known.known_iff i v
 attribute [local simp] bothY negY atomY eitherY and_assoc and_comm and_left_comm
+theorem bothN (a b : Expr) (v : Nat → Ev) :
+    eval (.and a b) v = .n ↔ eval a v = .n ∨ eval b v = .n := by
+  change meet (eval a v) (eval b v) = .n ↔ _
+  cases eval a v <;> cases eval b v <;> decide
+theorem negN (i : Nat) (v : Nat → Ev) :
+    eval (.neg (.atom i)) v = .n ↔ v i = .y := by
+  change neg (v i) = .n ↔ _
+  cases v i <;> decide
+theorem atomN (i : Nat) (v : Nat → Ev) :
+    eval (.atom i) v = .n ↔ v i = .n := Iff.rfl
+theorem eitherN (i : Nat) (v : Nat → Ev) :
+    eval (.or (.atom i) (.neg (.atom i))) v ≠ .n := by
+  change join (v i) (neg (v i)) ≠ .n
+  cases v i <;> decide
+attribute [local simp] bothN negN atomN eitherN or_assoc or_comm or_left_comm
 """
     unique={p["rules"][0]["id"]:p["rules"][0] for _,_,p,_,_ in tasks}
     assert len(unique)==43
@@ -206,11 +221,17 @@ attribute [local simp] bothY negY atomY eitherY and_assoc and_comm and_left_comm
             states=directions[rid,k]
             clauses.append("("+" ∨ ".join(f"v {i} = .{s.lower()}" for s in states)+")")
         rhs=" ∧ ".join(clauses)
+        failures=" ∨ ".join(f"v {i} = .{'n' if directions[rid,k]=='Y' else 'y'}"
+                           for i,k in enumerate(keys) if directions[rid,k]!="YN")
         guard+=f"""
 theorem signedGuard{n} (v : Nat → Ev) :
     eval {term} v = .y ↔ {rhs} := by
   simp
 #print axioms signedGuard{n}
+theorem closedGuard{n} (v : Nat → Ev) :
+    eval {term} v = .n ↔ {failures} := by
+  simp
+#print axioms closedGuard{n}
 """
         print("proof",n,rid,keys)
     import sys
@@ -224,6 +245,7 @@ theorem signedGuard{n} (v : Nat → Ev) :
         output.check_returncode()
         assert "sorryAx" not in output.stdout
         assert all(f"'signedGuard{i}' " in output.stdout for i in range(43))
+        assert all(f"'closedGuard{i}' " in output.stdout for i in range(43))
 
 selected=[p["rules"][0] for label,p,ev,_ in controls if label=="reverse" and ev["slot"]=="explicit_capacity_to_eat"]
 entry,=selected

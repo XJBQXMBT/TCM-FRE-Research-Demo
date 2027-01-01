@@ -703,3 +703,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 首次因未使用化简参数被严格拒绝，按需局部化简通过。proof行映射定理编号与槽序。对任意三值赋值证明Python从实包重建的43个表达式肯定当且仅当对应条件表满足。不证明转换器、临床真实性或冲突层。
 下一步 复核每个槽位单独缺失时的下一问和关闭充分条件。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-018
+43个关闭充要条件与43个肯定充要条件双库严格编译通过。
+closedGuard0至42逐式核对。关闭当且仅当存在明确违反极性的槽位；单纯未记不能充当违反项。已知条件不单独导致关闭。限三值表达式，不含外部冲突处理。
+下一步 验证三值待补的精确刻画及不能单问区分的条件。
+python -B -X utf8 engine/v1_start.py --check-declared
