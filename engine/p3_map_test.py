@@ -56,3 +56,11 @@ assert set(preview["questions"][0]["outcomes"]["N"]["pending"])=={b}
 lines=explain(preview)
 assert lines.count("待核 ")==2 and lines.count("该路关闭")==2 and "先澄清" in lines
 print(lines)
+
+from p3_map import effect
+assert preview["questions"][0]["effect"]=="opposite"
+assert first["effect"]==second["effect"]=="joint"
+for pairs,want in [(["YY"],"known_only"),(["UU"],"unchanged"),(["YN"],"single"),
+                   (["UN","YN"],"mixed"),(["CN","NU"],"clarify"),(["NY","UN"],"opposite")]:
+    assert effect(pairs)==effect(pairs[::-1])==want
+print("direction categories checked, owner order irrelevant")

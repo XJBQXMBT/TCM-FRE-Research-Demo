@@ -9,6 +9,27 @@ def solve(cards):
     return e.batch(deepcopy(cards),rs,cat,shutil.which("lean"),True,True,
                    e.old15(),e.temporal_registrations())
 
+def effect(pairs):
+    """Classify aligned owner results only. No clinical preference or scoring."""
+    values=set(pairs)
+    if not values or any(len(x)!=2 or set(x)-set("YNU") for x in values):
+        return "clarify"
+    if values=={"YY"}:return "known_only"
+    if any(x in values for x in ("NY","NU")) and any(x in values for x in ("YN","UN")):
+        return "opposite"
+    if all(x[0]==x[1] for x in values):return "unchanged"
+    if len(pairs)==1:return "single"
+    if len(values)==1 and "N" in next(iter(values)):return "joint"
+    return "mixed"
+
+LABELS={"known_only":"只需明确记录，正反均满足本问所属路线",
+        "opposite":"可鉴别，正反回答分别关闭不同路线",
+        "joint":"共同筛选，多条路线同向变化",
+        "single":"单路补证，不足以比较两方",
+        "mixed":"不同路线反应不同，需逐条查看",
+        "unchanged":"正反均未改变所属路线间的差异",
+        "clarify":"需澄清，暂不比较"}
+
 def explore(card,frame,prior=()):
     snapshot=digest([card,frame])
     questions,stop=walk_unknown(card,frame,prior)
@@ -38,7 +59,12 @@ def explore(card,frame,prior=()):
                     pending[route]=q.get("text") or q["key"]
             changes[sign]=dict(owners=states,pending=pending,clarify=any(r["state"] in ("C","X") for r in f["results"]))
         changes["U"]=dict(next_key=questions[i+1]["key"] if i+1<len(questions) else None)
-        result.append(dict(key=t["key"],question=t["question"],outcomes=changes))
+        pairs=[]
+        for (a,y),(b,n) in zip(changes["Y"]["owners"],changes["N"]["owners"],strict=True):
+            if a!=b:raise ValueError("misaligned owners")
+            pairs.append(y+n)
+        role="clarify" if any(changes[k]["clarify"] for k in "YN") else effect(pairs)
+        result.append(dict(key=t["key"],question=t["question"],outcomes=changes,effect=role))
     if digest([card,frame])!=snapshot:raise ValueError("input changed")
     return dict(simulation_only=True,after_all_unknown=stop,questions=result)
 
@@ -49,6 +75,7 @@ def explain(preview):
     questions=preview["questions"]
     for i,q in enumerate(questions):
         out.append(("当前可问" if not i else "前面各问均未记时可问")+"　"+q["question"])
+        out.append("  "+LABELS[q["effect"]])
         for sign,word in (("Y","有"),("N","无"),("C","冲突")):
             branch=q["outcomes"][sign]
             out.append("  "+word+("（先澄清）" if branch["clarify"] else ""))

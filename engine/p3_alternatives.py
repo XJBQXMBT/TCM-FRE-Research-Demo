@@ -58,3 +58,8 @@ def check(cards,runs):
     assert len(same)==1 and same[0][1]==0 and same[0][3][0][1]=="YYC"
     assert split=={"thirst_observed_73":4,"actual_sweat":2}
     assert digest(ledger)=="edb2c8e63d6ac086b301c1d8a27753e4e95ecd76b3d55838600d2388594c9cc4"
+
+    from p3_map import effect
+    roles=Counter(effect([v[:2] for _,v in owners]) for _,_,_,owners in ledger)
+    print("owner effects",roles)
+    assert roles==dict(single=448,joint=114,opposite=6,known_only=1)
