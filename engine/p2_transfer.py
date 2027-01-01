@@ -51,7 +51,7 @@ if sys.argv[2:]==["--policy"]:
     raise SystemExit(0)
 if sys.argv[2:]==["--alternatives"]:
     from p3_alternatives import check
-    check(cards,runs)
+    check(cards,runs,jobs)
     raise SystemExit(0)
 
 def coverage():

@@ -2,7 +2,7 @@
 from collections import Counter
 from p3_map import walk_unknown,respond,solve,digest,e
 
-def check(cards,runs):
+def check(cards,runs,jobs):
     tasks=[]
     variants=[]
     for i,(card,frame) in enumerate(zip(cards,runs,strict=True)):
@@ -90,3 +90,6 @@ def check(cards,runs):
     assert changes["opposite first"]==6 and changes["opposite reorder"]==0
     assert changes["alternative exists"]==104
     print("isolated question order, fresh prefixes only",changes)
+
+    from p3_pairs import extensions
+    extensions(jobs,cards,runs,tasks,outcomes)
