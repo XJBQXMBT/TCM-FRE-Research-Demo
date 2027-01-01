@@ -1,6 +1,6 @@
 """Synthetic human operator interface; never accepts a model callback."""
 import sys,json
-from p2_protocol import session,NORMAL,FORM_REQUEST
+from p2_protocol import session,NORMAL,FORM_REQUEST,MAP_REQUEST
 
 def literature(card,frame):
     from v1_anchor import inspect
@@ -22,9 +22,10 @@ def guided(words,read=input,show=print,*,clock=None):
     def ask(q):
         show(q["question"])
         while True:
-            try:a=read("有 / 无 / 未记 / 冲突，/form 录入已有记录，输入 / 结束 > ").strip()
+            try:a=read("有 / 无 / 未记 / 冲突，/map 预览，/form 录入已有记录，输入 / 结束 > ").strip()
             except EOFError:return None
             if a=="/":return None
+            if a=="/map":return MAP_REQUEST
             if a=="/form":return FORM_REQUEST
             if a in NORMAL:return dict(token=q["token"],answer=a)
             show("请按提示作答")

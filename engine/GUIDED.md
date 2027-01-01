@@ -71,3 +71,5 @@ python -B -X utf8 engine/v1_start.py --check-transfer
 - Y、N、C 分别模拟肯定、否定、冲突，由现有引擎重算。owners 只列本次问题的所属路线和模拟后状态，不声称覆盖所有间接影响。clarify 为真时须先澄清。
 - U 不写记录，next_key 是下一个可简答键。没有下一项时看 after_all_unknown。form 或 no_more_simple 表示转结构化入口复核，不等于所有路径关闭。
 - 不保存模拟事实，不签发结果回执，不改变 --guided 的默认顺序。此模式先支持起始卡，不是诊疗建议。
+
+在 --guided 的简答提示处输入 /map 即可用当前记录预览，然后继续回答原问题。试运行 `python -B -X utf8 engine/v1_start.py --guided 项背强`，依次输入 有、有、/map，核对第14、31条汗出问题的方向。也可用 --check-map 自动核对。仅在合成研究问答使用，未记的旧问题不自动恢复。记录空间不足以模拟冲突时不预览。

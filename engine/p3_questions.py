@@ -4,12 +4,12 @@ from p2_space import prompt,NeedsStructure,digest
 from p2_protocol import respond
 from v1_live import signature
 
-def walk_unknown(card,frame):
+def walk_unknown(card,frame,prior=()):
     if any(r["state"] in ("C","X") for r in frame["results"]):
         return [],"clarify"
     if not any(r.get("next") for r in frame["results"]):
         return [],"complete"
-    seen=set()
+    seen=set(prior)
     options=[]
     original=digest(card)
     while True:

@@ -32,3 +32,20 @@ assert first["key"]=="taiyang_context"
 assert first["outcomes"]["U"]["next_key"]==second["key"]=="epigastrium_pi_explicit"
 assert all(q["outcomes"]["C"]["clarify"] for q in (first,second))
 print("unknown advances, conflicts stop, no real observations submitted")
+
+import json
+from p2_guided import guided
+def guided_preview(cues,answers):
+    lines=iter([*answers,"/map","/"])
+    previews=[]
+    def show(*parts):
+        if str(parts[0]).startswith("仅合成预览"):previews.append(json.loads(parts[1]))
+    result=guided(cues,lambda _:next(lines),show)
+    assert result["stop"]=="quit" and len(result["audit"])==len(answers)
+    assert not result["receipts"] and len(previews)==1
+    return result,previews[0]
+result,again=guided_preview(["项背强"],["有","有"])
+assert again==preview and sum(len(a["records"]) for a in result["audit"])==2
+result,remaining=guided_preview(["心下痞满","项背强"],["未记"])
+assert remaining["questions"]==[second] and not result["audit"][0]["records"]
+print("guided map preserves prior observations and deferrals")

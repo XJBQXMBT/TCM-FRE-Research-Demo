@@ -5,6 +5,7 @@ from v1_live import start,e,rs,cat,positive_receipts
 from p2_registry import registry
 
 FORM_REQUEST=object()
+MAP_REQUEST=object()
 WORDS={"Y":("Y","有","是"),"N":("N","无","没有","否"),"U":("U","未记","不清楚","不知道"),"C":("C","冲突")}
 NORMAL={word:k for k,words in WORDS.items() for word in words}
 
@@ -121,6 +122,15 @@ def session(seeds,ask,*,proposal_only=None,trusted_prefix=(),form_io=None,clock=
                 if ticket["key"] not in book:raise ValueError("unregistered question")
                 if len(card["records"])>=120:return stop("limit")
                 data=ask(question(ticket))
+                if data is MAP_REQUEST:
+                    from p3_map import explore
+                    if len(card["records"])>=119:
+                        form_io[1]("剩余空间不足以安全预览冲突。")
+                        continue
+                    preview=explore(card,frame,seen)
+                    form_io[1]("仅合成预览，未写入。Y 有、N 无、U 未记、C 冲突。",
+                               json.dumps(preview,ensure_ascii=False))
+                    continue
                 if data is FORM_REQUEST:
                     from p2_space import NeedsStructure
                     raise NeedsStructure("manual record")

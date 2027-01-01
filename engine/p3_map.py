@@ -9,11 +9,11 @@ def solve(cards):
     return e.batch(deepcopy(cards),rs,cat,shutil.which("lean"),True,True,
                    e.old15(),e.temporal_registrations())
 
-def explore(card,frame):
+def explore(card,frame,prior=()):
     snapshot=digest([card,frame])
-    questions,stop=walk_unknown(card,frame)
+    questions,stop=walk_unknown(card,frame,prior)
     variants=[]
-    seen=set()
+    seen=set(prior)
     for t in questions:
         for sign in "YNC":
             updated,_,proof=respond(card,frame,seen,dict(token=t["token"],answer=sign))
