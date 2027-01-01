@@ -89,6 +89,29 @@ def documentary_links(rows,record,card):
                 links.append(ep)
     return sorted(links)
 
+def condition76(row,record,card):
+    """Expose local evidence only, without asserting derivation or applicability."""
+    from p2_scoped_refs import eligible
+    key=record["key"]
+    event={"actual_sweating_procedure":"sweat","actual_emesis_procedure":"emesis",
+           "actual_purgation_procedure":"purge"}.get(key)
+    observation={"observed_short_qi":"short_qi","actual_vomiting":"vomiting"}.get(key)
+    name=event or observation
+    if not name:return None
+    cond=row["source_trace"]["conditions"].get(name)
+    if not cond:return None
+    uid=record["id"]
+    f=card["frame"]
+    if not eligible(f,record) or record["ref"] is not None:return None
+    if event:
+        if record["state"]!="Y" or record["value"]!="documented_completed":return None
+        if cond["state"]=="U" and cond["events"].get(uid)=={"Y":[],"N":[]}:
+            return dict(condition=name,kind="event_without_relation",state="U")
+    elif (record["assessment"]==f["assessment"] and record["at"]==f["at"]
+          and record["value"]=="direct_observation" and [uid] in cond["refIds"][record["state"]]):
+        return dict(condition=name,kind="local_observation",state=cond["state"])
+    return None
+
 def following(card,frame,record,report):
     """Read the subsequent verifier frame. Never infer use from the prompt or a state change."""
     from p2_snapshot import embedded,EVENT,bound_event,bound_raw
@@ -143,6 +166,7 @@ def following(card,frame,record,report):
                 item["reconstructed_state"]=states.get(record["key"])
             elif route in ("r76_5","r76_7","r76_8"):
                 item["gap"]="not_in_derived_receipts"
+                item["local_condition"]=condition76(rows[0],record,card)
             else:item["gap"]="no_verified_reference"
         result.append(item)
     return result

@@ -142,3 +142,26 @@ for c,f in zip(cards,runs):
   else:raise AssertionError(case)
 assert guards==dict(outlets=15,duplicate=15,status=15)
 print('following 233 guards',guards)
+
+from p2_offer import condition76
+from p2_scoped_refs import references
+cards=[]
+for i in INDICES:
+ s=sessions[i][1]
+ if any(a and a['key']=='actual_sweating_procedure' for a in s['answers']):
+  cards.extend(dict(s['initial'],records=[b for b in s['answers'][:n+1] if b]) for n,a in enumerate(s['answers']) if a)
+runs=e.batch(cards,rs,cat,shutil.which('lean'),True,True,e.old15(),e.temporal_registrations())
+local=Counter()
+for card,frame in zip(cards,runs,strict=True):
+ for row in frame['results']:
+  if row['route'] not in ('r76_5','r76_7','r76_8'):continue
+  rec=card['records'][-1]
+  if rec['id'] in references(row):continue
+  found=condition76(row,rec,card)
+  if not found:continue
+  local[found['kind']]+=1
+  for changes in [dict(course='foreign'),dict(visible=card['frame']['cutoff']+1),
+                  dict(id='foreign'),dict(value='foreign'),dict(state='N' if rec['state']=='Y' else 'Y')]:
+   assert condition76(row,dict(rec,**changes),card) is None
+print('76 local records outside derived references, all frame rows',local)
+assert local==dict(event_without_relation=63,local_observation=8)
