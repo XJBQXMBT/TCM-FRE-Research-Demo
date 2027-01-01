@@ -1,13 +1,13 @@
 """Frozen synthetic §13. A scope probe, not a formula selection benchmark."""
 from v1_cohort import sessions
-from v1_receipt import issue,rules,e
+from v1_receipt import issue,rules,e,verify
 from copy import deepcopy
 
 sid,session=sessions[0]
 assert sid=="wave1.1"
 card=dict(session["initial"],records=[x for x in session["answers"] if x])
 rule=rules["XU113-001"]
-base,_=e.declared(rule,card)
+base,trace=e.declared(rule,card)
 r,=base["rules"]
 assert r["clause"]==13 and r["scopeExpr"]==["top"]
 keys=[s["id"] for s in r["slots"]]
@@ -25,7 +25,6 @@ for i,ev in enumerate(base["evidence"]):
         want="N" if field=="state" else "C" if field=="conflict" else "Y" if field=="visible" and val==q["cutoff"] else "U"
         cases[i,field,val]=(p,want)
 certs=issue([p for p,want in cases.values()])
-print(certs[0]["reply"].keys())
 from collections import Counter
 counts=Counter()
 for (label,(p,want)),cert in zip(cases.items(),certs,strict=True):
@@ -50,3 +49,22 @@ for (label,(p,want)),cert in zip(cases.items(),certs,strict=True):
     counts[want]+=1
 assert counts=={"Y":6,"N":5,"C":5,"U":55}
 print(sid,r["id"],[x["id"] for x in base["evidence"]],counts)
+
+original=certs[0]
+archive=e.evaluate_reply(rule,base,trace,original["reply"],True)
+assert verify(rule,base,trace,archive,original)==archive
+for field in ("source","wrong_existing_id","missing_id","extra_id","trace","cutoff"):
+    bad=deepcopy(original)
+    result,=bad["reply"]["rows"]
+    ids=result["slots"][0]["positiveIds"]
+    supplied=deepcopy(archive)
+    if field=="source":result["source"]["start"]+=1
+    if field=="wrong_existing_id":ids[0]=result["slots"][1]["positiveIds"][0]
+    if field=="missing_id":ids.clear()
+    if field=="extra_id":ids.append("foreign")
+    if field=="trace":supplied["source_trace"][0]["assessment"]="foreign"
+    if field=="cutoff":bad["cutoff"]+=1
+    try:verify(rule,base,trace,supplied,bad)
+    except ValueError:continue
+    raise AssertionError(("substitution accepted",field))
+print("six substitutions rejected with unchanged candidate")

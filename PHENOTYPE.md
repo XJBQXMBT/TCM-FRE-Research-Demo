@@ -665,3 +665,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 P4-004公开CI 22项成功。新增双库逐字段对照71例均通过，Y6 N5 U55 C5。
 公开复现 python -B -X utf8 engine/v1_start.py --check-consumption
 下一步 按真实可用问题和不同首选设计隔离合成排序对照，不回填冻结库。
+## P4-010
+双库71项对照及六个保持方名的替换拒绝均通过。同步文件仅保留自己一行，历史已核存HANDOFF。
+公开复现 python -B -X utf8 engine/v1_start.py --check-consumption
+下一步 不造排序答案。下一项按现有声明式包逐规则核对证据消费和停止依据，§156留DSH。
