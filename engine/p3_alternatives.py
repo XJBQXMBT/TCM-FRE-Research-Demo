@@ -7,24 +7,27 @@ def check(cards,runs):
     variants=[]
     for i,(card,frame) in enumerate(zip(cards,runs,strict=True)):
         tickets,_=walk_unknown(card,frame)
-        if len(tickets)<2:continue
         seen=set()
         for j,ticket in enumerate(tickets):
-            if j:
-                tasks.append((i,j,ticket))
-                for sign in "YNC":
-                    updated,_,_=respond(card,frame,seen,dict(token=ticket["token"],answer=sign))
-                    fresh=updated["records"][len(card["records"]):]
-                    assert all(x["key"]==ticket["key"] for x in fresh)
-                    assert "".join(x["state"] for x in fresh)==("YN" if sign=="C" else sign)
-                    variants.append(updated)
+            tasks.append((i,j,ticket))
+            for sign in "YNC":
+                updated,_,_=respond(card,frame,seen,dict(token=ticket["token"],answer=sign))
+                fresh=updated["records"][len(card["records"]):]
+                assert all(x["key"]==ticket["key"] for x in fresh)
+                assert "".join(x["state"] for x in fresh)==("YN" if sign=="C" else sign)
+                variants.append(updated)
             _,seen,_=respond(card,frame,seen,dict(token=ticket["token"],answer="U"))
-    assert len(set(i for i,_,_ in tasks))==104 and len(tasks)==241
-    print("104 eligible prefixes, 241 later questions, solving",len(variants),flush=True)
+    assert len({i for i,j,_ in tasks if j})==104 and sum(j>0 for i,j,_ in tasks)==241
+    assert len(tasks)==569 and len({i for i,_,_ in tasks})==328
+    print("328 eligible prefixes, 328 first and 241 later questions, solving",len(variants),flush=True)
     outcomes=solve(variants)
     assert len(outcomes)==3*len(tasks)
     evidence=Counter()
+    first=Counter()
+    later=Counter()
     distinct=set()
+    split=Counter()
+    ledger=[]
     route_pairs=set()
     for k,(i,j,ticket) in enumerate(tasks):
         rows=outcomes[3*k:3*k+3]
@@ -36,9 +39,22 @@ def check(cards,runs):
                 states.append(row["state"])
             choices.append("".join(states))
             distinct.add((ticket["key"],route))
-        evidence[tuple(sorted(choices))]+=1
+        group=tuple(sorted(choices))
+        evidence[group]+=1
+        (later if j else first)[group]+=1
+        owners=sorted((source[0],state) for source,state in zip(ticket["sources"],choices,strict=True))
+        ledger.append((i,j,ticket["key"],owners))
+        if any(x[0]=="N" and x[1] in "YU" for x in choices) and any(
+                x[1]=="N" and x[0] in "YU" for x in choices):
+            split[ticket["key"]]+=1
         if len(set(choices))>1:
             route_pairs.add(tuple(sorted(t[0] for t in ticket["sources"])))
+    print("first",first,"opposite closures",split,"ledger",digest(ledger))
+    assert later=={("UNC",):182,("UNC","UNC"):54,("YNC",):5}
     print("owner states Y/N/C",evidence,"key-route count",len(distinct),"different signatures",len(route_pairs))
     assert all(x.endswith("C") for group in evidence for x in group)
-    assert all(any(x[0]!=x[1] for x in group) for group in evidence)
+    same=[x for x in ledger if all(v[0]==v[1] for _,v in x[3])]
+    print("no yes/no separation",same)
+    assert len(same)==1 and same[0][1]==0 and same[0][3][0][1]=="YYC"
+    assert split=={"thirst_observed_73":4,"actual_sweat":2}
+    assert digest(ledger)=="edb2c8e63d6ac086b301c1d8a27753e4e95ecd76b3d55838600d2388594c9cc4"
