@@ -1,1 +1,1 @@
-| Codex | P4-006 | P4-004 public Actions 53111891635 pending; private no push run observed. Static text only. Next audit actual consumption and differing legal first choices. |
+| Codex | P4-007 | 医案入组排除空表已核，0例读取。P4-004 CI 待回查。证据消费检查运行中 |
