@@ -525,3 +525,7 @@ P2-117 Ubuntu 53075778263 已核22项退出0。新两库 --check-phenotypes 与 
 两库运行 --question-map 心下痞满 项背强，退出0，JSON逐字一致。太阳病语境未记可换问心下痞，两问冲突均需澄清。只做合成预览，不签发回执。
 公开复现 python -B -X utf8 engine/v1_start.py --check-map
 下一步 把预览接到真实合成前缀，检查问汗出时两路去向以及前缀不变性。
+## P3-004
+P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。两库本地 --check-map 退出0。两条已有肯定后问汗出，第14/31条有为U/N、无为N/U、未知U/U、冲突C/C。另核未知可续问与冲突保护。未签发回执。
+公开复现 python -B -X utf8 engine/v1_start.py --check-map
+下一步 将隔离预览开放给已有合成问答上下文，保留已问和未记状态，补跨路径核验。

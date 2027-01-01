@@ -25,6 +25,8 @@ def main(words):
         if hashlib.sha256(raw).hexdigest()!="3b4c850caee812ea99e91e48bc47801f48e41e080f932e85b1f5e8f6dc15953f":
             raise SystemExit("冻结包校验失败")
         with zipfile.ZipFile(io.BytesIO(raw)) as z:z.extractall(root)
+        if words==["--check-map"]:
+            return run("p3_map_test.py")
         if words[:1]==["--question-map"]:
             return run("p3_map.py",*words[1:])
         if words==["--check-transfer"]:
