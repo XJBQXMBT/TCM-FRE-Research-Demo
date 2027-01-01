@@ -2,7 +2,7 @@
 from collections import Counter
 from p3_compare import lookup
 from p3_map import walk_unknown,solve,digest
-from v1_live import agenda,signature,admit_step,clarification
+from v1_live import e,agenda,signature,admit_step,clarification
 from v1_form import options
 from p2_guided import literature
 import json
@@ -13,13 +13,14 @@ def fixed(tickets):
 def shared(tickets):
     return max(tickets,key=lambda t:len(t["sources"]))
 
-def episode(initial,records,rank):
+def episode(initial,records,rank,history):
     card=initial
     remaining=list(records)
     deferred=set()
     path=[]
     while True:
         frame=yield card
+        history.append((len(path),card,frame))
         if len(path)>400:raise AssertionError("non-termination")
         def scope(key):
             return key,tuple(sorted(signature(o) for _,group in agenda(frame)
@@ -62,11 +63,12 @@ def episode(initial,records,rank):
 def experiment(jobs,cards,runs):
     cache={digest(c):r for c,r in zip(cards,runs,strict=True)}
     tasks={}
+    histories={}
     finals={}
     extra=0
     for sid,pos,end in jobs:
         for rank in (fixed,shared):
-            it=episode(cards[pos],cards[end]["records"],rank)
+            it=episode(cards[pos],cards[end]["records"],rank,histories.setdefault((sid,rank.__name__),[]))
             tasks[sid,rank.__name__]=(it,next(it))
     while tasks:
         missing={digest(c):c for it,c in tasks.values() if digest(c) not in cache}
@@ -80,11 +82,27 @@ def experiment(jobs,cards,runs):
                 del tasks[key]
     def outlets(card,frame):
         return Counter(digest(x) for x in literature(card,frame))
+    def states(frame):
+        return Counter(digest([x["route"],e.source_locator(x["source"]),x["state"],x.get("candidate"),
+                               x.get("documentary_outlet"),x.get("next")]) for x in frame["results"])
     totals=Counter()
+    timing=Counter()
     for sid,pos,end in jobs:
         gold=outlets(cards[end],runs[end])
+        assert gold
+        times=[]
         for label in ("fixed","shared"):
             reason,path,frame,rest,card=finals[sid,label]
+            assert not rest and states(frame)==states(runs[end])
+            assert Counter(map(digest,card["records"]))==Counter(map(digest,cards[end]["records"]))
+            history=histories[sid,label]
+            snapshots=[(n,outlets(c,f)) for n,c,f in history]
+            assert snapshots[-1][1]==gold
+            timing[label+" extra intermediate frames"]+=sum(bool(o-gold) for _,o in snapshots)
+            timing[label+" withdrawn"]+=sum(bool(a-b) for (_,a),(_,b) in zip(snapshots,snapshots[1:]))
+            first=next(n for n,o in snapshots if o & gold)
+            stable=next(n for j,(n,o) in enumerate(snapshots) if o==gold and all(t==gold for _,t in snapshots[j:]))
+            times.append((first,stable))
             totals[label+" "+reason]+=1
             totals[label+" questions"]+=len(path)
             totals[label+" remaining"]+=len(rest)
@@ -92,10 +110,19 @@ def experiment(jobs,cards,runs):
             observed=outlets(card,frame) if reason in ("complete","unrecorded") else Counter()
             totals[label+" missing"]+=sum((gold-observed).values())
             totals[label+" added"]+=sum((observed-gold).values())
+        for title,(before,after) in zip(("first","stable"),zip(*times)):
+            timing[title+" "+("earlier" if after<before else "later" if after>before else "same")]+=1
+            timing[title+" shared minus fixed"]+=after-before
         a=finals[sid,"fixed"][1]
         b=finals[sid,"shared"][1]
         totals["changed"]+=a!=b
         totals["shorter"]+=len(b)<len(a)
         totals["longer"]+=len(b)>len(a)
     print("paired",len(jobs),"new frames",extra,totals,flush=True)
-    assert len(finals)==256
+    print("offline raw literary position, not published early",timing,flush=True)
+    assert len(finals)==256 and totals["changed"]==4
+    for label in ("fixed","shared"):
+        assert totals[label+" complete"]==74 and totals[label+" unrecorded"]==54
+        assert totals[label+" questions"]==946 and totals[label+" U"]==138
+        assert totals[label+" added"]==totals[label+" missing"]==0
+    assert totals["shorter"]==totals["longer"]==0
