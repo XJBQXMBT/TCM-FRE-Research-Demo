@@ -40,6 +40,11 @@ def matrix(jobs,cards,runs):
 def extensions(jobs,cards,runs,tasks,outcomes):
     pairs,ids=matrix(jobs,cards,runs)
     found={}
+    by_question=defaultdict(set)
+    import sys,json
+    query=sys.argv[3:] if sys.argv[2:3]==["--pair"] else []
+    if query and (len(query)!=2 or tuple(sorted(query)) not in pairs):
+        raise ValueError("requires two distinct named catalogue IDs")
     for k,(i,depth,ticket) in enumerate(tasks):
         original={ids[x["route"]]:x["state"] for x in runs[i]["results"] if x["route"]!="233"}
         for j,sign in enumerate("YN"):
@@ -49,7 +54,9 @@ def extensions(jobs,cards,runs,tasks,outcomes):
             assert set(original)==set(active)
             for a,b in combinations(sorted(active),2):
                 state=active[a]+active[b]
-                if state not in ("YN","NY") or state in pairs[a,b]:continue
+                if state not in ("YN","NY"):continue
+                by_question[a,b,i,depth,ticket["key"]].add(state)
+                if state in pairs[a,b]:continue
                 assert original[a]+original[b]!=state and pairs[a,b]
                 found.setdefault((a,b,state),(i,depth,ticket["key"],sign))
     gained=Counter()
@@ -59,4 +66,33 @@ def extensions(jobs,cards,runs,tasks,outcomes):
         if prior!=after:gained[len(prior),len(after)]+=1
     print("additional directions after one explicit answer",len(found),gained,digest(sorted(found.items())))
     for pair,example in sorted(found.items())[:3]:print("example",pair,example)
+    assert gained=={(0,1):56,(0,2):3}
+    assert digest(sorted(found.items()))=="bf4c77bc6aadfae9c38148871357511abb0c68d8b2a429f1ce527a7965fb2862"
+    direct=defaultdict(list)
+    for (a,b,i,d,k),states in by_question.items():
+        if len(states)==2:direct[a,b].append((i,d,k))
+    print("same prefix and question, opposite full outcomes",sorted(direct))
+    locations={i:(sid,i-pos) for sid,pos,end in jobs for i in range(pos,end+1)}
+    def describe(pair):
+        a,b=pair
+        witnesses=pairs[pair]
+        extra={}
+        for state in ("NY","YN"):
+            if (a,b,state) not in found:continue
+            i,depth,key,sign=found[a,b,state]
+            refs={ids[r["route"]]:r["route"] for r in runs[i]["results"] if r["route"]!="233"}
+            extra[state]=dict(prefix=locations[i],unknown_before=depth,key=key,answer=sign,
+                              routes=[refs[a],refs[b]])
+        return dict(order=[a,b],observed=witnesses,additional=extra,
+                    same_question=[(locations[i],d,k) for i,d,k in direct.get(pair,[])])
+    levels=Counter()
+    for pair in sorted(pairs):
+        record=describe(pair)
+        n=len(set(record["observed"])&{"YN","NY"})+len(record["additional"])
+        level=("no_joint" if not record["observed"] else ("open","one","two")[n])
+        levels[level]+=1
+        if query and pair==tuple(sorted(query)):
+            print("PAIR",json.dumps(dict(record,level=level),sort_keys=True))
+    assert levels==dict(no_joint=5756,open=283,one=61,two=5)
+    print("post-probe levels",levels)
     return found

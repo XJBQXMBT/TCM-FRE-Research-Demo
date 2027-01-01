@@ -49,7 +49,7 @@ if sys.argv[2:]==["--policy"]:
     from p3_episode import experiment
     experiment(jobs,cards,runs)
     raise SystemExit(0)
-if sys.argv[2:]==["--alternatives"]:
+if sys.argv[2:]==["--alternatives"] or sys.argv[2:3]==["--pair"]:
     from p3_alternatives import check
     check(cards,runs,jobs)
     raise SystemExit(0)
