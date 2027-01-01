@@ -33,6 +33,8 @@ for i in INDICES:
         card=dict(card,records=card["records"]+[a])
         cards.append(card)
     jobs.append((sid,pos,len(cards)-1))
+from p2_bank import verify_bank
+verify_bank({sid:cards[end] for sid,_,end in jobs})
 print("hypothetical prefix frames",len(cards),flush=True)
 runs=e.batch(copy.deepcopy(cards),rs,cat,shutil.which("lean"),True,True,e.old15(),e.temporal_registrations())
 assert len(runs)==len(cards)

@@ -54,3 +54,5 @@ if __name__=="__main__":
     except ValueError:pass
     else:raise AssertionError("duplicate policy")
     print("scope pin: reorder accepted, two swaps, missing family and duplicate label rejected")
+    from p2_bank import controls
+    controls()
