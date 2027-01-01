@@ -661,3 +661,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 双库退出0，各策略46回执186槽位关联。28处异首选仅3会话，24均缺、4仅固定可答，无法检验排序收益。
 公开复现 python -B -X utf8 engine/v1_start.py --check-policy
 下一步 增加独立同规则Python核对与证据替换拒绝，回读P4-004 CI。
+## P4-009
+P4-004公开CI 22项成功。新增双库逐字段对照71例均通过，Y6 N5 U55 C5。
+公开复现 python -B -X utf8 engine/v1_start.py --check-consumption
+下一步 按真实可用问题和不同首选设计隔离合成排序对照，不回填冻结库。
