@@ -124,3 +124,41 @@ for (label,probe,opposite,original),result in zip(controls,issue([c[1] for c in 
     summary[label]+=1
 assert summary==dict(same=186,foreign=186,late=186,omit=186,reverse=186)
 print("controls",summary,changes)
+# Specialize the existing proof to the exact RPN expression of the observed packet.
+def check_guard(rule):
+    import os,subprocess,tempfile
+    from pathlib import Path
+    from v1_build import build
+    from plan_data import D
+    slots=[s["id"] for s in rule["slots"]]
+    assert len(slots)==len(set(slots))==4 and rule["clause"]==215
+    index=slots.index("explicit_capacity_to_eat")
+    terms=[]
+    for op in rule["guardExpr"]:
+        if op.startswith("atom:"):terms.append(f"(.atom {slots.index(op[5:])})")
+        elif op=="not":terms.append(f"(.neg {terms.pop()})")
+        else:
+            assert op in ("and","or")
+            b,a=terms.pop(),terms.pop()
+            terms.append(f"(.{op} {a} {b})")
+    term,=terms
+    guard=Path(__file__).with_name("P3Known.lean").read_text(encoding="utf-8-sig")
+    guard+=f"""
+def actual215 : FTIR.Expr := {term}
+theorem actual215Known (v : Nat → FTIR.Ev) :
+    FTIR.eval actual215 v = .y ↔
+    FTIR.eval (.and (.and (.atom {slots.index("yangming_present_context")})
+      (.atom {slots.index("observed_delirious_speech")})) (.atom {slots.index("observed_tidal_fever")})) v = .y ∧
+    (v {index} = .y ∨ v {index} = .n) := by
+  exact P3Known.guarded _ {index} v
+#print axioms actual215Known
+"""
+    with tempfile.TemporaryDirectory() as tmp:
+        lean=os.environ["TCM_LEAN"]
+        build(D,tmp,lean)
+        subprocess.run([lean,"-DwarningAsError=true","--stdin"],input=guard,encoding="utf8",
+                       cwd=tmp,env=dict(os.environ,LEAN_PATH=tmp),check=True)
+
+selected=[p["rules"][0] for label,p,ev,_ in controls if label=="reverse" and ev["slot"]=="explicit_capacity_to_eat"]
+entry,=selected
+check_guard(entry)

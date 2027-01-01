@@ -688,3 +688,8 @@ python -B -X utf8 engine/v1_start.py --check-declared
 bulk-xu042-song215-r215_3 的 oriel-42-note-4 从明确无改成明确有仍命中，删除回到未知，追加反证冲突。这里要求明确记录，不可泛化到其他规则。930个单字段干预含前批558个，不重复累计。
 下一步 将§215四态分叉与既有Lean局部证明及实际回执对照。
 python -B -X utf8 engine/v1_start.py --check-declared
+## P4-015
+两库严格编译通过，actual215Known 仅依赖标准 propext。
+从实跑包后缀式生成Lean表达式，应用P3Known.guarded。阳明语境、谵语、潮热三项合取成立且能食记录明确有或无，恰为该表达式成立条件。冲突在三值求值前拦截，仅有实跑覆盖。未证明Python转换器或医学读法。
+下一步 复核其余规则的正负前件和下一问是否一致，保留独立盲测边界。
+python -B -X utf8 engine/v1_start.py --check-declared
