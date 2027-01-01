@@ -30,6 +30,20 @@ LABELS={"known_only":"只需明确记录，正反均满足本问所属路线",
         "unchanged":"正反均未改变所属路线间的差异",
         "clarify":"需澄清，暂不比较"}
 
+def collateral(frame,updated,ticket):
+    def index(data):
+        rows=data["results"]
+        out={r["route"]:(e.source_locator(r["source"]),r["state"]) for r in rows}
+        if len(out)!=len(rows):raise ValueError("duplicate route and source")
+        return out
+    first,last=index(frame),index(updated)
+    owners={route for route,loc,_ in ticket["sources"]}
+    if (first.keys()!=last.keys() or any(first[r][0]!=last[r][0] for r in first)
+        or any(r not in first or first[r][0]!=loc for r,loc,_ in ticket["sources"])):
+        raise ValueError("changed route scope")
+    return [[route,loc,old,last[route][1]] for route,(loc,old) in first.items()
+            if route not in owners and old!=last[route][1]]
+
 def explore(card,frame,prior=()):
     snapshot=digest([card,frame])
     questions,stop=walk_unknown(card,frame,prior)
@@ -57,7 +71,8 @@ def explore(card,frame,prior=()):
                 q=rows[0].get("next")
                 if rows[0]["state"]=="U" and q:
                     pending[route]=q.get("text") or q["key"]
-            changes[sign]=dict(owners=states,pending=pending,clarify=any(r["state"] in ("C","X") for r in f["results"]))
+            changes[sign]=dict(owners=states,other_changes=collateral(frame,f,t),pending=pending,
+                               clarify=any(r["state"] in ("C","X") for r in f["results"]))
         changes["U"]=dict(next_key=questions[i+1]["key"] if i+1<len(questions) else None)
         pairs=[]
         for (a,y),(b,n) in zip(changes["Y"]["owners"],changes["N"]["owners"],strict=True):
@@ -82,6 +97,8 @@ def explain(preview):
             for route,state in branch["owners"]:
                 hint=branch["pending"].get(route)
                 out.append("    "+route+"　"+labels[state]+("，待核 "+hint if hint and not branch["clarify"] else ""))
+            for route,loc,old,new in branch.get("other_changes",[]):
+                out.append(f"    同次回答另影响 {route}（{loc}）{labels[old]} → {labels[new]}")
         key=q["outcomes"]["U"]["next_key"]
         out.append("  未记　"+("可换问下一项" if key else "保留未知，转表单复核其他条件"))
     return "\n".join(out)

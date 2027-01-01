@@ -605,3 +605,7 @@ P3-003所列 --check-map 在本次才加入，上次实际为 --question-map。�
 两库 --check-alternatives 退出0，283对中42对存在来源外影响、158对有直接改变、83对无相关简答。
 公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
 下一步 核查42对的实际受影响路线和证据绑定，区分提问来源及回答影响。
+## P3-024
+初版字典不可哈希，改按路线索引逐项核定位。两库 --check-map 和 --check-alternatives 均退出0，217次来源外状态变化全部核对。
+公开复现 python -B -X utf8 engine/v1_start.py --check-alternatives
+下一步 复核答有却关闭非提问路线的唯一实例及三个已关闭转冲突实例。

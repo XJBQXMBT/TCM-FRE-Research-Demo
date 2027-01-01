@@ -64,3 +64,22 @@ for pairs,want in [(["YY"],"known_only"),(["UU"],"unchanged"),(["YN"],"single"),
                    (["UN","YN"],"mixed"),(["CN","NU"],"clarify"),(["NY","UN"],"opposite")]:
     assert effect(pairs)==effect(pairs[::-1])==want
 print("direction categories checked, owner order irrelevant")
+
+from p3_map import collateral,explain
+from copy import deepcopy
+other=deepcopy(f)
+other["results"][0]["state"]="N"
+blank={"sources":[]}
+delta,=collateral(f,other,blank)
+assert delta[2:]==["U","N"]
+assert collateral(f,other,{"sources":[(delta[0],delta[1],None)]})==[]
+for bad,ticket in [(f,{"sources":[(delta[0],{"wrong":True},None)]}),
+                   (dict(results=f["results"]*2),blank),
+                   (dict(results=f["results"][:-1]),blank)]:
+    try:collateral(f,bad,ticket)
+    except ValueError:pass
+    else:raise AssertionError("scope change accepted")
+mock=deepcopy(preview)
+mock["questions"][0]["outcomes"]["N"]["other_changes"]=[delta]
+assert delta[0] in explain(mock) and explain(mock)!=explain(preview)
+print("collateral visibility, wrong locator, duplicate and missing routes checked")

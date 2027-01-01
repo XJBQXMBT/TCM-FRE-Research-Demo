@@ -91,5 +91,19 @@ def check(cards,runs,jobs):
     assert changes["alternative exists"]==104
     print("isolated question order, fresh prefixes only",changes)
 
+    from p3_map import collateral
+    counts=Counter()
+    for k,(i,_,ticket) in enumerate(tasks):
+        for j,sign in enumerate("YNC"):
+            result=outcomes[3*k+j]
+            extra=collateral(runs[i],result,ticket)
+            before={r["route"]:r["state"] for r in runs[i]["results"]}
+            after={r["route"]:r["state"] for r in result["results"]}
+            owners={r for r,_,_ in ticket["sources"]}
+            assert {r for r,_,_,_ in extra}=={r for r in before if before[r]!=after[r]}-owners
+            for r,loc,x,y in extra:
+                assert (x,y)==(before[r],after[r])
+                counts[sign,x,y]+=1
+    print("non-owner changes",counts)
     from p3_pairs import extensions
     extensions(jobs,cards,runs,tasks,outcomes)
